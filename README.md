@@ -1,7 +1,7 @@
 # 機票雷達 GitHub 版（不用打指令，網頁上傳就好）
 
 這個包裡有兩組監控，都只查價、不訂票：
-1. 高雄 KHH → 東京成田 NRT，2027-03-15 去、03-20 回，1 人，低於 NT$10,000 才發 Discord，每 30 分鐘查一次。
+1. 高雄 KHH → 東京成田 NRT，2027-03-15 去、03-20 回，1 人，低於 NT$10,000 才發 Discord，每 1 小時查一次（v2 安全版，原因見下方額度說明）。
 2. 桃園 TPE 直飛香港／馬尼拉／澳門／沖繩，2 人含託運機票價，每 3 小時查一次，跌 NT$500 以上才發 Discord。飯店和機加酒套裝不在這個包裡，那部分網站會擋爬蟲，要用 Muse 降低頻率查。
 
 ## 你要做的事，只有 5 步，大約 5 分鐘
@@ -13,7 +13,7 @@
 4. 其他都不要勾，按 Create repository。
 
 ### 第 2 步：把檔案上傳上去
-1. 先把 Muse 給你的 zip 解壓縮，裡面會有 `monitor.py`、`asia_monitor.py`、`requirements.txt`、`state.json`、`asia_state.json`、`README.md` 和一個 `.github` 資料夾。
+1. 先把 Muse 給你的 zip 解壓縮。如果解壓後多了一層資料夾，要**打開那層資料夾**，裡面才是 `monitor.py`、`asia_monitor.py`、`requirements.txt`、`state.json`、`asia_state.json`、`README.md` 和 `.github` 資料夾。千萬不要把外層資料夾整個拖上 GitHub，那樣 `.github` 不在 repo 根目錄，Actions 不會出現。
    - 注意：`.github` 是隱藏資料夾，解壓後如果看不到，要在檔案總管打開「顯示隱藏項目」。
 2. 回到 GitHub repo 頁面，點 `uploading an existing file` 連結（或 Add file → Upload files）。
 3. 把解壓出來的**所有檔案和 `.github` 資料夾**一起拖進去上傳。
@@ -41,4 +41,4 @@ GitHub 那邊綠色勾勾跑完後，回 Muse 跟我說「GitHub 跑起來了」
 - Actions 沒自動跑？GitHub 排程常延遲，private repo 第一次要先手動 Run 一次，之後才會照排程跑。
 - 價格查不到、log 紅字？Google Flights 爬蟲本來就常失敗，程式會重試 3 次，失敗那輪跳過，下一輪再查，不用處理。
 - Discord 沒收到？先確認 Secret 名稱拼字是 `DISCORD_WEBHOOK_URL`，而且貼的是完整 URL 不是只有後半段。
-- 額度：GitHub private repo 每月有免費 Actions 分鐘數，這兩組加起來通常夠用；如果怕超，把高雄那組改成每小時一次也可以，跟 Muse 說一聲改 cron 就好。
+- 額度（重要）：GitHub Free 的 private repo 每月只有 2,000 分鐘免費 Actions 額度，每次執行以分鐘為單位進位。高雄組若每 30 分鐘跑一次，一個月約 1,440 次，光這一組就可能吃掉甚至超過額度。所以 v2 把高雄組改成每小時一次（約 720 次/月），加上亞洲組每 3 小時（約 240 次/月），比較安全。想要每 30 分鐘又不花錢，另一條路是把 repo 改 public（標準 runner 免費，Secret 仍然不會公開，但程式碼和你的旅遊日期會公開），要不要這樣做先跟 Muse 確認。
