@@ -1,1 +1,22 @@
-{}
+{
+  "HKG": {
+    "last_price": 11658,
+    "last_notified_price": 11658,
+    "last_checked_at": "2026-12-12T16:50:03.390539+00:00"
+  },
+  "MNL": {
+    "last_price": 14794,
+    "last_notified_price": 14794,
+    "last_checked_at": "2026-12-12T16:50:03.390539+00:00"
+  },
+  "MFM": {
+    "last_price": 17070,
+    "last_notified_price": 17070,
+    "last_checked_at": "2026-12-12T16:50:03.390539+00:00"
+  },
+  "OKA": {
+    "last_price": 16380,
+    "last_notified_price": 16380,
+    "last_checked_at": "2026-12-12T16:50:03.390539+00:00"
+  }
+}
