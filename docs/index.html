@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>桃園亞洲熱門機票雷達 V2</title>
+<meta name="description" content="桃園 TPE 直飛亞洲熱門航線機票價格監控與歷史走勢">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>✈️ 桃園亞洲熱門機票雷達</h1>
+    <p class="sub">桃園 TPE 出發・2 位成人・經濟艙・直飛・每人需求 1 件託運行李・只查機票，未含飯店</p>
+    <p class="sub small">首次查到價格或比上次通知價跌 5% 以上，才發 Discord 通知。行李為搜尋需求條件，實際票價與託運額度請到訂票網站確認。</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="filters" id="filters" aria-label="分類篩選">
+    <button data-cat="all" class="active">全部目的地</button>
+    <button data-cat="japan">日本</button>
+    <button data-cat="korea">韓國</button>
+    <button data-cat="southeast_asia">東南亞</button>
+    <button data-cat="hk_mo_ph">香港、澳門、菲律賓</button>
+  </nav>
+  <section class="grid" id="cards" aria-live="polite"></section>
+  <section class="panel">
+    <div class="panel-head">
+      <h2 id="chart-title">價格走勢</h2>
+      <div class="ranges" id="ranges">
+        <button data-days="7">7 天</button>
+        <button data-days="30" class="active">30 天</button>
+        <button data-days="90">90 天</button>
+        <button data-days="0">全部</button>
+      </div>
+    </div>
+    <p class="hint">點上方任一航線卡片，這裡就顯示該航線自己的走勢。資料不足時不畫假線。</p>
+    <div class="chart-box"><canvas id="chart"></canvas></div>
+    <p class="hint" id="chart-note"></p>
+  </section>
+  <footer>
+    <p>價格來源：Google Flights 顯示價（2 人來回總價，TWD）。訂票前請到航空公司或訂票網站確認價格、行李與退改規則。</p>
+    <p id="updated"></p>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

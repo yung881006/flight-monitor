@@ -1,162 +1,131 @@
-"""Low-price flight monitor: KHH -> NRT, 2027-03-15 / 2027-03-20."""
-import json
-import os
+"""桃園亞洲熱門機票雷達 V2 主程式。
+
+每小時由 GitHub Actions 執行：逐條航線查 Google Flights（直飛、2 人、
+經濟艙、TWD、每人需求 1 件託運），成功就寫歷史；首次或比上次通知價
+跌 5% 以上才發 Discord，Discord 成功後才更新通知基準。
+單條失敗不影響其他航線，失敗不通知、不拿舊價冒充新價。
+"""
+from __future__ import annotations
+
 import time
-import uuid
 from datetime import datetime, timezone
-from pathlib import Path
 
-import requests
-from dotenv import load_dotenv
-from fast_flights import FlightQuery, Passengers, create_query
-from fast_flights.parser import parse
-
-load_dotenv()
-BASE_DIR = Path(__file__).resolve().parent
-STATE_FILE = BASE_DIR / "state.json"
-FROM_AIRPORT = os.getenv("FROM_AIRPORT", "KHH")
-TO_AIRPORT = os.getenv("TO_AIRPORT", "NRT")
-DEPART_DATE = os.getenv("DEPART_DATE", "2027-03-15")
-RETURN_DATE = os.getenv("RETURN_DATE", "2027-03-20")
-THRESHOLD_TWD = int(os.getenv("THRESHOLD_TWD", "10000"))
-ADULTS = int(os.getenv("ADULTS", "1"))
-DRY_RUN = os.getenv("DRY_RUN", "false").lower() == "true"
-LINE_TOKEN = os.getenv("LINE_CHANNEL_ACCESS_TOKEN", "").strip()
-LINE_USER_ID = os.getenv("LINE_USER_ID", "").strip()
-LINE_PUSH_URL = "https://api.line.me/v2/bot/message/push"
-DISCORD_WEBHOOK_URL = os.getenv("DISCORD_WEBHOOK_URL", "").strip()
-HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0 Safari/537.36",
-    "Accept-Language": "zh-TW,zh;q=0.9",
-}
+import config
+import storage
+from notifications import send_discord, should_alert
 
 
-def load_state():
-    if STATE_FILE.exists():
+def make_record(route: dict, price: int, checked_at: str) -> dict:
+    key = config.route_key(route)
+    return {
+        "id": f"{key}|{checked_at}|{price}",
+        "route_key": key,
+        "origin": config.ORIGIN,
+        "country": route["country"],
+        "city": route["city"],
+        "airport": route["airport"],
+        "depart_date": route["depart_date"],
+        "return_date": route["return_date"],
+        "price": price,
+        "currency": config.CURRENCY,
+        "adults": config.ADULTS,
+        "cabin": config.CABIN,
+        "direct_only": True,
+        "checked_bags_per_person": config.CHECKED_BAGS_PER_PERSON,
+        "checked_at": checked_at,
+        "source": "Google Flights via fast-flights",
+    }
+
+
+def run(routes=None, fetcher=None, notifier=send_discord) -> dict:
+    if fetcher is None:  # 需要查價時才載入 fast-flights，方便離線測試
+        from flight_search import fetch_cheapest
+        fetcher = fetch_cheapest
+    routes = routes if routes is not None else config.ROUTES
+    state = storage.load_state()
+    history = storage.load_history()
+    checked_at = storage.now_iso()
+    now = datetime.now(timezone.utc)
+    alerts, successes, failures = [], 0, []
+
+    for route in routes:
+        key = config.route_key(route)
+        entry = state["routes"].setdefault(key, {
+            **config.public_route(route),
+            "latest_price": None, "last_notified_price": None,
+            "last_notified_at": None, "last_success_at": None,
+            "last_attempt_at": None, "last_error": None,
+        })
+        entry.update(config.public_route(route))  # 設定改了就同步顯示資訊
+        entry["last_attempt_at"] = checked_at
         try:
-            return json.loads(STATE_FILE.read_text(encoding="utf-8"))
-        except Exception:
-            return {}
-    return {}
+            result = fetcher(route)
+        except Exception as exc:  # fetcher 本身出錯也不能拖垮其他航線
+            result = type("R", (), {"ok": False, "price": None, "error": str(exc)})()
+        if not result.ok or not result.price:
+            failures.append({"airport": route["airport"], "error": result.error})
+            entry["last_error"] = result.error
+            print(f"[{route['airport']}] 查價失敗：{result.error}")
+            continue
 
+        successes += 1
+        price = int(result.price)
+        storage.add_record(history, make_record(route, price, checked_at))
+        previous_notified = entry.get("last_notified_price")
+        entry["latest_price"] = price
+        entry["last_success_at"] = checked_at
+        entry["last_error"] = None
+        entry["drop_percent_vs_notified"] = (
+            round((previous_notified - price) / previous_notified * 100, 2)
+            if previous_notified else None
+        )
+        print(f"[{route['airport']}] NT${price:,}"
+              + (f"（上次通知 NT${previous_notified:,}）" if previous_notified else "（首次）"))
+        if should_alert(price, previous_notified):
+            alerts.append({"route": route, "key": key, "price": price,
+                           "previous_notified_price": previous_notified})
+        time.sleep(1)  # 航線之間稍等，降低被 Google 擋的機會
 
-def save_state(state):
-    STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
+    # 先發 Discord，成功才更新通知基準；失敗就保留舊基準，下一輪再報。
+    notified_ok = notifier(alerts) if alerts else True
+    if alerts and notified_ok:
+        for a in alerts:
+            entry = state["routes"][a["key"]]
+            entry["last_notified_price"] = a["price"]
+            entry["last_notified_at"] = checked_at
+            entry["drop_percent_vs_notified"] = 0.0
+        state["summary"]["last_notification_at"] = checked_at
+        state["summary"]["last_notified_airports"] = [a["route"]["airport"] for a in alerts]
 
+    for route in routes:
+        key = config.route_key(route)
+        state["routes"][key].update(storage.route_stats(history["records"], key, now))
 
-def fetch_cheapest():
-    query = create_query(
-        flights=[
-            FlightQuery(date=DEPART_DATE, from_airport=FROM_AIRPORT, to_airport=TO_AIRPORT),
-            FlightQuery(date=RETURN_DATE, from_airport=TO_AIRPORT, to_airport=FROM_AIRPORT),
-        ],
-        trip="round-trip",
-        seat="economy",
-        passengers=Passengers(adults=ADULTS),
-        language="zh-TW",
-        currency="TWD",
-    )
-    last_error = None
-    for attempt in range(1, 4):
-        try:
-            resp = requests.get("https://www.google.com/travel/flights", params=query.params(), headers=HEADERS, timeout=30)
-            resp.raise_for_status()
-            results = parse(resp.text)
-            if not results:
-                raise ValueError("Google returned 0 flights")
-            cheapest = min(results, key=lambda f: f.price)
-            return cheapest, list(results)
-        except Exception as e:
-            last_error = e
-            print(f"Attempt {attempt} failed: {e}")
-            time.sleep(10 * attempt)
-    raise RuntimeError(f"3 attempts failed: {last_error}")
-
-
-def format_flight(flight):
-    legs = []
-    for leg in flight.flights:
-        d = leg.departure
-        a = leg.arrival
-        legs.append(f"{leg.from_airport.code} {d.date[0]}/{d.date[1]}/{d.date[2]} {d.time[0]:02d}:{d.time[1]:02d} -> {leg.to_airport.code} {a.date[0]}/{a.date[1]}/{a.date[2]} {a.time[0]:02d}:{a.time[1]:02d} ({leg.duration} min)")
-    airlines = ",".join(flight.airlines)
-    return f"[{airlines}] NT${flight.price:,}\n" + "\n".join(legs)
-
-
-def send_line(text):
-    if not LINE_TOKEN or not LINE_USER_ID:
-        print("LINE token/user ID not set, skip sending:")
-        print(text)
-        return
-    resp = requests.post(
-        LINE_PUSH_URL,
-        headers={"Authorization": f"Bearer {LINE_TOKEN}", "Content-Type": "application/json", "X-Line-Retry-Key": str(uuid.uuid4())},
-        json={"to": LINE_USER_ID, "messages": [{"type": "text", "text": text}]},
-        timeout=30,
-    )
-    print(f"LINE response: {resp.status_code} {resp.text[:200]}")
-    resp.raise_for_status()
-
-
-def send_discord(text):
-    if not DISCORD_WEBHOOK_URL:
-        print("Discord webhook not set, skip sending.")
-        return
-    resp = requests.post(
-        DISCORD_WEBHOOK_URL,
-        json={"username": "機票雷達", "content": text[:1900]},
-        timeout=30,
-    )
-    print(f"Discord response: {resp.status_code} {resp.text[:200]}")
-    resp.raise_for_status()
-
-
-def send_notification(text):
-    sent = False
-    if LINE_TOKEN and LINE_USER_ID:
-        send_line(text)
-        sent = True
-    if DISCORD_WEBHOOK_URL:
-        send_discord(text)
-        sent = True
-    if not sent:
-        print("No LINE or Discord configured, message only:")
-        print(text)
-
-
-def main():
-    print(f"Checking {FROM_AIRPORT} -> {TO_AIRPORT} {DEPART_DATE} / {RETURN_DATE}, threshold NT${THRESHOLD_TWD:,}")
-    cheapest, results = fetch_cheapest()
-    print(f"Cheapest now: NT${cheapest.price:,}, {len(results)} results")
-    print(format_flight(cheapest))
-    state = load_state()
-    state["last_price"] = cheapest.price
-    state["last_checked_at"] = datetime.now(timezone.utc).isoformat()
-    save_state(state)
-    if cheapest.price >= THRESHOLD_TWD:
-        print(f"Not below threshold NT${THRESHOLD_TWD:,}, no notification.")
-        return
-    last_notified = state.get("last_notified_price")
-    if last_notified is not None and cheapest.price >= last_notified:
-        print(f"Already notified NT${last_notified:,}, not sending again.")
-        return
-    text = (
-        "Flight price alert\n"
-        f"{FROM_AIRPORT} -> {TO_AIRPORT}\n"
-        f"Out {DEPART_DATE} / Back {RETURN_DATE} / {ADULTS} adult\n"
-        f"Round-trip NT${cheapest.price:,}, below threshold NT${THRESHOLD_TWD:,}\n\n"
-        f"{format_flight(cheapest)}\n\n"
-        "Price is Google Flights display price only, please confirm on airline / booking site before paying."
-    )
-    if DRY_RUN:
-        print("DRY_RUN=true, message would be:")
-        print(text)
-        return
-    send_notification(text)
-    state["last_notified_price"] = cheapest.price
-    save_state(state)
-    print("Notification sent.")
+    summary = {
+        "updated_at": checked_at,
+        "route_count": len(routes),
+        "last_run_success_count": successes,
+        "last_run_failure_count": len(failures),
+        "last_run_failures": failures,
+        "today_success_count": storage.today_success_count(history["records"], now),
+        "last_notification_at": state["summary"].get("last_notification_at"),
+        "last_notified_airports": state["summary"].get("last_notified_airports", []),
+        "pending_alert_count": 0 if notified_ok else len(alerts),
+    }
+    state["updated_at"] = checked_at
+    state["summary"] = summary
+    history["generated_at"] = checked_at
+    history["routes"] = [config.public_route(r) for r in routes]
+    history["summary"] = summary
+    # 儀表板需要每條航線的最新狀態，附在 history 裡一起給 Pages 讀。
+    history["route_state"] = {config.route_key(r): state["routes"][config.route_key(r)]
+                              for r in routes}
+    storage.save_json_atomic(storage.STATE_FILE, state)
+    storage.save_json_atomic(storage.HISTORY_FILE, history)
+    print(f"完成：成功 {successes}、失敗 {len(failures)}、"
+          f"通知 {len(alerts) if notified_ok else 0}（待重試 {summary['pending_alert_count']}）")
+    return summary
 
 
 if __name__ == "__main__":
-    main()
+    run()

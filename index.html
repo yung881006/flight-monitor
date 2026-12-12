@@ -1,31 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>桃園直飛亞洲機票雷達</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
-<style>
-body{font-family:system-ui,"Noto Sans TC",sans-serif;margin:0;background:#0f172a;color:#e2e8f0}
-.wrap{max-width:960px;margin:auto;padding:24px}
-h1{font-size:28px}.sub{color:#94a3b8}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:20px 0}
-.card{background:#1e293b;border-radius:16px;padding:20px}
-.city{font-size:20px;font-weight:700}.price{font-size:32px;font-weight:800;color:#4ade80;margin:8px 0}
-.meta{color:#94a3b8;font-size:14px;line-height:1.6}
-canvas{background:#1e293b;border-radius:16px;padding:16px}
-</style></head><body><div class="wrap">
-<h1>✈️ 桃園直飛亞洲機票雷達</h1>
-<p class="sub">2027-02-08～02-14 春節檔期 · 2 人直飛含託運 · 只查機票、未含飯店 · 每小時更新，跌 5% 以上發 Discord</p>
-<div class="grid" id="cards"></div>
-<h2>價格走勢</h2><canvas id="chart" height="220"></canvas>
-<p class="sub">價格是 Google Flights 顯示價，訂票前請去航空公司或訂票網站確認。</p>
-</div><script>
-const meta={HKG:["香港","2027-02-08 去 / 02-12 回"],MNL:["馬尼拉","2027-02-09 去 / 02-12 回"],MFM:["澳門","2027-02-09 去 / 02-13 回"],OKA:["沖繩","2027-02-10 去 / 02-14 回"]};
-const colors={HKG:"#38bdf8",MNL:"#4ade80",MFM:"#fbbf24",OKA:"#f472b6"};
-fetch("asia_history.json?"+Date.now()).then(r=>r.json()).then(h=>{
-  const latest={}; h.forEach(x=>latest[x.dest]=x);
-  document.getElementById("cards").innerHTML=Object.keys(meta).sort((a,b)=>(latest[a]?.price||9e9)-(latest[b]?.price||9e9)).map(d=>{
-    const x=latest[d]; return `<div class="card"><div class="city">${meta[d][0]} ${d}</div><div class="price">${x?"NT$"+x.price.toLocaleString():"查價中"}</div><div class="meta">${meta[d][1]}<br>2 人直飛含託運${x?"<br>更新："+new Date(x.at).toLocaleString("zh-TW"):""}</div></div>`}).join("");
-  const labels=[...new Set(h.map(x=>x.at))];
-  new Chart(document.getElementById("chart"),{type:"line",data:{labels:labels.map(t=>new Date(t).toLocaleString("zh-TW",{month:"numeric",day:"numeric",hour:"2-digit"})),datasets:Object.keys(meta).map(d=>({label:meta[d][0],borderColor:colors[d],tension:.3,data:labels.map(t=>{const x=h.find(y=>y.at===t&&y.dest===d);return x?x.price:null})}))},options:{responsive:true,plugins:{legend:{labels:{color:"#e2e8f0"}}},scales:{x:{ticks:{color:"#94a3b8"}},y:{ticks:{color:"#94a3b8"}}}}});
-});
-</script></body></html>
+<title>桃園亞洲熱門機票雷達</title>
+<!-- V2 儀表板在 docs/；若 Pages 還設定在 root，這頁會自動轉過去。
+     正確設定：Settings → Pages → Branch: main /docs -->
+<meta http-equiv="refresh" content="0; url=docs/">
+</head><body><p><a href="docs/">前往桃園亞洲熱門機票雷達儀表板</a></p></body></html>
