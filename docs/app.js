@@ -1,5 +1,4 @@
 "use strict";
-const FLAG = { "日本": "🇯🇵", "韓國": "🇰🇷", "香港": "🇭🇰", "澳門": "🇲🇴", "菲律賓": "🇵🇭", "新加坡": "🇸🇬", "馬來西亞": "🇲🇾" };
 let DATA = null, category = "all", selectedKey = null, rangeDays = 30, chart = null;
 
 const fmt = n => n == null ? "—" : "NT$" + Number(n).toLocaleString("zh-TW");
@@ -41,23 +40,45 @@ function changeHtml(st) {
   return `<span class="change flat">與上次通知價相同</span>`;
 }
 
+function googleFlightsUrl(r) {
+  const q = `Flights from TPE to ${r.airport} departing ${r.depart_date} returning ${r.return_date}`;
+  return "https://www.google.com/travel/flights?q=" + encodeURIComponent(q) + "&curr=TWD&hl=zh-TW";
+}
+
 function renderCards() {
-  const routes = (DATA.routes || []).filter(r => category === "all" || r.category === category);
+  const stateOf = r => (DATA.route_state || {})[r.key] || {};
+  const routes = (DATA.routes || [])
+    .filter(r => category === "all" || r.category === category)
+    .sort((a, b) => (stateOf(a).latest_price ?? Infinity) - (stateOf(b).latest_price ?? Infinity));
+  const cheapestKey = routes.find(r => stateOf(r).latest_price != null)?.key;
   document.getElementById("cards").innerHTML = routes.map(r => {
-    const st = (DATA.route_state || {})[r.key] || {};
-    return `<button class="card ${r.key === selectedKey ? "selected" : ""}" data-key="${esc(r.key)}">
-      <div class="city">${FLAG[r.country] || "✈️"} ${esc(r.country)}・${esc(r.city)} <span class="code">${esc(r.airport)}</span>${r.date_is_default ? '<span class="badge">預設日期可改</span>' : ""}</div>
+    const st = stateOf(r);
+    return `<article class="card ${r.key === selectedKey ? "selected" : ""}" data-key="${esc(r.key)}" tabindex="0" title="點卡片看走勢圖">
+      <div class="card-top">
+        <div class="city">${esc(r.city)}<span class="country">${esc(r.country)}</span></div>
+        <span class="code">${esc(r.airport)}</span>
+      </div>
+      <div class="badges">${r.key === cheapestKey ? '<span class="badge best">目前最低</span>' : ""}${r.date_is_default ? '<span class="badge">預設日期可改</span>' : ""}</div>
       <div class="price ${st.latest_price == null ? "none" : ""}">${st.latest_price == null ? "查價中／尚無紀錄" : fmt(st.latest_price)}</div>
+      <div class="price-sub">2 人來回總價・桃園 TPE 直飛</div>
       ${changeHtml(st)}
-      <div class="meta">
-        桃園 TPE 出發<br>去程 ${esc(r.depart_date)}・回程 ${esc(r.return_date)}<br>
-        歷史最低 ${fmt(st.lowest_price)}・平均 ${fmt(st.average_price)}<br>
-        上次通知 ${fmt(st.last_notified_price)}<br>
-        最後查價 ${fmtTime(st.last_success_at)}${st.last_error ? "<br>最近失敗：" + esc(st.last_error) : ""}
-      </div></button>`;
+      <dl class="meta">
+        <div><dt>去程</dt><dd>${esc(r.depart_date)}</dd></div>
+        <div><dt>回程</dt><dd>${esc(r.return_date)}</dd></div>
+        <div><dt>歷史最低</dt><dd>${fmt(st.lowest_price)}</dd></div>
+        <div><dt>歷史平均</dt><dd>${fmt(st.average_price)}</dd></div>
+        <div><dt>上次通知</dt><dd>${fmt(st.last_notified_price)}</dd></div>
+        <div><dt>最後查價</dt><dd>${fmtTime(st.last_success_at)}</dd></div>
+      </dl>
+      ${st.last_error ? '<p class="warn">最近查價失敗，下一輪自動重試</p>' : ""}
+      <a class="source-link" href="${googleFlightsUrl(r)}" target="_blank" rel="noopener">在 Google Flights 查看這條航線 ↗</a>
+    </article>`;
   }).join("") || "<p>此分類尚無航線。</p>";
-  document.querySelectorAll(".card").forEach(el =>
-    el.addEventListener("click", () => { selectedKey = el.dataset.key; renderCards(); renderChart(); }));
+  document.querySelectorAll(".card").forEach(el => {
+    const select = () => { selectedKey = el.dataset.key; renderCards(); renderChart(); };
+    el.addEventListener("click", e => { if (!e.target.closest("a")) select(); });
+    el.addEventListener("keydown", e => { if (e.key === "Enter") select(); });
+  });
 }
 
 function renderChart() {
@@ -73,16 +94,17 @@ function renderChart() {
   }
   const note = document.getElementById("chart-note");
   if (chart) { chart.destroy(); chart = null; }
+  const sourceLink = ` <a href="${googleFlightsUrl(route)}" target="_blank" rel="noopener">在 Google Flights 查看 ↗</a>`;
   if (rows.length < 2) {
-    note.textContent = rows.length === 1
+    note.innerHTML = (rows.length === 1
       ? `目前只有 1 筆紀錄（${fmt(rows[0].price)}），尚無足夠歷史紀錄畫走勢，累積後自動顯示。`
-      : "尚無足夠歷史紀錄，查到價格後自動累積顯示。";
+      : "尚無足夠歷史紀錄，查到價格後自動累積顯示。") + sourceLink;
     return;
   }
   const prices = rows.map(r => r.price);
   const avg = Math.round(prices.reduce((a, b) => a + b, 0) / prices.length);
   const low = Math.min(...prices);
-  note.textContent = `最新 ${fmt(prices[prices.length - 1])}・歷史最低 ${fmt(low)}・平均 ${fmt(avg)}・共 ${rows.length} 筆`;
+  note.innerHTML = `最新 ${fmt(prices[prices.length - 1])}・歷史最低 ${fmt(low)}・平均 ${fmt(avg)}・共 ${rows.length} 筆` + sourceLink;
   chart = new Chart(document.getElementById("chart"), {
     type: "line",
     data: {
