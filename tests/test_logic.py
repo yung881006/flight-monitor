@@ -6,6 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import config
+import flight_search
 import monitor
 import storage
 from notifications import build_embed, should_alert
@@ -97,6 +98,17 @@ class TestLogic(unittest.TestCase):
         stats = storage.route_stats(history["records"], config.route_key(config.ROUTES[0]))
         self.assertEqual(stats["lowest_price"], 10000)
         self.assertIsNone(stats["trend_7d_percent"])  # 資料不足不假裝趨勢
+
+    def test_extract_prices_skips_flight_without_price(self):
+        # 實測釜山：易斯達航空那班沒價格，fast-flights parse() 會整條爆掉；
+        # 寬容解析要跳過它，保留其他航班的有效價格。
+        import json as _json
+        payload = [None, None, None,
+                   [[[[], [[None, 30004]]], [[], [[None, 30784]]],
+                     [[], [[], "token-without-price"]]]]]
+        html = ('<script class="ds:1">data:' + _json.dumps(payload)
+                + ', sideChannel: {}</script>')
+        self.assertEqual(flight_search.extract_prices(html), [30004, 30784])
 
     def test_embed_contents(self):
         embed = build_embed([{"route": config.ROUTES[3], "price": 12800,
