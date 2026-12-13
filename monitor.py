@@ -57,6 +57,11 @@ def run(routes=None, fetcher=None, notifier=send_discord) -> dict:
             "last_attempt_at": None, "last_error": None,
         })
         entry.update(config.public_route(route))  # 設定改了就同步顯示資訊
+        try:
+            from flight_search import search_url
+            entry["search_url"] = search_url(route)
+        except Exception:
+            pass  # 拿不到連結不影響查價，儀表板有備援連結
         entry["last_attempt_at"] = checked_at
         try:
             result = fetcher(route)
@@ -83,7 +88,8 @@ def run(routes=None, fetcher=None, notifier=send_discord) -> dict:
               + (f"（上次通知 NT${previous_notified:,}）" if previous_notified else "（首次）"))
         if should_alert(price, previous_notified):
             alerts.append({"route": route, "key": key, "price": price,
-                           "previous_notified_price": previous_notified})
+                           "previous_notified_price": previous_notified,
+                           "search_url": entry.get("search_url")})
         time.sleep(1)  # 航線之間稍等，降低被 Google 擋的機會
 
     # 先發 Discord，成功才更新通知基準；失敗就保留舊基準，下一輪再報。
@@ -115,7 +121,11 @@ def run(routes=None, fetcher=None, notifier=send_discord) -> dict:
     state["updated_at"] = checked_at
     state["summary"] = summary
     history["generated_at"] = checked_at
-    history["routes"] = [config.public_route(r) for r in routes]
+    history["routes"] = [
+        {**config.public_route(r),
+         "search_url": state["routes"][config.route_key(r)].get("search_url")}
+        for r in routes
+    ]
     history["summary"] = summary
     # 儀表板需要每條航線的最新狀態，附在 history 裡一起給 Pages 讀。
     history["route_state"] = {config.route_key(r): state["routes"][config.route_key(r)]

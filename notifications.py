@@ -41,6 +41,8 @@ def build_embed(alerts: list[dict], dashboard_url: str) -> dict:
                 f"**NT${a['price']:,}**（2 人來回總價）\n{change}\n"
                 f"桃園 TPE 出發\n去程：{r['depart_date']}　回程：{r['return_date']}\n"
                 f"2 位成人・經濟艙・直飛・每人需求 1 件託運行李"
+                + (f"\n[在 Google Flights 查看／訂票]({a['search_url']})"
+                   if a.get("search_url") else "")
             ),
             "inline": False,
         })
