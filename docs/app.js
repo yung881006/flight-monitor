@@ -16,8 +16,11 @@ function renderStats() {
   const cheapest = priced.sort((a, b) => a.latest_price - b.latest_price)[0];
   const dropped = states.filter(x => (x.drop_percent_vs_notified || 0) > 0)
     .sort((a, b) => b.drop_percent_vs_notified - a.drop_percent_vs_notified)[0];
+  const updatedAt = s.updated_at || DATA.generated_at;
+  const ageHours = updatedAt ? (Date.now() - new Date(updatedAt).getTime()) / 3600000 : Infinity;
+  const stale = ageHours > 2;
   const items = [
-    ["最新更新", fmtTime(s.updated_at || DATA.generated_at)],
+    ["最新更新", fmtTime(updatedAt) + (stale ? `（${Math.floor(ageHours)} 小時前，排程可能延遲）` : "")],
     ["監控目的地", (DATA.routes || []).length + " 個機場"],
     ["今日成功查價", (s.today_success_count ?? "—") + " 筆"],
     ["上次查價失敗", (s.last_run_failure_count ?? "—") + " 條"],
@@ -26,9 +29,10 @@ function renderStats() {
     ["最近降價航線", dropped ? `${dropped.city} ▼${dropped.drop_percent_vs_notified}%` : "尚無"],
   ];
   document.getElementById("stats").innerHTML =
-    items.map(([k, v]) => `<div class="stat"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("");
+    items.map(([k, v], i) => `<div class="stat${i === 0 && stale ? " stale" : ""}"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("");
   document.getElementById("updated").textContent =
-    "資料更新時間（台北）：" + fmtTime(s.updated_at || DATA.generated_at);
+    "資料更新時間（台北）：" + fmtTime(updatedAt) +
+    (stale ? "。已超過 2 小時未更新，GitHub 排程可能延遲或被跳過，價格僅供參考。" : "");
 }
 
 function changeHtml(st) {
@@ -40,9 +44,30 @@ function changeHtml(st) {
   return `<span class="change flat">與上次通知價相同</span>`;
 }
 
+// 備援查詢參數（與查價程式相同條件）；正常情況用資料裡的 search_url，
+// 改日期後下一輪查價會自動更新 search_url，這裡只是讓連結立刻能用。
+const TFS_FALLBACK = {
+  "TPE-HKG-2027-02-08_2027-02-12": "GhwSCjIwMjctMDItMDgoAGoFEgNUUEVyBRIDSEtHGhwSCjIwMjctMDItMTIoAGoFEgNIS0dyBRIDVFBFQgIBAUgBagQQABgBmAEB",
+  "TPE-MFM-2027-02-09_2027-02-13": "GhwSCjIwMjctMDItMDkoAGoFEgNUUEVyBRIDTUZNGhwSCjIwMjctMDItMTMoAGoFEgNNRk1yBRIDVFBFQgIBAUgBagQQABgBmAEB",
+  "TPE-MNL-2027-02-09_2027-02-12": "GhwSCjIwMjctMDItMDkoAGoFEgNUUEVyBRIDTU5MGhwSCjIwMjctMDItMTIoAGoFEgNNTkxyBRIDVFBFQgIBAUgBagQQABgBmAEB",
+  "TPE-NRT-2027-02-08_2027-02-12": "GhwSCjIwMjctMDItMDgoAGoFEgNUUEVyBRIDTlJUGhwSCjIwMjctMDItMTIoAGoFEgNOUlRyBRIDVFBFQgIBAUgBagQQABgBmAEB",
+  "TPE-HND-2027-02-08_2027-02-12": "GhwSCjIwMjctMDItMDgoAGoFEgNUUEVyBRIDSE5EGhwSCjIwMjctMDItMTIoAGoFEgNITkRyBRIDVFBFQgIBAUgBagQQABgBmAEB",
+  "TPE-KIX-2027-02-08_2027-02-12": "GhwSCjIwMjctMDItMDgoAGoFEgNUUEVyBRIDS0lYGhwSCjIwMjctMDItMTIoAGoFEgNLSVhyBRIDVFBFQgIBAUgBagQQABgBmAEB",
+  "TPE-FUK-2027-02-08_2027-02-12": "GhwSCjIwMjctMDItMDgoAGoFEgNUUEVyBRIDRlVLGhwSCjIwMjctMDItMTIoAGoFEgNGVUtyBRIDVFBFQgIBAUgBagQQABgBmAEB",
+  "TPE-CTS-2027-02-08_2027-02-12": "GhwSCjIwMjctMDItMDgoAGoFEgNUUEVyBRIDQ1RTGhwSCjIwMjctMDItMTIoAGoFEgNDVFNyBRIDVFBFQgIBAUgBagQQABgBmAEB",
+  "TPE-NGO-2027-02-08_2027-02-12": "GhwSCjIwMjctMDItMDgoAGoFEgNUUEVyBRIDTkdPGhwSCjIwMjctMDItMTIoAGoFEgNOR09yBRIDVFBFQgIBAUgBagQQABgBmAEB",
+  "TPE-OKA-2027-02-10_2027-02-14": "GhwSCjIwMjctMDItMTAoAGoFEgNUUEVyBRIDT0tBGhwSCjIwMjctMDItMTQoAGoFEgNPS0FyBRIDVFBFQgIBAUgBagQQABgBmAEB",
+  "TPE-ICN-2027-02-08_2027-02-12": "GhwSCjIwMjctMDItMDgoAGoFEgNUUEVyBRIDSUNOGhwSCjIwMjctMDItMTIoAGoFEgNJQ05yBRIDVFBFQgIBAUgBagQQABgBmAEB",
+  "TPE-PUS-2027-02-08_2027-02-12": "GhwSCjIwMjctMDItMDgoAGoFEgNUUEVyBRIDUFVTGhwSCjIwMjctMDItMTIoAGoFEgNQVVNyBRIDVFBFQgIBAUgBagQQABgBmAEB",
+  "TPE-SIN-2027-02-08_2027-02-12": "GhwSCjIwMjctMDItMDgoAGoFEgNUUEVyBRIDU0lOGhwSCjIwMjctMDItMTIoAGoFEgNTSU5yBRIDVFBFQgIBAUgBagQQABgBmAEB",
+  "TPE-KUL-2027-02-08_2027-02-12": "GhwSCjIwMjctMDItMDgoAGoFEgNUUEVyBRIDS1VMGhwSCjIwMjctMDItMTIoAGoFEgNLVUxyBRIDVFBFQgIBAUgBagQQABgBmAEB",
+};
+
 function googleFlightsUrl(r) {
-  const q = `Flights from TPE to ${r.airport} departing ${r.depart_date} returning ${r.return_date}`;
-  return "https://www.google.com/travel/flights?q=" + encodeURIComponent(q) + "&curr=TWD&hl=zh-TW";
+  if (r.search_url) return r.search_url;
+  const tfs = TFS_FALLBACK[r.key];
+  if (tfs) return "https://www.google.com/travel/flights?tfs=" + tfs + "&hl=zh-TW&curr=TWD";
+  return "https://www.google.com/travel/flights?hl=zh-TW&curr=TWD";
 }
 
 function renderCards() {
