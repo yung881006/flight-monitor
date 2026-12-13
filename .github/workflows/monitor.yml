@@ -2,8 +2,10 @@ name: Asia flight monitor V2
 
 on:
   schedule:
-    # GitHub Actions cron 是 UTC；每小時第 13 分鐘執行（台灣時間也是每小時第 13 分鐘）
-    - cron: "13 * * * *"
+    # GitHub Actions cron 是 UTC，且免費排程會延遲甚至整輪被跳過。
+    # 每小時排兩次（17 分、47 分）當備援，任一輪有跑到就接近每小時更新；
+    # 通知邏輯只在首次或跌 5% 以上發送，多跑不會洗版。
+    - cron: "17,47 * * * *"
   workflow_dispatch: {}
 
 permissions:
