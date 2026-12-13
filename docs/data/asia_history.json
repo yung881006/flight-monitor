@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated_at": "2026-12-13T07:31:05.464883+00:00",
+  "generated_at": "2026-12-13T12:01:05.241458+00:00",
   "routes": [
     {
       "key": "TPE-HKG-2027-02-08_2027-02-12",
@@ -17,7 +17,8 @@
       "cabin": "economy",
       "currency": "TWD",
       "direct_only": true,
-      "checked_bags_per_person": 1
+      "checked_bags_per_person": 1,
+      "search_url": "https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDItMDgoAGoFEgNUUEVyBRIDSEtHGhwSCjIwMjctMDItMTIoAGoFEgNIS0dyBRIDVFBFQgIBAUgBagQQABgBmAEB&hl=zh-TW&curr=TWD"
     },
     {
       "key": "TPE-MFM-2027-02-09_2027-02-13",
@@ -34,7 +35,8 @@
       "cabin": "economy",
       "currency": "TWD",
       "direct_only": true,
-      "checked_bags_per_person": 1
+      "checked_bags_per_person": 1,
+      "search_url": "https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDItMDkoAGoFEgNUUEVyBRIDTUZNGhwSCjIwMjctMDItMTMoAGoFEgNNRk1yBRIDVFBFQgIBAUgBagQQABgBmAEB&hl=zh-TW&curr=TWD"
     },
     {
       "key": "TPE-MNL-2027-02-09_2027-02-12",
@@ -51,7 +53,8 @@
       "cabin": "economy",
       "currency": "TWD",
       "direct_only": true,
-      "checked_bags_per_person": 1
+      "checked_bags_per_person": 1,
+      "search_url": "https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDItMDkoAGoFEgNUUEVyBRIDTU5MGhwSCjIwMjctMDItMTIoAGoFEgNNTkxyBRIDVFBFQgIBAUgBagQQABgBmAEB&hl=zh-TW&curr=TWD"
     },
     {
       "key": "TPE-NRT-2027-02-08_2027-02-12",
@@ -68,7 +71,8 @@
       "cabin": "economy",
       "currency": "TWD",
       "direct_only": true,
-      "checked_bags_per_person": 1
+      "checked_bags_per_person": 1,
+      "search_url": "https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDItMDgoAGoFEgNUUEVyBRIDTlJUGhwSCjIwMjctMDItMTIoAGoFEgNOUlRyBRIDVFBFQgIBAUgBagQQABgBmAEB&hl=zh-TW&curr=TWD"
     },
     {
       "key": "TPE-HND-2027-02-08_2027-02-12",
@@ -85,7 +89,8 @@
       "cabin": "economy",
       "currency": "TWD",
       "direct_only": true,
-      "checked_bags_per_person": 1
+      "checked_bags_per_person": 1,
+      "search_url": "https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDItMDgoAGoFEgNUUEVyBRIDSE5EGhwSCjIwMjctMDItMTIoAGoFEgNITkRyBRIDVFBFQgIBAUgBagQQABgBmAEB&hl=zh-TW&curr=TWD"
     },
     {
       "key": "TPE-KIX-2027-02-08_2027-02-12",
@@ -102,7 +107,8 @@
       "cabin": "economy",
       "currency": "TWD",
       "direct_only": true,
-      "checked_bags_per_person": 1
+      "checked_bags_per_person": 1,
+      "search_url": "https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDItMDgoAGoFEgNUUEVyBRIDS0lYGhwSCjIwMjctMDItMTIoAGoFEgNLSVhyBRIDVFBFQgIBAUgBagQQABgBmAEB&hl=zh-TW&curr=TWD"
     },
     {
       "key": "TPE-FUK-2027-02-08_2027-02-12",
@@ -119,7 +125,8 @@
       "cabin": "economy",
       "currency": "TWD",
       "direct_only": true,
-      "checked_bags_per_person": 1
+      "checked_bags_per_person": 1,
+      "search_url": "https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDItMDgoAGoFEgNUUEVyBRIDRlVLGhwSCjIwMjctMDItMTIoAGoFEgNGVUtyBRIDVFBFQgIBAUgBagQQABgBmAEB&hl=zh-TW&curr=TWD"
     },
     {
       "key": "TPE-CTS-2027-02-08_2027-02-12",
@@ -136,7 +143,8 @@
       "cabin": "economy",
       "currency": "TWD",
       "direct_only": true,
-      "checked_bags_per_person": 1
+      "checked_bags_per_person": 1,
+      "search_url": "https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDItMDgoAGoFEgNUUEVyBRIDQ1RTGhwSCjIwMjctMDItMTIoAGoFEgNDVFNyBRIDVFBFQgIBAUgBagQQABgBmAEB&hl=zh-TW&curr=TWD"
     },
     {
       "key": "TPE-NGO-2027-02-08_2027-02-12",
@@ -153,7 +161,8 @@
       "cabin": "economy",
       "currency": "TWD",
       "direct_only": true,
-      "checked_bags_per_person": 1
+      "checked_bags_per_person": 1,
+      "search_url": "https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDItMDgoAGoFEgNUUEVyBRIDTkdPGhwSCjIwMjctMDItMTIoAGoFEgNOR09yBRIDVFBFQgIBAUgBagQQABgBmAEB&hl=zh-TW&curr=TWD"
     },
     {
       "key": "TPE-OKA-2027-02-10_2027-02-14",
@@ -170,7 +179,8 @@
       "cabin": "economy",
       "currency": "TWD",
       "direct_only": true,
-      "checked_bags_per_person": 1
+      "checked_bags_per_person": 1,
+      "search_url": "https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDItMTAoAGoFEgNUUEVyBRIDT0tBGhwSCjIwMjctMDItMTQoAGoFEgNPS0FyBRIDVFBFQgIBAUgBagQQABgBmAEB&hl=zh-TW&curr=TWD"
     },
     {
       "key": "TPE-ICN-2027-02-08_2027-02-12",
@@ -187,7 +197,8 @@
       "cabin": "economy",
       "currency": "TWD",
       "direct_only": true,
-      "checked_bags_per_person": 1
+      "checked_bags_per_person": 1,
+      "search_url": "https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDItMDgoAGoFEgNUUEVyBRIDSUNOGhwSCjIwMjctMDItMTIoAGoFEgNJQ05yBRIDVFBFQgIBAUgBagQQABgBmAEB&hl=zh-TW&curr=TWD"
     },
     {
       "key": "TPE-PUS-2027-02-08_2027-02-12",
@@ -204,7 +215,8 @@
       "cabin": "economy",
       "currency": "TWD",
       "direct_only": true,
-      "checked_bags_per_person": 1
+      "checked_bags_per_person": 1,
+      "search_url": "https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDItMDgoAGoFEgNUUEVyBRIDUFVTGhwSCjIwMjctMDItMTIoAGoFEgNQVVNyBRIDVFBFQgIBAUgBagQQABgBmAEB&hl=zh-TW&curr=TWD"
     },
     {
       "key": "TPE-SIN-2027-02-08_2027-02-12",
@@ -221,7 +233,8 @@
       "cabin": "economy",
       "currency": "TWD",
       "direct_only": true,
-      "checked_bags_per_person": 1
+      "checked_bags_per_person": 1,
+      "search_url": "https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDItMDgoAGoFEgNUUEVyBRIDU0lOGhwSCjIwMjctMDItMTIoAGoFEgNTSU5yBRIDVFBFQgIBAUgBagQQABgBmAEB&hl=zh-TW&curr=TWD"
     },
     {
       "key": "TPE-KUL-2027-02-08_2027-02-12",
@@ -238,7 +251,8 @@
       "cabin": "economy",
       "currency": "TWD",
       "direct_only": true,
-      "checked_bags_per_person": 1
+      "checked_bags_per_person": 1,
+      "search_url": "https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDItMDgoAGoFEgNUUEVyBRIDS1VMGhwSCjIwMjctMDItMTIoAGoFEgNLVUxyBRIDVFBFQgIBAUgBagQQABgBmAEB&hl=zh-TW&curr=TWD"
     }
   ],
   "records": [
@@ -835,39 +849,271 @@
       "checked_bags_per_person": 1,
       "checked_at": "2026-12-13T07:31:05.464883+00:00",
       "source": "Google Flights via fast-flights"
+    },
+    {
+      "id": "TPE-HKG-2027-02-08_2027-02-12|2026-12-13T12:01:05.241458+00:00|11658",
+      "route_key": "TPE-HKG-2027-02-08_2027-02-12",
+      "origin": "TPE",
+      "country": "香港",
+      "city": "香港",
+      "airport": "HKG",
+      "depart_date": "2027-02-08",
+      "return_date": "2027-02-12",
+      "price": 11658,
+      "currency": "TWD",
+      "adults": 2,
+      "cabin": "economy",
+      "direct_only": true,
+      "checked_bags_per_person": 1,
+      "checked_at": "2026-12-13T12:01:05.241458+00:00",
+      "source": "Google Flights via fast-flights"
+    },
+    {
+      "id": "TPE-MFM-2027-02-09_2027-02-13|2026-12-13T12:01:05.241458+00:00|17070",
+      "route_key": "TPE-MFM-2027-02-09_2027-02-13",
+      "origin": "TPE",
+      "country": "澳門",
+      "city": "澳門",
+      "airport": "MFM",
+      "depart_date": "2027-02-09",
+      "return_date": "2027-02-13",
+      "price": 17070,
+      "currency": "TWD",
+      "adults": 2,
+      "cabin": "economy",
+      "direct_only": true,
+      "checked_bags_per_person": 1,
+      "checked_at": "2026-12-13T12:01:05.241458+00:00",
+      "source": "Google Flights via fast-flights"
+    },
+    {
+      "id": "TPE-MNL-2027-02-09_2027-02-12|2026-12-13T12:01:05.241458+00:00|14794",
+      "route_key": "TPE-MNL-2027-02-09_2027-02-12",
+      "origin": "TPE",
+      "country": "菲律賓",
+      "city": "馬尼拉",
+      "airport": "MNL",
+      "depart_date": "2027-02-09",
+      "return_date": "2027-02-12",
+      "price": 14794,
+      "currency": "TWD",
+      "adults": 2,
+      "cabin": "economy",
+      "direct_only": true,
+      "checked_bags_per_person": 1,
+      "checked_at": "2026-12-13T12:01:05.241458+00:00",
+      "source": "Google Flights via fast-flights"
+    },
+    {
+      "id": "TPE-NRT-2027-02-08_2027-02-12|2026-12-13T12:01:05.241458+00:00|26764",
+      "route_key": "TPE-NRT-2027-02-08_2027-02-12",
+      "origin": "TPE",
+      "country": "日本",
+      "city": "東京成田",
+      "airport": "NRT",
+      "depart_date": "2027-02-08",
+      "return_date": "2027-02-12",
+      "price": 26764,
+      "currency": "TWD",
+      "adults": 2,
+      "cabin": "economy",
+      "direct_only": true,
+      "checked_bags_per_person": 1,
+      "checked_at": "2026-12-13T12:01:05.241458+00:00",
+      "source": "Google Flights via fast-flights"
+    },
+    {
+      "id": "TPE-HND-2027-02-08_2027-02-12|2026-12-13T12:01:05.241458+00:00|27376",
+      "route_key": "TPE-HND-2027-02-08_2027-02-12",
+      "origin": "TPE",
+      "country": "日本",
+      "city": "東京羽田",
+      "airport": "HND",
+      "depart_date": "2027-02-08",
+      "return_date": "2027-02-12",
+      "price": 27376,
+      "currency": "TWD",
+      "adults": 2,
+      "cabin": "economy",
+      "direct_only": true,
+      "checked_bags_per_person": 1,
+      "checked_at": "2026-12-13T12:01:05.241458+00:00",
+      "source": "Google Flights via fast-flights"
+    },
+    {
+      "id": "TPE-KIX-2027-02-08_2027-02-12|2026-12-13T12:01:05.241458+00:00|23964",
+      "route_key": "TPE-KIX-2027-02-08_2027-02-12",
+      "origin": "TPE",
+      "country": "日本",
+      "city": "大阪關西",
+      "airport": "KIX",
+      "depart_date": "2027-02-08",
+      "return_date": "2027-02-12",
+      "price": 23964,
+      "currency": "TWD",
+      "adults": 2,
+      "cabin": "economy",
+      "direct_only": true,
+      "checked_bags_per_person": 1,
+      "checked_at": "2026-12-13T12:01:05.241458+00:00",
+      "source": "Google Flights via fast-flights"
+    },
+    {
+      "id": "TPE-FUK-2027-02-08_2027-02-12|2026-12-13T12:01:05.241458+00:00|30560",
+      "route_key": "TPE-FUK-2027-02-08_2027-02-12",
+      "origin": "TPE",
+      "country": "日本",
+      "city": "福岡",
+      "airport": "FUK",
+      "depart_date": "2027-02-08",
+      "return_date": "2027-02-12",
+      "price": 30560,
+      "currency": "TWD",
+      "adults": 2,
+      "cabin": "economy",
+      "direct_only": true,
+      "checked_bags_per_person": 1,
+      "checked_at": "2026-12-13T12:01:05.241458+00:00",
+      "source": "Google Flights via fast-flights"
+    },
+    {
+      "id": "TPE-CTS-2027-02-08_2027-02-12|2026-12-13T12:01:05.241458+00:00|57634",
+      "route_key": "TPE-CTS-2027-02-08_2027-02-12",
+      "origin": "TPE",
+      "country": "日本",
+      "city": "札幌新千歲",
+      "airport": "CTS",
+      "depart_date": "2027-02-08",
+      "return_date": "2027-02-12",
+      "price": 57634,
+      "currency": "TWD",
+      "adults": 2,
+      "cabin": "economy",
+      "direct_only": true,
+      "checked_bags_per_person": 1,
+      "checked_at": "2026-12-13T12:01:05.241458+00:00",
+      "source": "Google Flights via fast-flights"
+    },
+    {
+      "id": "TPE-NGO-2027-02-08_2027-02-12|2026-12-13T12:01:05.241458+00:00|45796",
+      "route_key": "TPE-NGO-2027-02-08_2027-02-12",
+      "origin": "TPE",
+      "country": "日本",
+      "city": "名古屋",
+      "airport": "NGO",
+      "depart_date": "2027-02-08",
+      "return_date": "2027-02-12",
+      "price": 45796,
+      "currency": "TWD",
+      "adults": 2,
+      "cabin": "economy",
+      "direct_only": true,
+      "checked_bags_per_person": 1,
+      "checked_at": "2026-12-13T12:01:05.241458+00:00",
+      "source": "Google Flights via fast-flights"
+    },
+    {
+      "id": "TPE-OKA-2027-02-10_2027-02-14|2026-12-13T12:01:05.241458+00:00|17780",
+      "route_key": "TPE-OKA-2027-02-10_2027-02-14",
+      "origin": "TPE",
+      "country": "日本",
+      "city": "沖繩",
+      "airport": "OKA",
+      "depart_date": "2027-02-10",
+      "return_date": "2027-02-14",
+      "price": 17780,
+      "currency": "TWD",
+      "adults": 2,
+      "cabin": "economy",
+      "direct_only": true,
+      "checked_bags_per_person": 1,
+      "checked_at": "2026-12-13T12:01:05.241458+00:00",
+      "source": "Google Flights via fast-flights"
+    },
+    {
+      "id": "TPE-ICN-2027-02-08_2027-02-12|2026-12-13T12:01:05.241458+00:00|21668",
+      "route_key": "TPE-ICN-2027-02-08_2027-02-12",
+      "origin": "TPE",
+      "country": "韓國",
+      "city": "首爾仁川",
+      "airport": "ICN",
+      "depart_date": "2027-02-08",
+      "return_date": "2027-02-12",
+      "price": 21668,
+      "currency": "TWD",
+      "adults": 2,
+      "cabin": "economy",
+      "direct_only": true,
+      "checked_bags_per_person": 1,
+      "checked_at": "2026-12-13T12:01:05.241458+00:00",
+      "source": "Google Flights via fast-flights"
+    },
+    {
+      "id": "TPE-PUS-2027-02-08_2027-02-12|2026-12-13T12:01:05.241458+00:00|30004",
+      "route_key": "TPE-PUS-2027-02-08_2027-02-12",
+      "origin": "TPE",
+      "country": "韓國",
+      "city": "釜山",
+      "airport": "PUS",
+      "depart_date": "2027-02-08",
+      "return_date": "2027-02-12",
+      "price": 30004,
+      "currency": "TWD",
+      "adults": 2,
+      "cabin": "economy",
+      "direct_only": true,
+      "checked_bags_per_person": 1,
+      "checked_at": "2026-12-13T12:01:05.241458+00:00",
+      "source": "Google Flights via fast-flights"
+    },
+    {
+      "id": "TPE-SIN-2027-02-08_2027-02-12|2026-12-13T12:01:05.241458+00:00|26862",
+      "route_key": "TPE-SIN-2027-02-08_2027-02-12",
+      "origin": "TPE",
+      "country": "新加坡",
+      "city": "新加坡",
+      "airport": "SIN",
+      "depart_date": "2027-02-08",
+      "return_date": "2027-02-12",
+      "price": 26862,
+      "currency": "TWD",
+      "adults": 2,
+      "cabin": "economy",
+      "direct_only": true,
+      "checked_bags_per_person": 1,
+      "checked_at": "2026-12-13T12:01:05.241458+00:00",
+      "source": "Google Flights via fast-flights"
+    },
+    {
+      "id": "TPE-KUL-2027-02-08_2027-02-12|2026-12-13T12:01:05.241458+00:00|45428",
+      "route_key": "TPE-KUL-2027-02-08_2027-02-12",
+      "origin": "TPE",
+      "country": "馬來西亞",
+      "city": "吉隆坡",
+      "airport": "KUL",
+      "depart_date": "2027-02-08",
+      "return_date": "2027-02-12",
+      "price": 45428,
+      "currency": "TWD",
+      "adults": 2,
+      "cabin": "economy",
+      "direct_only": true,
+      "checked_bags_per_person": 1,
+      "checked_at": "2026-12-13T12:01:05.241458+00:00",
+      "source": "Google Flights via fast-flights"
     }
   ],
   "summary": {
-    "updated_at": "2026-12-13T07:31:05.464883+00:00",
+    "updated_at": "2026-12-13T12:01:05.241458+00:00",
     "route_count": 14,
-    "last_run_success_count": 9,
-    "last_run_failure_count": 5,
-    "last_run_failures": [
-      {
-        "airport": "MNL",
-        "error": "AttributeError: 'NoneType' object has no attribute 'text'"
-      },
-      {
-        "airport": "NRT",
-        "error": "IndexError: list index out of range"
-      },
-      {
-        "airport": "FUK",
-        "error": "FlightsNotFound: no flights found; received error"
-      },
-      {
-        "airport": "NGO",
-        "error": "AttributeError: 'NoneType' object has no attribute 'text'"
-      },
-      {
-        "airport": "PUS",
-        "error": "FlightsNotFound: no flights found; received error"
-      }
-    ],
-    "today_success_count": 33,
-    "last_notification_at": "2026-12-12T18:06:27.506641+00:00",
+    "last_run_success_count": 14,
+    "last_run_failure_count": 0,
+    "last_run_failures": [],
+    "today_success_count": 47,
+    "last_notification_at": "2026-12-13T12:01:05.241458+00:00",
     "last_notified_airports": [
-      "KUL"
+      "NRT",
+      "PUS"
     ],
     "pending_alert_count": 0
   },
@@ -888,19 +1134,20 @@
       "currency": "TWD",
       "direct_only": true,
       "checked_bags_per_person": 1,
-      "latest_price": 11490,
+      "latest_price": 11658,
       "last_notified_price": 11658,
       "last_notified_at": "2026-12-12T16:50:03.390539+00:00",
-      "last_success_at": "2026-12-13T07:31:05.464883+00:00",
-      "last_attempt_at": "2026-12-13T07:31:05.464883+00:00",
+      "last_success_at": "2026-12-13T12:01:05.241458+00:00",
+      "last_attempt_at": "2026-12-13T12:01:05.241458+00:00",
       "last_error": null,
-      "drop_percent_vs_notified": 1.44,
-      "count": 3,
+      "drop_percent_vs_notified": 0.0,
+      "count": 4,
       "lowest_price": 11490,
       "highest_price": 11658,
-      "average_price": 11602,
-      "trend_7d_percent": -1.44,
-      "trend_30d_percent": -1.44
+      "average_price": 11616,
+      "trend_7d_percent": 0.0,
+      "trend_30d_percent": 0.0,
+      "search_url": "https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDItMDgoAGoFEgNUUEVyBRIDSEtHGhwSCjIwMjctMDItMTIoAGoFEgNIS0dyBRIDVFBFQgIBAUgBagQQABgBmAEB&hl=zh-TW&curr=TWD"
     },
     "TPE-MFM-2027-02-09_2027-02-13": {
       "key": "TPE-MFM-2027-02-09_2027-02-13",
@@ -921,16 +1168,17 @@
       "latest_price": 17070,
       "last_notified_price": 17070,
       "last_notified_at": "2026-12-12T16:50:03.390539+00:00",
-      "last_success_at": "2026-12-13T07:31:05.464883+00:00",
-      "last_attempt_at": "2026-12-13T07:31:05.464883+00:00",
+      "last_success_at": "2026-12-13T12:01:05.241458+00:00",
+      "last_attempt_at": "2026-12-13T12:01:05.241458+00:00",
       "last_error": null,
       "drop_percent_vs_notified": 0.0,
-      "count": 3,
+      "count": 4,
       "lowest_price": 17070,
       "highest_price": 17070,
       "average_price": 17070,
       "trend_7d_percent": 0.0,
-      "trend_30d_percent": 0.0
+      "trend_30d_percent": 0.0,
+      "search_url": "https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDItMDkoAGoFEgNUUEVyBRIDTUZNGhwSCjIwMjctMDItMTMoAGoFEgNNRk1yBRIDVFBFQgIBAUgBagQQABgBmAEB&hl=zh-TW&curr=TWD"
     },
     "TPE-MNL-2027-02-09_2027-02-12": {
       "key": "TPE-MNL-2027-02-09_2027-02-12",
@@ -951,16 +1199,17 @@
       "latest_price": 14794,
       "last_notified_price": 14794,
       "last_notified_at": "2026-12-12T16:50:03.390539+00:00",
-      "last_success_at": "2026-12-12T18:06:27.506641+00:00",
-      "last_attempt_at": "2026-12-13T07:31:05.464883+00:00",
-      "last_error": "AttributeError: 'NoneType' object has no attribute 'text'",
+      "last_success_at": "2026-12-13T12:01:05.241458+00:00",
+      "last_attempt_at": "2026-12-13T12:01:05.241458+00:00",
+      "last_error": null,
       "drop_percent_vs_notified": 0.0,
-      "count": 3,
+      "count": 4,
       "lowest_price": 14794,
       "highest_price": 14794,
       "average_price": 14794,
       "trend_7d_percent": 0.0,
-      "trend_30d_percent": 0.0
+      "trend_30d_percent": 0.0,
+      "search_url": "https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDItMDkoAGoFEgNUUEVyBRIDTU5MGhwSCjIwMjctMDItMTIoAGoFEgNNTkxyBRIDVFBFQgIBAUgBagQQABgBmAEB&hl=zh-TW&curr=TWD"
     },
     "TPE-NRT-2027-02-08_2027-02-12": {
       "key": "TPE-NRT-2027-02-08_2027-02-12",
@@ -978,19 +1227,20 @@
       "currency": "TWD",
       "direct_only": true,
       "checked_bags_per_person": 1,
-      "latest_price": null,
-      "last_notified_price": null,
-      "last_notified_at": null,
-      "last_success_at": null,
-      "last_attempt_at": "2026-12-13T07:31:05.464883+00:00",
-      "last_error": "IndexError: list index out of range",
-      "drop_percent_vs_notified": null,
-      "count": 0,
-      "lowest_price": null,
-      "highest_price": null,
-      "average_price": null,
+      "latest_price": 26764,
+      "last_notified_price": 26764,
+      "last_notified_at": "2026-12-13T12:01:05.241458+00:00",
+      "last_success_at": "2026-12-13T12:01:05.241458+00:00",
+      "last_attempt_at": "2026-12-13T12:01:05.241458+00:00",
+      "last_error": null,
+      "drop_percent_vs_notified": 0.0,
+      "count": 1,
+      "lowest_price": 26764,
+      "highest_price": 26764,
+      "average_price": 26764,
       "trend_7d_percent": null,
-      "trend_30d_percent": null
+      "trend_30d_percent": null,
+      "search_url": "https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDItMDgoAGoFEgNUUEVyBRIDTlJUGhwSCjIwMjctMDItMTIoAGoFEgNOUlRyBRIDVFBFQgIBAUgBagQQABgBmAEB&hl=zh-TW&curr=TWD"
     },
     "TPE-HND-2027-02-08_2027-02-12": {
       "key": "TPE-HND-2027-02-08_2027-02-12",
@@ -1011,16 +1261,17 @@
       "latest_price": 27376,
       "last_notified_price": 27376,
       "last_notified_at": "2026-12-12T17:51:58.858514+00:00",
-      "last_success_at": "2026-12-13T07:31:05.464883+00:00",
-      "last_attempt_at": "2026-12-13T07:31:05.464883+00:00",
+      "last_success_at": "2026-12-13T12:01:05.241458+00:00",
+      "last_attempt_at": "2026-12-13T12:01:05.241458+00:00",
       "last_error": null,
       "drop_percent_vs_notified": 0.0,
-      "count": 3,
+      "count": 4,
       "lowest_price": 27376,
       "highest_price": 27376,
       "average_price": 27376,
       "trend_7d_percent": 0.0,
-      "trend_30d_percent": 0.0
+      "trend_30d_percent": 0.0,
+      "search_url": "https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDItMDgoAGoFEgNUUEVyBRIDSE5EGhwSCjIwMjctMDItMTIoAGoFEgNITkRyBRIDVFBFQgIBAUgBagQQABgBmAEB&hl=zh-TW&curr=TWD"
     },
     "TPE-KIX-2027-02-08_2027-02-12": {
       "key": "TPE-KIX-2027-02-08_2027-02-12",
@@ -1041,16 +1292,17 @@
       "latest_price": 23964,
       "last_notified_price": 22764,
       "last_notified_at": "2026-12-12T17:51:58.858514+00:00",
-      "last_success_at": "2026-12-13T07:31:05.464883+00:00",
-      "last_attempt_at": "2026-12-13T07:31:05.464883+00:00",
+      "last_success_at": "2026-12-13T12:01:05.241458+00:00",
+      "last_attempt_at": "2026-12-13T12:01:05.241458+00:00",
       "last_error": null,
       "drop_percent_vs_notified": -5.27,
-      "count": 3,
+      "count": 4,
       "lowest_price": 22764,
       "highest_price": 23964,
-      "average_price": 23164,
+      "average_price": 23364,
       "trend_7d_percent": 5.27,
-      "trend_30d_percent": 5.27
+      "trend_30d_percent": 5.27,
+      "search_url": "https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDItMDgoAGoFEgNUUEVyBRIDS0lYGhwSCjIwMjctMDItMTIoAGoFEgNLSVhyBRIDVFBFQgIBAUgBagQQABgBmAEB&hl=zh-TW&curr=TWD"
     },
     "TPE-FUK-2027-02-08_2027-02-12": {
       "key": "TPE-FUK-2027-02-08_2027-02-12",
@@ -1071,16 +1323,17 @@
       "latest_price": 30560,
       "last_notified_price": 30560,
       "last_notified_at": "2026-12-12T17:51:58.858514+00:00",
-      "last_success_at": "2026-12-12T18:06:27.506641+00:00",
-      "last_attempt_at": "2026-12-13T07:31:05.464883+00:00",
-      "last_error": "FlightsNotFound: no flights found; received error",
+      "last_success_at": "2026-12-13T12:01:05.241458+00:00",
+      "last_attempt_at": "2026-12-13T12:01:05.241458+00:00",
+      "last_error": null,
       "drop_percent_vs_notified": 0.0,
-      "count": 2,
+      "count": 3,
       "lowest_price": 30560,
       "highest_price": 30560,
       "average_price": 30560,
       "trend_7d_percent": 0.0,
-      "trend_30d_percent": 0.0
+      "trend_30d_percent": 0.0,
+      "search_url": "https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDItMDgoAGoFEgNUUEVyBRIDRlVLGhwSCjIwMjctMDItMTIoAGoFEgNGVUtyBRIDVFBFQgIBAUgBagQQABgBmAEB&hl=zh-TW&curr=TWD"
     },
     "TPE-CTS-2027-02-08_2027-02-12": {
       "key": "TPE-CTS-2027-02-08_2027-02-12",
@@ -1098,19 +1351,20 @@
       "currency": "TWD",
       "direct_only": true,
       "checked_bags_per_person": 1,
-      "latest_price": 56270,
+      "latest_price": 57634,
       "last_notified_price": 57634,
       "last_notified_at": "2026-12-12T17:51:58.858514+00:00",
-      "last_success_at": "2026-12-13T07:31:05.464883+00:00",
-      "last_attempt_at": "2026-12-13T07:31:05.464883+00:00",
+      "last_success_at": "2026-12-13T12:01:05.241458+00:00",
+      "last_attempt_at": "2026-12-13T12:01:05.241458+00:00",
       "last_error": null,
-      "drop_percent_vs_notified": 2.37,
-      "count": 3,
+      "drop_percent_vs_notified": 0.0,
+      "count": 4,
       "lowest_price": 56270,
       "highest_price": 57634,
-      "average_price": 57179,
-      "trend_7d_percent": -2.37,
-      "trend_30d_percent": -2.37
+      "average_price": 57293,
+      "trend_7d_percent": 0.0,
+      "trend_30d_percent": 0.0,
+      "search_url": "https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDItMDgoAGoFEgNUUEVyBRIDQ1RTGhwSCjIwMjctMDItMTIoAGoFEgNDVFNyBRIDVFBFQgIBAUgBagQQABgBmAEB&hl=zh-TW&curr=TWD"
     },
     "TPE-NGO-2027-02-08_2027-02-12": {
       "key": "TPE-NGO-2027-02-08_2027-02-12",
@@ -1128,19 +1382,20 @@
       "currency": "TWD",
       "direct_only": true,
       "checked_bags_per_person": 1,
-      "latest_price": 43514,
+      "latest_price": 45796,
       "last_notified_price": 43514,
       "last_notified_at": "2026-12-12T17:51:58.858514+00:00",
-      "last_success_at": "2026-12-12T18:06:27.506641+00:00",
-      "last_attempt_at": "2026-12-13T07:31:05.464883+00:00",
-      "last_error": "AttributeError: 'NoneType' object has no attribute 'text'",
-      "drop_percent_vs_notified": 0.0,
-      "count": 2,
+      "last_success_at": "2026-12-13T12:01:05.241458+00:00",
+      "last_attempt_at": "2026-12-13T12:01:05.241458+00:00",
+      "last_error": null,
+      "drop_percent_vs_notified": -5.24,
+      "count": 3,
       "lowest_price": 43514,
-      "highest_price": 43514,
-      "average_price": 43514,
-      "trend_7d_percent": 0.0,
-      "trend_30d_percent": 0.0
+      "highest_price": 45796,
+      "average_price": 44275,
+      "trend_7d_percent": 5.24,
+      "trend_30d_percent": 5.24,
+      "search_url": "https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDItMDgoAGoFEgNUUEVyBRIDTkdPGhwSCjIwMjctMDItMTIoAGoFEgNOR09yBRIDVFBFQgIBAUgBagQQABgBmAEB&hl=zh-TW&curr=TWD"
     },
     "TPE-OKA-2027-02-10_2027-02-14": {
       "key": "TPE-OKA-2027-02-10_2027-02-14",
@@ -1161,16 +1416,17 @@
       "latest_price": 17780,
       "last_notified_price": 16380,
       "last_notified_at": "2026-12-12T16:50:03.390539+00:00",
-      "last_success_at": "2026-12-13T07:31:05.464883+00:00",
-      "last_attempt_at": "2026-12-13T07:31:05.464883+00:00",
+      "last_success_at": "2026-12-13T12:01:05.241458+00:00",
+      "last_attempt_at": "2026-12-13T12:01:05.241458+00:00",
       "last_error": null,
       "drop_percent_vs_notified": -8.55,
-      "count": 3,
+      "count": 4,
       "lowest_price": 16380,
       "highest_price": 17780,
-      "average_price": 16847,
+      "average_price": 17080,
       "trend_7d_percent": 8.55,
-      "trend_30d_percent": 8.55
+      "trend_30d_percent": 8.55,
+      "search_url": "https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDItMTAoAGoFEgNUUEVyBRIDT0tBGhwSCjIwMjctMDItMTQoAGoFEgNPS0FyBRIDVFBFQgIBAUgBagQQABgBmAEB&hl=zh-TW&curr=TWD"
     },
     "TPE-ICN-2027-02-08_2027-02-12": {
       "key": "TPE-ICN-2027-02-08_2027-02-12",
@@ -1188,19 +1444,20 @@
       "currency": "TWD",
       "direct_only": true,
       "checked_bags_per_person": 1,
-      "latest_price": 26710,
+      "latest_price": 21668,
       "last_notified_price": 21668,
       "last_notified_at": "2026-12-12T17:51:58.858514+00:00",
-      "last_success_at": "2026-12-13T07:31:05.464883+00:00",
-      "last_attempt_at": "2026-12-13T07:31:05.464883+00:00",
+      "last_success_at": "2026-12-13T12:01:05.241458+00:00",
+      "last_attempt_at": "2026-12-13T12:01:05.241458+00:00",
       "last_error": null,
-      "drop_percent_vs_notified": -23.27,
-      "count": 3,
+      "drop_percent_vs_notified": 0.0,
+      "count": 4,
       "lowest_price": 21668,
       "highest_price": 26710,
-      "average_price": 23349,
-      "trend_7d_percent": 23.27,
-      "trend_30d_percent": 23.27
+      "average_price": 22928,
+      "trend_7d_percent": 0.0,
+      "trend_30d_percent": 0.0,
+      "search_url": "https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDItMDgoAGoFEgNUUEVyBRIDSUNOGhwSCjIwMjctMDItMTIoAGoFEgNJQ05yBRIDVFBFQgIBAUgBagQQABgBmAEB&hl=zh-TW&curr=TWD"
     },
     "TPE-PUS-2027-02-08_2027-02-12": {
       "key": "TPE-PUS-2027-02-08_2027-02-12",
@@ -1218,19 +1475,20 @@
       "currency": "TWD",
       "direct_only": true,
       "checked_bags_per_person": 1,
-      "latest_price": null,
-      "last_notified_price": null,
-      "last_notified_at": null,
-      "last_success_at": null,
-      "last_attempt_at": "2026-12-13T07:31:05.464883+00:00",
-      "last_error": "FlightsNotFound: no flights found; received error",
-      "drop_percent_vs_notified": null,
-      "count": 0,
-      "lowest_price": null,
-      "highest_price": null,
-      "average_price": null,
+      "latest_price": 30004,
+      "last_notified_price": 30004,
+      "last_notified_at": "2026-12-13T12:01:05.241458+00:00",
+      "last_success_at": "2026-12-13T12:01:05.241458+00:00",
+      "last_attempt_at": "2026-12-13T12:01:05.241458+00:00",
+      "last_error": null,
+      "drop_percent_vs_notified": 0.0,
+      "count": 1,
+      "lowest_price": 30004,
+      "highest_price": 30004,
+      "average_price": 30004,
       "trend_7d_percent": null,
-      "trend_30d_percent": null
+      "trend_30d_percent": null,
+      "search_url": "https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDItMDgoAGoFEgNUUEVyBRIDUFVTGhwSCjIwMjctMDItMTIoAGoFEgNQVVNyBRIDVFBFQgIBAUgBagQQABgBmAEB&hl=zh-TW&curr=TWD"
     },
     "TPE-SIN-2027-02-08_2027-02-12": {
       "key": "TPE-SIN-2027-02-08_2027-02-12",
@@ -1251,16 +1509,17 @@
       "latest_price": 26862,
       "last_notified_price": 26862,
       "last_notified_at": "2026-12-12T17:51:58.858514+00:00",
-      "last_success_at": "2026-12-13T07:31:05.464883+00:00",
-      "last_attempt_at": "2026-12-13T07:31:05.464883+00:00",
+      "last_success_at": "2026-12-13T12:01:05.241458+00:00",
+      "last_attempt_at": "2026-12-13T12:01:05.241458+00:00",
       "last_error": null,
       "drop_percent_vs_notified": 0.0,
-      "count": 3,
+      "count": 4,
       "lowest_price": 26862,
       "highest_price": 26862,
       "average_price": 26862,
       "trend_7d_percent": 0.0,
-      "trend_30d_percent": 0.0
+      "trend_30d_percent": 0.0,
+      "search_url": "https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDItMDgoAGoFEgNUUEVyBRIDU0lOGhwSCjIwMjctMDItMTIoAGoFEgNTSU5yBRIDVFBFQgIBAUgBagQQABgBmAEB&hl=zh-TW&curr=TWD"
     },
     "TPE-KUL-2027-02-08_2027-02-12": {
       "key": "TPE-KUL-2027-02-08_2027-02-12",
@@ -1281,16 +1540,17 @@
       "latest_price": 45428,
       "last_notified_price": 43312,
       "last_notified_at": "2026-12-12T18:06:27.506641+00:00",
-      "last_success_at": "2026-12-13T07:31:05.464883+00:00",
-      "last_attempt_at": "2026-12-13T07:31:05.464883+00:00",
+      "last_success_at": "2026-12-13T12:01:05.241458+00:00",
+      "last_attempt_at": "2026-12-13T12:01:05.241458+00:00",
       "last_error": null,
       "drop_percent_vs_notified": -4.89,
-      "count": 2,
+      "count": 3,
       "lowest_price": 43312,
       "highest_price": 45428,
-      "average_price": 44370,
+      "average_price": 44723,
       "trend_7d_percent": 4.89,
-      "trend_30d_percent": 4.89
+      "trend_30d_percent": 4.89,
+      "search_url": "https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDItMDgoAGoFEgNUUEVyBRIDS1VMGhwSCjIwMjctMDItMTIoAGoFEgNLVUxyBRIDVFBFQgIBAUgBagQQABgBmAEB&hl=zh-TW&curr=TWD"
     }
   }
 }
