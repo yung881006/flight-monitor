@@ -99,3 +99,11 @@ input[type=text]:focus{outline:2px solid rgba(56,189,248,.7);outline-offset:1px}
 .nights{font-weight:800;color:#bae6fd;font-size:15px;padding-bottom:10px}
 button.danger{border-color:rgba(248,113,113,.55);color:#fecaca}
 button.danger:hover{background:rgba(220,38,38,.3);border-color:rgba(248,113,113,.9)}
+
+/* 分頁可點性修復 */
+.tabs{position:relative;z-index:10}
+.tabs button{pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:rgba(56,189,248,.35);min-height:48px}
+@media(max-width:560px){
+  .card,.panel,.stat{backdrop-filter:blur(8px) saturate(140%);-webkit-backdrop-filter:blur(8px) saturate(140%)}
+  body{background-attachment:scroll}
+}

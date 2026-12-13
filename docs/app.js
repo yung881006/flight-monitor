@@ -1,4 +1,29 @@
 "use strict";
+
+/* ===== 分頁切換：最先獨立綁定，其他功能錯誤不影響分頁 ===== */
+(function bindTabs(){
+  function activate(tab, btn){
+    document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("active", b === btn));
+    ["radar","hotels","planner","watch"].forEach(t => {
+      const page = document.getElementById("tab-" + t);
+      if (page) page.hidden = t !== tab;
+    });
+    try { if (tab === "hotels" && typeof renderHotels === "function") renderHotels(); } catch(e){ console.error(e); }
+    try { if (tab === "watch" && typeof renderWatch === "function") renderWatch(); } catch(e){ console.error(e); }
+  }
+  function bind(){
+    const nav = document.getElementById("tabs");
+    if (!nav || nav.dataset.bound) return;
+    nav.dataset.bound = "1";
+    nav.addEventListener("click", e => {
+      const btn = e.target.closest ? e.target.closest("[data-tab]") : null;
+      if (btn) activate(btn.dataset.tab, btn);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind);
+  else bind();
+})();
+
 let DATA = null, category = "all", selectedKey = null, rangeDays = 30, chart = null;
 
 const fmt = n => n == null ? "—" : "NT$" + Number(n).toLocaleString("zh-TW");
@@ -70,6 +95,53 @@ function googleFlightsUrl(r) {
   return "https://www.google.com/travel/flights?hl=zh-TW&curr=TWD";
 }
 
+// === TFS encoder start ===
+// 依自訂目的地/日期/人數即時產生 Google Flights tfs（protobuf + base64url），
+// 結構與查價程式 flight_search.py（fast-flights）產生的完全相同：
+// 每航段 {2:日期, 5:0(直飛), 13:{2:出發機場}, 14:{2:抵達機場}}，
+// 8:乘客 packed（每位成人一個 1）、9:1(經濟艙)、13:{2:0,3:1}(託運需求)、19:1(來回)。
+// 自訂監控/行程規劃必須用這個，不能用固定監控日期的 TFS_FALLBACK，
+// 否則使用者選 02-01/02-10 點開會跳到監控日期 02-08/02-12。
+function tfsVarint(n) {
+  const out = [];
+  do { let b = n & 0x7f; n >>>= 7; if (n) b |= 0x80; out.push(b); } while (n);
+  return out;
+}
+const tfsTag = (field, wire) => tfsVarint((field << 3) | wire);
+const tfsBytes = (field, bytes) => [...tfsTag(field, 2), ...tfsVarint(bytes.length), ...bytes];
+const tfsString = (field, s) => tfsBytes(field, [...new TextEncoder().encode(s)]);
+const tfsInt = (field, n) => [...tfsTag(field, 0), ...tfsVarint(n)];
+function tfsLeg(date, from, to) {
+  const leg = [
+    ...tfsString(2, date),
+    ...tfsInt(5, 0),
+    ...tfsBytes(13, tfsString(2, from)),
+    ...tfsBytes(14, tfsString(2, to)),
+  ];
+  return tfsBytes(3, leg);
+}
+function googleFlightsTfs(code, depart, ret, people) {
+  const adults = Math.max(1, Math.min(9, Number(people) || 1));
+  const bytes = [
+    ...tfsLeg(depart, "TPE", code),
+    ...tfsLeg(ret, code, "TPE"),
+    ...tfsBytes(8, Array(adults).fill(1)),
+    ...tfsInt(9, 1),
+    ...tfsBytes(13, [...tfsInt(2, 0), ...tfsInt(3, 1)]),
+    ...tfsInt(19, 1),
+  ];
+  let bin = "";
+  bytes.forEach(b => { bin += String.fromCharCode(b); });
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function googleFlightsCustomUrl(code, depart, ret, people) {
+  if (!/^[A-Z]{3}$/.test(code || "")) return null;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(depart || "") || !/^\d{4}-\d{2}-\d{2}$/.test(ret || "")) return null;
+  return "https://www.google.com/travel/flights?tfs=" +
+    googleFlightsTfs(code, depart, ret, people) + "&hl=zh-TW&curr=TWD";
+}
+// === TFS encoder end ===
+
 function renderCards() {
   const stateOf = r => (DATA.route_state || {})[r.key] || {};
   const routes = (DATA.routes || [])
@@ -130,6 +202,7 @@ function renderChart() {
   const avg = Math.round(prices.reduce((a, b) => a + b, 0) / prices.length);
   const low = Math.min(...prices);
   note.innerHTML = `最新 ${fmt(prices[prices.length - 1])}・歷史最低 ${fmt(low)}・平均 ${fmt(avg)}・共 ${rows.length} 筆` + sourceLink;
+  if (typeof Chart === "undefined") { note.innerHTML += "（走勢圖元件載入失敗，價格卡片不受影響）"; return; }
   chart = new Chart(document.getElementById("chart"), {
     type: "line",
     data: {
@@ -321,13 +394,10 @@ return [
 
 function flightLinks(code, cityName, depart, ret, people) {
 const links = [];
-const monitored = routeDates(code);
-if (CITIES[code] && depart === monitored[0] && ret === monitored[1]) {
-links.push(["Google Flights 查價", googleFlightsUrl({ key: `TPE-${code}-${depart}_${ret}`})]);
-} else {
-const q = encodeURIComponent(`Flights from TPE to ${cityName} ${depart} ${ret} ${people} adults`);
-links.push(["Google Flights 查價", `https://www.google.com/travel/flights?q=${q}&hl=zh-TW&curr=TWD`]);
-}
+// 一律依使用者選的日期/人數即時產生 tfs；無機場代碼時不給 Google Flights
+// 連結（給了也會跳錯日期），呼叫端會標示需補機場代碼。
+const gf = googleFlightsCustomUrl(code, depart, ret, people);
+if (gf) links.push(["Google Flights 查價", gf]);
 if (/^[A-Z]{3}$/.test(code)) {
 links.push(["Skyscanner 查價", `https://www.skyscanner.com.tw/transport/flights/tpe/${code.toLowerCase()}/${yymmdd(depart)}/${yymmdd(ret)}/?adults=${people}&adultsv2=${people}&cabinclass=economy&currency=TWD&locale=zh-TW`]);
 links.push(["Trip.com 機票", `https://tw.trip.com/flights/showfarefirst?dcity=tpe&acity=${code.toLowerCase()}&ddate=${depart}&rdate=${ret}&triptype=rt&class=y&quantity=${people}&searchboxarg=t&locale=zh-TW&curr=TWD`]);
@@ -340,7 +410,7 @@ const linkRow = links => `<div class="link-row">${links.map(([t, u]) => `<a clas
 function renderHotels() {
 const code = document.getElementById("hotel-city").value;
 const custom = document.getElementById("hotel-custom-city").value.trim();
-const city = CITIES[code];
+const city = CITIES[code] || CITIES.HKG;
 const checkin = document.getElementById("hotel-checkin").value;
 const checkout = document.getElementById("hotel-checkout").value;
 const guests = document.getElementById("hotel-guests").value;
@@ -405,7 +475,7 @@ tip: "熱門餐廳與景點提早訂位購票",
 function buildPlanText() {
 const code = document.getElementById("plan-city").value;
 const custom = document.getElementById("plan-custom-city").value.trim();
-const city = custom? {...GENERIC_CITY, name: custom, en: custom}: CITIES[code];
+const city = custom? {...GENERIC_CITY, name: custom, en: custom}: (CITIES[code] || CITIES.HKG);
 const depart = document.getElementById("plan-depart").value;
 const ret = document.getElementById("plan-return").value;
 const nights = nightsBetween(depart, ret);
@@ -473,7 +543,9 @@ lines.push("🎒 打包清單");
 lines.push("護照、錢包與信用卡、手機充電線與轉接頭、行動電源（隨身）、換洗衣物、盥洗用品、常備藥、雨傘、購物袋、伴手禮空間（行李箱留空位）");
 lines.push("");
 lines.push("🔗 查價連結（帶入你的日期／人數／房間數）");
-flightLinks(custom? "": code, city.en, depart, ret, people).forEach(([t, u]) => lines.push(`・${t}：${u}`));
+const planCode = custom? ((custom.toUpperCase().match(/\b([A-Z]{3})\b/) || [])[1] || ""): code;
+flightLinks(planCode, city.en, depart, ret, people).forEach(([t, u]) => lines.push(`・${t}：${u}`));
+if (!/^[A-Z]{3}$/.test(planCode)) lines.push("・機票連結：自填城市未附機場代碼（例如「曼谷 BKK」），補上代碼才能產生 Google Flights／Skyscanner／Trip.com 連結");
 hotelLinks(city.en, depart, ret, people, rooms).forEach(([t, u]) => lines.push(`・飯店 ${t}：${u}`));
 lines.push("（行程為模板產生、非即時查價；價格以訂票／訂房網站即時顯示為準）");
 return lines.join("\n");
@@ -513,7 +585,7 @@ return `<article class="card">
 <div class="card-top"><div class="city">⭐ ${esc(w.name)}</div><span class="code">${esc(w.code || "自訂")}</span></div>
 <p class="hotel-note">${esc(w.depart)}（${weekdayZh(w.depart)}）去／${esc(w.ret)}（${weekdayZh(w.ret)}）回・${n > 0? (n + 1) + " 天 " + n + " 夜": ""}・${w.people} 人・${w.rooms} 間房</p>
 ${w.note? `<p class="hotel-note">備註：${esc(w.note)}</p>`: ""}
-<p class="hotel-note">✈️ 機票（即時查價）</p>${linkRow(fl)}
+<p class="hotel-note">✈️ 機票（即時查價）</p>${fl.length? linkRow(fl): `<p class="hotel-note">⚠️ 未附機場代碼，無法產生機票連結；刪除後以「城市＋代碼」（例如「曼谷 BKK」）重新新增即可。</p>`}
 <p class="hotel-note">🏨 飯店（即時查價）</p>${linkRow(hl)}
 <div class="link-row"><button class="danger" data-watch-del="${i}">刪除這筆</button></div>
 </article>`;
@@ -532,7 +604,7 @@ const item = custom
 ? { code: codeMatch? codeMatch[1]: "", name: custom, en: custom.replace(/\b[A-Z]{3}\b/i, "").trim() || custom,
 depart, ret, people: document.getElementById("watch-people").value,
 rooms: document.getElementById("watch-rooms").value, note: document.getElementById("watch-note").value.trim()}
-: { code, name: CITIES[code].name, en: CITIES[code].en,
+: { code: CITIES[code]? code: "HKG", name: (CITIES[code]||CITIES.HKG).name, en: (CITIES[code]||CITIES.HKG).en,
 depart, ret, people: document.getElementById("watch-people").value,
 rooms: document.getElementById("watch-rooms").value, note: document.getElementById("watch-note").value.trim()};
 const list = loadWatch();
@@ -554,16 +626,7 @@ const options = AIRPORTS.map(c => `<option value="${c}">${CITIES[c].name} ${c}</
 fillSelect("hotel-guests", 1, 8, 2, "人"); fillSelect("hotel-rooms", 1, 4, 1, "間");
 fillSelect("plan-people", 1, 8, 2, "位大人"); fillSelect("plan-rooms", 1, 4, 1, "間");
 fillSelect("watch-people", 1, 8, 2, "人"); fillSelect("watch-rooms", 1, 4, 1, "間");
-document.getElementById("tabs").addEventListener("click", e => {
-const tab = e.target.dataset && e.target.dataset.tab;
-if (!tab) return;
-document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("active", b === e.target));
-["radar", "hotels", "planner", "watch"].forEach(t => {
-document.getElementById("tab-" + t).hidden = t!== tab;
-});
-if (tab === "hotels") renderHotels();
-if (tab === "watch") renderWatch();
-});
+// 分頁綁定已移到檔案最前面獨立執行
 // 選目的地時帶入監控日期當預設，之後可自由改
 const syncDates = (cityId, fromId, toId, after) => {
 document.getElementById(cityId).addEventListener("change", () => {
@@ -606,7 +669,7 @@ list.splice(Number(idx), 1);
 saveWatch(list);
 renderWatch();
 });
-renderHotels();
-renderWatch();
+try { renderHotels(); } catch(e){ console.error(e); }
+try { renderWatch(); } catch(e){ console.error(e); }
 }
-initTravel();
+try { initTravel(); } catch(e){ console.error('initTravel', e); }
