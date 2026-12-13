@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>桃園亞洲機票雷達＋飯店推薦＋行程規劃</title>
 <meta name="description" content="桃園 TPE 直飛亞洲熱門航線機票價格監控、飯店推薦區域與一條龍行程規劃">
-<link rel="stylesheet" href="style.css?v=20261213c">
+<link rel="stylesheet" href="style.css?v=20261213e">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 </head>
 <body>
@@ -75,6 +75,13 @@
 </label>
 <span class="nights" id="hotel-nights"></span>
 </div>
+<div class="form-row">
+<button id="hotel-checknow" class="primary checknow">🔍 立即查價</button>
+<button id="hotel-copy-request">📋 複製深查請求</button>
+<span class="hint" id="hotel-check-msg"></span>
+</div>
+<p class="hint">「立即查價」會依你選的目的地／日期／人數／房間，整理機票、飯店、機加酒的查價連結清單，點開就是各網站即時價格（公開頁無法叫 Muse 查價）。想要 Muse 幫你深查比價（同飯店同房型比較套裝 vs 分開訂），按「複製深查請求」貼給 Muse 或傳給站主。機票雷達每小時自動更新，不受影響。</p>
+<div id="hotel-check-panel" class="check-panel" hidden></div>
 </div>
 <section class="grid" id="hotel-cards"></section>
 </section>
@@ -118,9 +125,14 @@
 <div class="form-row">
 <button id="plan-generate" class="primary">產生行程</button>
 <button id="plan-copy">複製行程文字</button>
+<button id="plan-checknow" class="primary checknow">🔍 立即查價</button>
+<button id="plan-copy-request">📋 複製深查請求</button>
+<span class="hint" id="plan-check-msg"></span>
 <span class="hint" id="plan-copy-msg"></span>
 </div>
 </div>
+<p class="hint">「立即查價」依上方目的地／日期／人數／房間整理機票、飯店、機加酒查價連結，點開看各網站即時價；要 Muse 深查比價請按「複製深查請求」貼給 Muse 或傳給站主。</p>
+<div id="plan-check-panel" class="check-panel" hidden></div>
 <section class="panel" id="plan-result" hidden></section>
 </section>
 
@@ -154,18 +166,23 @@
 </div>
 <div class="form-row">
 <button id="watch-add" class="primary">＋ 新增到我的清單</button>
+<button id="watch-checknow" class="primary checknow">🔍 立即查價</button>
+<button id="watch-copy-request">📋 複製深查請求</button>
+<span class="hint" id="watch-check-msg"></span>
 <span class="hint" id="watch-msg"></span>
 </div>
 </div>
+<p class="hint">「立即查價」依上方表單條件整理查價連結；清單裡每一筆也有自己的立即查價與複製深查請求按鈕。公開頁按鈕是開查價網站即時看價，要 Muse 深查比價請複製請求傳送；機票雷達每小時自動更新。</p>
+<div id="watch-check-panel" class="check-panel" hidden></div>
 <section class="grid" id="watch-cards"></section>
 </section>
 
  <footer>
     <p>機票價格來源：Google Flights 顯示價（2 人來回總價，TWD）。訂票前請到航空公司或訂票網站確認價格、行李與退改規則。飯店與行程內容為規劃建議，實際價格、房況、營業時間以訂房／官方網站為準。</p>
     <p id="updated"></p>
-    <p class="hint">頁面版本：2026-12-13c（分頁修復版）</p>
+    <p class="hint">頁面版本：2026-12-13e（連結可點版）</p>
   </footer>
 </main>
-<script src="app.js?v=20261213c"></script>
+<script src="app.js?v=20261213e"></script>
 </body>
 </html>

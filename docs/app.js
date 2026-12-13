@@ -551,6 +551,21 @@ lines.push("（行程為模板產生、非即時查價；價格以訂票／訂�
 return lines.join("\n");
 }
 
+function planLinkGroups() {
+const code = document.getElementById("plan-city").value;
+const custom = document.getElementById("plan-custom-city").value.trim();
+const city = custom? {...GENERIC_CITY, name: custom, en: custom}: (CITIES[code] || CITIES.HKG);
+const depart = document.getElementById("plan-depart").value;
+const ret = document.getElementById("plan-return").value;
+const people = Number(document.getElementById("plan-people").value);
+const rooms = document.getElementById("plan-rooms").value;
+const planCode = custom? ((custom.toUpperCase().match(/\b([A-Z]{3})\b/) || [])[1] || ""): code;
+return [
+["✈️ 機票查價", flightLinks(planCode, city.en, depart, ret, people)],
+["🏨 飯店查價", hotelLinks(city.en, depart, ret, people, rooms)],
+];
+}
+
 function renderPlan() {
 const depart = document.getElementById("plan-depart").value;
 const ret = document.getElementById("plan-return").value;
@@ -560,8 +575,19 @@ nights > 0? `${nights + 1} 天 ${nights} 夜`: "⚠️ 回程要晚於出發";
 const text = buildPlanText();
 const box = document.getElementById("plan-result");
 box.hidden = false;
-box.innerHTML = `<h2>你的行程</h2><pre class="plan-text">${esc(text)}</pre>
-<p class="hint">想調整日期、人數、房間、興趣或預算，改上方選項再按一次「產生行程」即可。景點票價與營業時間請出發前確認。</p>`;
+/* 畫面版：拿掉純文字長 URL，改渲染可點擊按鈕；複製版保留完整 URL（box.dataset.text） */
+const displayText = text.split("\n").filter(line =>
+!line.startsWith("🔗 查價連結") && !/：https?:\/\//.test(line)).join("\n").trimEnd();
+const linksHtml = nights > 0? `<div class="plan-links">
+<h3>🔗 查價連結（帶入你的日期／人數／房間數，點按鈕直接查）</h3>` +
+planLinkGroups().map(([title, links]) =>
+`<p class="hotel-note"><b>${title}</b></p><div class="check-links">` +
+(links.length? links.map(([t, u]) =>
+`<a class="check-link" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join("")
+: `<span class="hint">⚠️ 自填城市未附機場代碼（例如「曼谷 BKK」），補上代碼才能產生機票連結</span>`) +
+`</div>`).join("") + `</div>`: "";
+box.innerHTML = `<h2>你的行程</h2><pre class="plan-text">${esc(displayText)}</pre>${linksHtml}
+<p class="hint">想調整日期、人數、房間、興趣或預算，改上方選項再按一次「產生行程」即可。景點票價與營業時間請出發前確認。按「複製行程文字」複製的版本會附完整查價網址，方便分享。</p>`;
 box.dataset.text = text;
 }
 
@@ -587,7 +613,8 @@ return `<article class="card">
 ${w.note? `<p class="hotel-note">備註：${esc(w.note)}</p>`: ""}
 <p class="hotel-note">✈️ 機票（即時查價）</p>${fl.length? linkRow(fl): `<p class="hotel-note">⚠️ 未附機場代碼，無法產生機票連結；刪除後以「城市＋代碼」（例如「曼谷 BKK」）重新新增即可。</p>`}
 <p class="hotel-note">🏨 飯店（即時查價）</p>${linkRow(hl)}
-<div class="link-row"><button class="danger" data-watch-del="${i}">刪除這筆</button></div>
+<div class="link-row"><button class="primary checknow" data-watch-check="${i}">🔍 立即查價</button><button data-watch-copy="${i}">📋 複製深查請求</button><button class="danger" data-watch-del="${i}">刪除這筆</button></div>
+<div id="watch-check-panel-${i}" class="check-panel" hidden></div>
 </article>`;
 }).join(""): `<p class="hint">清單是空的。用上方表單新增你的第一筆自訂監控（存在這台裝置的瀏覽器，朋友各自保存）。</p>`;
 }
@@ -612,6 +639,87 @@ list.unshift(item);
 saveWatch(list);
 renderWatch();
 msg.textContent = `已新增：${item.name} ${depart} 去／${ret} 回（存在這台裝置的瀏覽器）`;
+}
+
+
+/* ===== 立即查價＋複製深查請求（公開頁：一鍵開查價連結，無法叫 Muse） ===== */
+function bundleLink(nameZh) {
+return ["Trip.com 機加酒（進站選日期）",
+`https://tw.trip.com/hot/package/${encodeURIComponent(nameZh + "機加酒")}.html`];
+}
+function collectCheckLinks(c) {
+const groups = [];
+const fl = flightLinks(c.code, c.en, c.depart, c.ret, c.people);
+groups.push(["✈️ 機票", fl.length? fl:
+[["⚠️ 未附機場代碼，補上如「曼谷 BKK」才能產生機票連結", ""]]]);
+groups.push(["🏨 飯店", hotelLinks(c.en, c.depart, c.ret, c.people, c.rooms)]);
+groups.push(["🎒 機加酒套裝", [bundleLink(c.name)]]);
+return groups;
+}
+function renderCheckPanel(panel, c) {
+if (!panel) return;
+const groups = collectCheckLinks(c);
+const n = nightsBetween(c.depart, c.ret);
+panel.hidden = false;
+panel.innerHTML = `<h3>🔍 立即查價：${esc(c.name)}${c.code? " " + esc(c.code): ""}</h3>
+<p class="hint">${esc(c.depart)}（${weekdayZh(c.depart)}）去／${esc(c.ret)}（${weekdayZh(c.ret)}）回・${n > 0? (n + 1) + " 天 " + n + " 夜": ""}・${c.people} 人・${c.rooms} 間房。點下方連結到各網站看即時價格（新分頁開啟）；瀏覽器可能擋一次多開，逐一點最穩。</p>` +
+groups.map(([title, links]) => `<p class="hotel-note"><b>${title}</b></p><div class="check-links">${
+links.map(([t, u]) => u? `<a class="check-link" href="${u}" target="_blank" rel="noopener">${t} ↗</a>`
+: `<span class="hint">${t}</span>`).join("")}</div>`).join("") +
+`<div class="form-row"><button class="primary" data-check-openall>全部開啟（可能被瀏覽器擋）</button><span class="hint" data-check-openmsg></span></div>`;
+const btn = panel.querySelector("[data-check-openall]");
+if (btn) btn.addEventListener("click", () => {
+let opened = 0, total = 0;
+groups.forEach(([, links]) => links.forEach(([, u]) => {
+if (!u) return; total++;
+if (window.open(u, "_blank", "noopener")) opened++;
+}));
+const msg = panel.querySelector("[data-check-openmsg]");
+if (msg) msg.textContent = opened === total? `已開啟 ${opened} 個查價分頁`
+: `開啟了 ${opened}/${total} 個，其餘被瀏覽器擋下，請逐一點上方連結`;
+});
+panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+function deepCheckRequestText(c) {
+const n = nightsBetween(c.depart, c.ret);
+return `請幫我深查比價（只查價、不下單）：
+目的地：桃園 TPE 直飛 ${c.name}${c.code? "（" + c.code + "）": ""}
+日期：${c.depart}（${weekdayZh(c.depart)}）去、${c.ret}（${weekdayZh(c.ret)}）回${n > 0? "，" + (n + 1) + " 天 " + n + " 夜": ""}
+人數／房間：${c.people} 位大人、${c.rooms} 間房
+請查三種並比較：(1) 單獨機票（標航空公司、航班時間、含不含託運）；(2) 單獨飯店（市區近地鐵／輕軌、評分 8 分以上、含稅含費總價、取消政策、剩餘房數）；(3) 機加酒套裝（與同日期同飯店同房型的分開訂比較哪個便宜）。
+回報請附每個價格的來源網站、查價時間與可點擊查價連結，查不到的老實標，不要編價格。`;
+}
+async function copyDeepCheckRequest(c, msgEl) {
+const text = deepCheckRequestText(c);
+try { await navigator.clipboard.writeText(text);
+if (msgEl) msgEl.textContent = "已複製深查請求，貼給 Muse 或傳給站主即可";}
+catch { if (msgEl) msgEl.textContent = "複製失敗，請手動複製：" + text; }
+}
+function condFromForm(cityId, customId, fromId, toId, peopleId, roomsId) {
+const code0 = document.getElementById(cityId).value;
+const custom = document.getElementById(customId).value.trim();
+const city = CITIES[code0] || CITIES.HKG;
+const m = custom.toUpperCase().match(/\b([A-Z]{3})\b/);
+return custom
+? { code: m? m[1]: "", name: custom.replace(/\b[A-Z]{3}\b/i, "").trim() || custom,
+en: custom.replace(/\b[A-Z]{3}\b/i, "").trim() || custom,
+depart: document.getElementById(fromId).value, ret: document.getElementById(toId).value,
+people: document.getElementById(peopleId).value, rooms: document.getElementById(roomsId).value }
+: { code: CITIES[code0]? code0: "HKG", name: city.name, en: city.en,
+depart: document.getElementById(fromId).value, ret: document.getElementById(toId).value,
+people: document.getElementById(peopleId).value, rooms: document.getElementById(roomsId).value };
+}
+function bindCheckNow(btnId, copyId, panelId, msgId, args) {
+const btn = document.getElementById(btnId), copy = document.getElementById(copyId);
+if (btn) btn.addEventListener("click", () => {
+const c = condFromForm(...args);
+const msg = document.getElementById(msgId);
+if (!(nightsBetween(c.depart, c.ret) > 0)) { if (msg) msg.textContent = "⚠️ 回程／退房日期要晚於出發／入住日期"; return; }
+if (msg) msg.textContent = "";
+renderCheckPanel(document.getElementById(panelId), c);
+});
+if (copy) copy.addEventListener("click", () =>
+copyDeepCheckRequest(condFromForm(...args), document.getElementById(msgId)));
 }
 
 function fillSelect(id, from, to, def, suffix) {
@@ -662,13 +770,29 @@ catch { msg.textContent = "複製失敗，請長按行程文字手動複製";}
 document.getElementById(id).addEventListener("change", renderWatch));
 document.getElementById("watch-add").addEventListener("click", addWatch);
 document.getElementById("watch-cards").addEventListener("click", e => {
-const idx = e.target.dataset && e.target.dataset.watchDel;
+const ds = e.target.dataset || {};
+if (ds.watchCheck != null || ds.watchCopy != null) {
+const w = loadWatch()[Number(ds.watchCheck != null? ds.watchCheck: ds.watchCopy)];
+if (!w) return;
+const c = { code: w.code, name: w.name, en: w.en, depart: w.depart, ret: w.ret, people: w.people, rooms: w.rooms };
+if (ds.watchCheck != null)
+renderCheckPanel(document.getElementById("watch-check-panel-" + ds.watchCheck), c);
+else copyDeepCheckRequest(c, document.getElementById("watch-check-msg"));
+return;
+}
+const idx = ds.watchDel;
 if (idx == null) return;
 const list = loadWatch();
 list.splice(Number(idx), 1);
 saveWatch(list);
 renderWatch();
 });
+try { bindCheckNow("hotel-checknow", "hotel-copy-request", "hotel-check-panel", "hotel-check-msg",
+["hotel-city", "hotel-custom-city", "hotel-checkin", "hotel-checkout", "hotel-guests", "hotel-rooms"]); } catch(e){ console.error(e); }
+try { bindCheckNow("plan-checknow", "plan-copy-request", "plan-check-panel", "plan-check-msg",
+["plan-city", "plan-custom-city", "plan-depart", "plan-return", "plan-people", "plan-rooms"]); } catch(e){ console.error(e); }
+try { bindCheckNow("watch-checknow", "watch-copy-request", "watch-check-panel", "watch-check-msg",
+["watch-city", "watch-custom-city", "watch-depart", "watch-return", "watch-people", "watch-rooms"]); } catch(e){ console.error(e); }
 try { renderHotels(); } catch(e){ console.error(e); }
 try { renderWatch(); } catch(e){ console.error(e); }
 }
