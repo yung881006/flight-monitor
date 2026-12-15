@@ -1,0 +1,91 @@
+{
+  "generated_at": "2026-12-15T11:42:23.859866+00:00",
+  "note": "不含託運基本價（2 人來回總價），每日掃描一次；與每小時雷達的含託運價口徑不同。",
+  "routes": [
+    {
+      "key": "TPE-NGO-2027-02-08_2027-02-12",
+      "airport": "NGO",
+      "city": "名古屋",
+      "base_depart": "2027-02-08",
+      "base_return": "2027-02-12",
+      "nights": 4,
+      "cells": [
+        {
+          "depart_date": "2027-02-01",
+          "return_date": "2027-02-05",
+          "price": 23560
+        },
+        {
+          "depart_date": "2027-02-02",
+          "return_date": "2027-02-06",
+          "price": 29560
+        },
+        {
+          "depart_date": "2027-02-03",
+          "return_date": "2027-02-07",
+          "price": 36780
+        },
+        {
+          "depart_date": "2027-02-04",
+          "return_date": "2027-02-08",
+          "price": null
+        },
+        {
+          "depart_date": "2027-02-05",
+          "return_date": "2027-02-09",
+          "price": 56720
+        },
+        {
+          "depart_date": "2027-02-06",
+          "return_date": "2027-02-10",
+          "price": 56720
+        },
+        {
+          "depart_date": "2027-02-07",
+          "return_date": "2027-02-11",
+          "price": 41660
+        },
+        {
+          "depart_date": "2027-02-08",
+          "return_date": "2027-02-12",
+          "price": 31780
+        },
+        {
+          "depart_date": "2027-02-09",
+          "return_date": "2027-02-13",
+          "price": 32680
+        },
+        {
+          "depart_date": "2027-02-10",
+          "return_date": "2027-02-14",
+          "price": 25620
+        },
+        {
+          "depart_date": "2027-02-11",
+          "return_date": "2027-02-15",
+          "price": 23820
+        },
+        {
+          "depart_date": "2027-02-12",
+          "return_date": "2027-02-16",
+          "price": 24220
+        },
+        {
+          "depart_date": "2027-02-13",
+          "return_date": "2027-02-17",
+          "price": 20480
+        },
+        {
+          "depart_date": "2027-02-14",
+          "return_date": "2027-02-18",
+          "price": 20720
+        },
+        {
+          "depart_date": "2027-02-15",
+          "return_date": "2027-02-19",
+          "price": 23220
+        }
+      ]
+    }
+  ]
+}
