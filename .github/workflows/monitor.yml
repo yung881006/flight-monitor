@@ -2,10 +2,12 @@ name: Asia flight monitor V2
 
 on:
   schedule:
-    # GitHub Actions cron 是 UTC，且免費排程會延遲甚至整輪被跳過。
-    # 每小時排兩次（17 分、47 分）當備援，任一輪有跑到就接近每小時更新；
-    # 通知邏輯只在首次或跌 5% 以上發送，多跑不會洗版。
-    - cron: "17,47 * * * *"
+    # GitHub Actions cron 是 UTC，且免費排程會延遲甚至整輪被跳過
+    # （實測曾 11 小時沒跑）。每小時排四次備援（避開整點高峰），
+    # 任一輪有跑到就接近每小時更新；monitor.py 有 45 分鐘去重，
+    # 距上次成功查價未滿 45 分鐘的備援輪次會直接跳過，不重複查價、
+    # 不灌水歷史，通知也只在首次或跌 5% 以上發送，不會洗版。
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch: {}
 
 permissions:
@@ -31,6 +33,9 @@ jobs:
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           DASHBOARD_URL: https://yung881006.github.io/flight-monitor/
+          # 手動 Run workflow 一律強制查價（不受 45 分鐘去重影響）；
+          # 排程觸發不帶 FORCE_CHECK，交給去重邏輯決定要不要跳過。
+          FORCE_CHECK: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
         run: python monitor.py
       - name: Save price history
         run: |
