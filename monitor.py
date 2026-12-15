@@ -4,15 +4,52 @@
 經濟艙、TWD、每人需求 1 件託運），成功就寫歷史；首次或比上次通知價
 跌 5% 以上才發 Discord，Discord 成功後才更新通知基準。
 單條失敗不影響其他航線，失敗不通知、不拿舊價冒充新價。
+排程每小時四次備援，距上次成功查價未滿 45 分鐘自動跳過（去重）；
+手動執行帶 FORCE_CHECK=1 一律查。
 """
 from __future__ import annotations
 
+import os
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import config
 import storage
 from notifications import send_discord, should_alert
+
+# 排程每小時排四次備援（GitHub 免費排程常整輪被跳過），
+# 距上次成功查價未滿這個分鐘數的輪次直接跳過，避免重複查價灌水。
+MIN_INTERVAL_MINUTES = 45
+
+
+def _parse_time(value):
+    """容錯解析 ISO 時間；解析失敗回 None（照常查價，不因壞資料停擺）。"""
+    try:
+        parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except Exception:
+        return None
+    return parsed if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)
+
+
+def last_success_time(state: dict, history: dict):
+    """上次成功查價時間：優先看各航線 last_success_at，退而看歷史紀錄。
+
+    全失敗的輪次不算成功，所以下一輪備援（15 分鐘後）會再試，
+    不會被去重擋住。
+    """
+    times = [t for t in (_parse_time(e.get("last_success_at"))
+                         for e in state.get("routes", {}).values()) if t]
+    if not times:
+        times = [t for t in (_parse_time(r.get("checked_at"))
+                             for r in history.get("records", [])) if t]
+    return max(times) if times else None
+
+
+def should_skip(last_success, now: datetime, force: bool) -> bool:
+    """去重判斷：強制執行或無歷史就不跳；未滿 45 分鐘才跳。"""
+    if force or last_success is None:
+        return False
+    return now - last_success < timedelta(minutes=MIN_INTERVAL_MINUTES)
 
 
 def make_record(route: dict, price: int, checked_at: str) -> dict:
@@ -37,15 +74,26 @@ def make_record(route: dict, price: int, checked_at: str) -> dict:
     }
 
 
-def run(routes=None, fetcher=None, notifier=send_discord) -> dict:
-    if fetcher is None:  # 需要查價時才載入 fast-flights，方便離線測試
-        from flight_search import fetch_cheapest
-        fetcher = fetch_cheapest
+def run(routes=None, fetcher=None, notifier=send_discord,
+        force=None, now=None) -> dict:
     routes = routes if routes is not None else config.ROUTES
     state = storage.load_state()
     history = storage.load_history()
-    checked_at = storage.now_iso()
-    now = datetime.now(timezone.utc)
+    now = now or datetime.now(timezone.utc)
+    if force is None:  # 手動觸發時 workflow 會傳 FORCE_CHECK=1
+        force = os.environ.get("FORCE_CHECK", "").strip() in ("1", "true", "yes")
+    last_success = last_success_time(state, history)
+    if should_skip(last_success, now, force):
+        minutes = (now - last_success).total_seconds() / 60
+        print(f"跳過本輪：距上次成功查價僅 {minutes:.0f} 分鐘"
+              f"（未滿 {MIN_INTERVAL_MINUTES} 分鐘），避免備援排程重複查價。"
+              "手動 Run workflow 可強制執行。")
+        return {**state.get("summary", {}), "skipped": True,
+                "skip_reason": f"距上次成功查價 {minutes:.0f} 分鐘"}
+    if fetcher is None:  # 需要查價時才載入 fast-flights，方便離線測試
+        from flight_search import fetch_cheapest
+        fetcher = fetch_cheapest
+    checked_at = now.isoformat()
     alerts, successes, failures = [], 0, []
 
     for route in routes:
