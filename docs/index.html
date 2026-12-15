@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>桃園亞洲機票雷達＋飯店推薦＋行程規劃</title>
 <meta name="description" content="桃園 TPE 直飛亞洲熱門航線機票價格監控、飯店推薦區域與一條龍行程規劃">
-<link rel="stylesheet" href="style.css?v=20261213e">
+<link rel="stylesheet" href="style.css?v=20261215f">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 </head>
 <body>
@@ -47,6 +47,13 @@
       <p class="hint">點上方任一航線卡片，這裡就顯示該航線自己的走勢。資料不足時不畫假線。</p>
       <div class="chart-box"><canvas id="chart"></canvas></div>
       <p class="hint" id="chart-note"></p>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2 id="calendar-title">📅 日期掃描（前後挪幾天省多少）</h2></div>
+      <p class="hint">點上方任一航線卡片，這裡顯示該航線出發日 ±7 天、回程天數不變的價格。<b>不含託運基本價</b>（2 人來回總價，與 Google 日期網格同口徑；上方卡片是含託運價，兩邊不要混比）。每日更新一次，綠色是最便宜、框起來的是目前監控日期。</p>
+      <div class="cal-grid" id="calendar-grid"></div>
+      <div class="cal-bars" id="calendar-bars" aria-hidden="true"></div>
+      <p class="hint" id="calendar-note">日期掃描資料載入中…</p>
     </section>
   </section>
 
@@ -180,9 +187,9 @@
  <footer>
     <p>機票價格來源：Google Flights 顯示價（2 人來回總價，TWD）。訂票前請到航空公司或訂票網站確認價格、行李與退改規則。飯店與行程內容為規劃建議，實際價格、房況、營業時間以訂房／官方網站為準。</p>
     <p id="updated"></p>
-    <p class="hint">頁面版本：2026-12-13e（連結可點版）</p>
+    <p class="hint">頁面版本：2026-12-15f（日期掃描版）</p>
   </footer>
 </main>
-<script src="app.js?v=20261213e"></script>
+<script src="app.js?v=20261215f"></script>
 </body>
 </html>

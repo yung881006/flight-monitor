@@ -24,7 +24,7 @@
   else bind();
 })();
 
-let DATA = null, category = "all", selectedKey = null, rangeDays = 30, chart = null;
+let DATA = null, category = "all", selectedKey = null, rangeDays = 30, chart = null, CAL = null;
 
 const fmt = n => n == null ? "—" : "NT$" + Number(n).toLocaleString("zh-TW");
 const fmtTime = t => t ? new Date(t).toLocaleString("zh-TW", { timeZone: "Asia/Taipei", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "—";
@@ -172,7 +172,7 @@ function renderCards() {
     </article>`;
   }).join("") || "<p>此分類尚無航線。</p>";
   document.querySelectorAll(".card").forEach(el => {
-    const select = () => { selectedKey = el.dataset.key; renderCards(); renderChart(); };
+    const select = () => { selectedKey = el.dataset.key; renderCards(); renderChart(); renderCalendar(); };
     el.addEventListener("click", e => { if (!e.target.closest("a")) select(); });
     el.addEventListener("keydown", e => { if (e.key === "Enter") select(); });
   });
@@ -228,6 +228,64 @@ function renderChart() {
   });
 }
 
+
+/* ===== 日期掃描（每日掃出發日 ±7 天，不含託運基本價） ===== */
+function renderCalendar() {
+  const grid = document.getElementById("calendar-grid");
+  const bars = document.getElementById("calendar-bars");
+  const note = document.getElementById("calendar-note");
+  const title = document.getElementById("calendar-title");
+  if (!grid || !note) return;
+  if (!CAL || !(CAL.routes || []).length) {
+    grid.innerHTML = ""; bars.innerHTML = "";
+    note.textContent = "日期掃描資料尚未產生（每日早上自動掃描一次），上方機票雷達不受影響。";
+    return;
+  }
+  const route = CAL.routes.find(r => r.key === selectedKey) || CAL.routes[0];
+  title.textContent = `📅 日期掃描：${route.city} ${route.airport}（${route.nights} 晚，出發日 ±7 天）`;
+  const cells = route.cells || [];
+  const prices = cells.map(c => c.price).filter(v => v != null);
+  const cheapest = prices.length ? Math.min(...prices) : null;
+  const priciest = prices.length ? Math.max(...prices) : null;
+  const wd = d => "日一二三四五六"[new Date(d + "T00:00:00").getDay()];
+  const md = d => { const [, m, day] = d.split("-"); return `${Number(m)}/${Number(day)}`; };
+  grid.innerHTML = cells.map(c => {
+    const cls = ["cal-cell",
+      c.price != null && c.price === cheapest ? "cheapest" : "",
+      c.depart_date === route.base_depart ? "base" : "",
+      c.price == null ? "none" : ""].join(" ");
+    const heat = c.price == null || priciest === cheapest ? ""
+      : ` style="background:rgba(56,189,248,${(0.08 + 0.3 * (1 - (c.price - cheapest) / (priciest - cheapest))).toFixed(2)})"`;
+    return `<div class="${cls}"${heat} title="${esc(c.depart_date)} 去／${esc(c.return_date)} 回">
+      <span class="cal-date">${md(c.depart_date)} 週${wd(c.depart_date)}</span>
+      <span class="cal-price">${c.price == null ? "—" : fmt(c.price)}</span>
+      ${c.depart_date === route.base_depart ? '<span class="cal-tag">監控日期</span>' : ""}
+      ${c.price != null && c.price === cheapest ? '<span class="cal-tag green">最便宜</span>' : ""}
+    </div>`;
+  }).join("");
+  bars.innerHTML = cells.map(c => {
+    const h = c.price == null || priciest === cheapest ? 4
+      : Math.round(18 + 82 * (c.price - cheapest) / (priciest - cheapest));
+    const cls = ["cal-bar",
+      c.price != null && c.price === cheapest ? "cheapest" : "",
+      c.depart_date === route.base_depart ? "base" : ""].join(" ");
+    return `<div class="cal-bar-wrap" title="${esc(c.depart_date)} ${c.price == null ? "查不到" : fmt(c.price)}">
+      <div class="${cls}" style="height:${h}%"></div><span>${md(c.depart_date)}</span></div>`;
+  }).join("");
+  const baseCell = cells.find(c => c.depart_date === route.base_depart);
+  const bestCell = cells.find(c => c.price === cheapest);
+  let summary = "";
+  if (baseCell?.price != null && bestCell && bestCell.depart_date !== route.base_depart)
+    summary = `改 ${md(bestCell.depart_date)} 出發比監控日期省 ${fmt(baseCell.price - cheapest)}。`;
+  else if (bestCell && bestCell.depart_date === route.base_depart)
+    summary = "監控日期就是這 15 天裡最便宜的。";
+  note.textContent = `${summary}不含託運基本價、每日更新，資料時間（台北）：${fmtTime(CAL.generated_at)}。查不到的日期顯示 —，價格以訂票網站為準。`;
+}
+fetch("data/calendar.json?t=" + Date.now())
+  .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+  .then(data => { CAL = data; renderCalendar(); })
+  .catch(() => { CAL = null; renderCalendar(); });
+
 document.getElementById("filters").addEventListener("click", e => {
   if (!e.target.dataset.cat) return;
   category = e.target.dataset.cat;
@@ -247,7 +305,7 @@ fetch("data/asia_history.json?t=" + Date.now())
     DATA = data;
     const priced = (data.routes || []).find(r => (data.route_state || {})[r.key]?.latest_price != null);
     selectedKey = (priced || (data.routes || [])[0] || {}).key;
-    renderStats(); renderCards(); renderChart();
+    renderStats(); renderCards(); renderChart(); renderCalendar();
   })
   .catch(err => {
     document.getElementById("cards").innerHTML =
