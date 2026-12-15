@@ -32,7 +32,7 @@ class SearchResult:
     attempts: int = 0
 
 
-def build_query(route: dict):
+def build_query(route: dict, checked_bags: int | None = None):
     dest = route["airport"]
     return create_query(
         flights=[
@@ -47,7 +47,8 @@ def build_query(route: dict):
         language="zh-TW",
         currency=config.CURRENCY,
         max_stops=config.MAX_STOPS,
-        checked_bags=config.CHECKED_BAGS_PER_PERSON,
+        checked_bags=(config.CHECKED_BAGS_PER_PERSON if checked_bags is None
+                      else checked_bags),
     )
 
 
@@ -65,15 +66,6 @@ def extract_prices(html: str) -> list[int]:
     這裡先用 parse()，失敗就自己讀同一份 payload，跳過沒價格的項目，
     只收正整數價格；兩條路都拿不到就丟出例外讓上層重試，不編價格。
     """
-    try:
-        results = parse(html)
-        prices = [int(f.price) for f in (results or [])
-                  if isinstance(getattr(f, "price", None), (int, float)) and f.price > 0]
-        if prices:
-            return prices
-    except Exception:
-        pass  # 落到下面的寬容解析
-
     import json
 
     from selectolax.lexbor import LexborHTMLParser
@@ -85,23 +77,38 @@ def extract_prices(html: str) -> list[int]:
     if data.endswith("errorHasStatus: true"):
         raise ValueError("Google Flights 回傳錯誤（no flights found）")
     payload = json.loads(data)
-    items = payload[3][0] or []
+    # payload[2] 是「熱門/最佳航班」（含最便宜那班），payload[3] 是
+    # 「其他航班」。fast-flights 的 parse() 只讀 [3]，會漏掉最便宜價
+    # （實測 NGO：[2] 有樂桃 31,780，parse() 只拿到 [3] 的 45,796 起），
+    # 所以自己讀兩區，跳過沒價格的項目（實測釜山易斯達航空）。
     prices = []
-    for item in items:
+    for section in (2, 3):
         try:
-            price = item[1][0][1]
+            items = payload[section][0] or []
         except (IndexError, TypeError, KeyError):
-            continue  # 這班沒價格，跳過，不要拖垮整條航線
-        if isinstance(price, (int, float)) and price > 0:
-            prices.append(int(price))
-    return prices
+            continue
+        for item in items:
+            try:
+                price = item[1][0][1]
+            except (IndexError, TypeError, KeyError):
+                continue  # 這班沒價格，跳過，不要拖垮整條航線
+            if isinstance(price, (int, float)) and price > 0:
+                prices.append(int(price))
+    if prices:
+        return prices
+    # 兩區都沒價格才退回 fast-flights parse() 當最後手段
+    results = parse(html)
+    return [int(f.price) for f in (results or [])
+            if isinstance(getattr(f, "price", None), (int, float)) and f.price > 0]
 
 
-def fetch_cheapest(route: dict) -> SearchResult:
+def fetch_cheapest(route: dict, checked_bags: int | None = None,
+                   max_attempts: int | None = None) -> SearchResult:
     dest = route["airport"]
-    query = build_query(route)
+    query = build_query(route, checked_bags=checked_bags)
+    attempts_limit = max_attempts or MAX_ATTEMPTS
     last_error = "unknown"
-    for attempt in range(1, MAX_ATTEMPTS + 1):
+    for attempt in range(1, attempts_limit + 1):
         try:
             resp = requests.get(
                 "https://www.google.com/travel/flights",
@@ -114,7 +121,7 @@ def fetch_cheapest(route: dict) -> SearchResult:
             return SearchResult(ok=True, price=min(prices), attempts=attempt)
         except Exception as exc:
             last_error = f"{type(exc).__name__}: {exc}"[:200]
-            print(f"[{dest}] attempt {attempt}/{MAX_ATTEMPTS} failed: {last_error}")
-            if attempt < MAX_ATTEMPTS:
+            print(f"[{dest}] attempt {attempt}/{attempts_limit} failed: {last_error}")
+            if attempt < attempts_limit:
                 time.sleep(3 * attempt)
-    return SearchResult(ok=False, error=last_error, attempts=MAX_ATTEMPTS)
+    return SearchResult(ok=False, error=last_error, attempts=attempts_limit)
