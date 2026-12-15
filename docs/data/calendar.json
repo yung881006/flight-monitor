@@ -1,7 +1,687 @@
 {
-  "generated_at": "2026-12-15T11:42:23.859866+00:00",
+  "generated_at": "2026-12-15T11:52:55.220347+00:00",
   "note": "不含託運基本價（2 人來回總價），每日掃描一次；與每小時雷達的含託運價口徑不同。",
   "routes": [
+    {
+      "key": "TPE-HKG-2027-02-08_2027-02-12",
+      "airport": "HKG",
+      "city": "香港",
+      "base_depart": "2027-02-08",
+      "base_return": "2027-02-12",
+      "nights": 4,
+      "cells": [
+        {
+          "depart_date": "2027-02-01",
+          "return_date": "2027-02-05",
+          "price": 14356
+        },
+        {
+          "depart_date": "2027-02-02",
+          "return_date": "2027-02-06",
+          "price": 12762
+        },
+        {
+          "depart_date": "2027-02-03",
+          "return_date": "2027-02-07",
+          "price": null
+        },
+        {
+          "depart_date": "2027-02-04",
+          "return_date": "2027-02-08",
+          "price": 16062
+        },
+        {
+          "depart_date": "2027-02-05",
+          "return_date": "2027-02-09",
+          "price": 15202
+        },
+        {
+          "depart_date": "2027-02-06",
+          "return_date": "2027-02-10",
+          "price": 15890
+        },
+        {
+          "depart_date": "2027-02-07",
+          "return_date": "2027-02-11",
+          "price": 12256
+        },
+        {
+          "depart_date": "2027-02-08",
+          "return_date": "2027-02-12",
+          "price": 13144
+        },
+        {
+          "depart_date": "2027-02-09",
+          "return_date": "2027-02-13",
+          "price": 14368
+        },
+        {
+          "depart_date": "2027-02-10",
+          "return_date": "2027-02-14",
+          "price": 13358
+        },
+        {
+          "depart_date": "2027-02-11",
+          "return_date": "2027-02-15",
+          "price": 12766
+        },
+        {
+          "depart_date": "2027-02-12",
+          "return_date": "2027-02-16",
+          "price": 12344
+        },
+        {
+          "depart_date": "2027-02-13",
+          "return_date": "2027-02-17",
+          "price": 13184
+        },
+        {
+          "depart_date": "2027-02-14",
+          "return_date": "2027-02-18",
+          "price": 12762
+        },
+        {
+          "depart_date": "2027-02-15",
+          "return_date": "2027-02-19",
+          "price": 12074
+        }
+      ]
+    },
+    {
+      "key": "TPE-MFM-2027-02-09_2027-02-13",
+      "airport": "MFM",
+      "city": "澳門",
+      "base_depart": "2027-02-09",
+      "base_return": "2027-02-13",
+      "nights": 4,
+      "cells": [
+        {
+          "depart_date": "2027-02-02",
+          "return_date": "2027-02-06",
+          "price": 18024
+        },
+        {
+          "depart_date": "2027-02-03",
+          "return_date": "2027-02-07",
+          "price": null
+        },
+        {
+          "depart_date": "2027-02-04",
+          "return_date": "2027-02-08",
+          "price": 26734
+        },
+        {
+          "depart_date": "2027-02-05",
+          "return_date": "2027-02-09",
+          "price": 27662
+        },
+        {
+          "depart_date": "2027-02-06",
+          "return_date": "2027-02-10",
+          "price": 26674
+        },
+        {
+          "depart_date": "2027-02-07",
+          "return_date": "2027-02-11",
+          "price": 20462
+        },
+        {
+          "depart_date": "2027-02-08",
+          "return_date": "2027-02-12",
+          "price": 17102
+        },
+        {
+          "depart_date": "2027-02-09",
+          "return_date": "2027-02-13",
+          "price": 16472
+        },
+        {
+          "depart_date": "2027-02-10",
+          "return_date": "2027-02-14",
+          "price": 17264
+        },
+        {
+          "depart_date": "2027-02-11",
+          "return_date": "2027-02-15",
+          "price": 14750
+        },
+        {
+          "depart_date": "2027-02-12",
+          "return_date": "2027-02-16",
+          "price": 14282
+        },
+        {
+          "depart_date": "2027-02-13",
+          "return_date": "2027-02-17",
+          "price": 14282
+        },
+        {
+          "depart_date": "2027-02-14",
+          "return_date": "2027-02-18",
+          "price": 16316
+        },
+        {
+          "depart_date": "2027-02-15",
+          "return_date": "2027-02-19",
+          "price": 14438
+        },
+        {
+          "depart_date": "2027-02-16",
+          "return_date": "2027-02-20",
+          "price": 14282
+        }
+      ]
+    },
+    {
+      "key": "TPE-MNL-2027-02-09_2027-02-12",
+      "airport": "MNL",
+      "city": "馬尼拉",
+      "base_depart": "2027-02-09",
+      "base_return": "2027-02-12",
+      "nights": 3,
+      "cells": [
+        {
+          "depart_date": "2027-02-02",
+          "return_date": "2027-02-05",
+          "price": 10804
+        },
+        {
+          "depart_date": "2027-02-03",
+          "return_date": "2027-02-06",
+          "price": 15204
+        },
+        {
+          "depart_date": "2027-02-04",
+          "return_date": "2027-02-07",
+          "price": null
+        },
+        {
+          "depart_date": "2027-02-05",
+          "return_date": "2027-02-08",
+          "price": 14328
+        },
+        {
+          "depart_date": "2027-02-06",
+          "return_date": "2027-02-09",
+          "price": 13890
+        },
+        {
+          "depart_date": "2027-02-07",
+          "return_date": "2027-02-10",
+          "price": 18404
+        },
+        {
+          "depart_date": "2027-02-08",
+          "return_date": "2027-02-11",
+          "price": 14474
+        },
+        {
+          "depart_date": "2027-02-09",
+          "return_date": "2027-02-12",
+          "price": 13236
+        },
+        {
+          "depart_date": "2027-02-10",
+          "return_date": "2027-02-13",
+          "price": 13520
+        },
+        {
+          "depart_date": "2027-02-11",
+          "return_date": "2027-02-14",
+          "price": 14864
+        },
+        {
+          "depart_date": "2027-02-12",
+          "return_date": "2027-02-15",
+          "price": 11420
+        },
+        {
+          "depart_date": "2027-02-13",
+          "return_date": "2027-02-16",
+          "price": 12302
+        },
+        {
+          "depart_date": "2027-02-14",
+          "return_date": "2027-02-17",
+          "price": 12302
+        },
+        {
+          "depart_date": "2027-02-15",
+          "return_date": "2027-02-18",
+          "price": 12302
+        },
+        {
+          "depart_date": "2027-02-16",
+          "return_date": "2027-02-19",
+          "price": 12020
+        }
+      ]
+    },
+    {
+      "key": "TPE-NRT-2027-02-08_2027-02-12",
+      "airport": "NRT",
+      "city": "東京成田",
+      "base_depart": "2027-02-08",
+      "base_return": "2027-02-12",
+      "nights": 4,
+      "cells": [
+        {
+          "depart_date": "2027-02-01",
+          "return_date": "2027-02-05",
+          "price": 20380
+        },
+        {
+          "depart_date": "2027-02-02",
+          "return_date": "2027-02-06",
+          "price": null
+        },
+        {
+          "depart_date": "2027-02-03",
+          "return_date": "2027-02-07",
+          "price": 28806
+        },
+        {
+          "depart_date": "2027-02-04",
+          "return_date": "2027-02-08",
+          "price": 33186
+        },
+        {
+          "depart_date": "2027-02-05",
+          "return_date": "2027-02-09",
+          "price": 34738
+        },
+        {
+          "depart_date": "2027-02-06",
+          "return_date": "2027-02-10",
+          "price": 39092
+        },
+        {
+          "depart_date": "2027-02-07",
+          "return_date": "2027-02-11",
+          "price": 29082
+        },
+        {
+          "depart_date": "2027-02-08",
+          "return_date": "2027-02-12",
+          "price": 27146
+        },
+        {
+          "depart_date": "2027-02-09",
+          "return_date": "2027-02-13",
+          "price": null
+        },
+        {
+          "depart_date": "2027-02-10",
+          "return_date": "2027-02-14",
+          "price": 23656
+        },
+        {
+          "depart_date": "2027-02-11",
+          "return_date": "2027-02-15",
+          "price": 24154
+        },
+        {
+          "depart_date": "2027-02-12",
+          "return_date": "2027-02-16",
+          "price": 19242
+        },
+        {
+          "depart_date": "2027-02-13",
+          "return_date": "2027-02-17",
+          "price": 19846
+        },
+        {
+          "depart_date": "2027-02-14",
+          "return_date": "2027-02-18",
+          "price": 19728
+        },
+        {
+          "depart_date": "2027-02-15",
+          "return_date": "2027-02-19",
+          "price": 22658
+        }
+      ]
+    },
+    {
+      "key": "TPE-HND-2027-02-08_2027-02-12",
+      "airport": "HND",
+      "city": "東京羽田",
+      "base_depart": "2027-02-08",
+      "base_return": "2027-02-12",
+      "nights": 4,
+      "cells": [
+        {
+          "depart_date": "2027-02-01",
+          "return_date": "2027-02-05",
+          "price": 24814
+        },
+        {
+          "depart_date": "2027-02-02",
+          "return_date": "2027-02-06",
+          "price": 26426
+        },
+        {
+          "depart_date": "2027-02-03",
+          "return_date": "2027-02-07",
+          "price": null
+        },
+        {
+          "depart_date": "2027-02-04",
+          "return_date": "2027-02-08",
+          "price": 37972
+        },
+        {
+          "depart_date": "2027-02-05",
+          "return_date": "2027-02-09",
+          "price": 34044
+        },
+        {
+          "depart_date": "2027-02-06",
+          "return_date": "2027-02-10",
+          "price": 35804
+        },
+        {
+          "depart_date": "2027-02-07",
+          "return_date": "2027-02-11",
+          "price": 34740
+        },
+        {
+          "depart_date": "2027-02-08",
+          "return_date": "2027-02-12",
+          "price": 27328
+        },
+        {
+          "depart_date": "2027-02-09",
+          "return_date": "2027-02-13",
+          "price": 25146
+        },
+        {
+          "depart_date": "2027-02-10",
+          "return_date": "2027-02-14",
+          "price": 26372
+        },
+        {
+          "depart_date": "2027-02-11",
+          "return_date": "2027-02-15",
+          "price": 25146
+        },
+        {
+          "depart_date": "2027-02-12",
+          "return_date": "2027-02-16",
+          "price": 24080
+        },
+        {
+          "depart_date": "2027-02-13",
+          "return_date": "2027-02-17",
+          "price": 21482
+        },
+        {
+          "depart_date": "2027-02-14",
+          "return_date": "2027-02-18",
+          "price": 21280
+        },
+        {
+          "depart_date": "2027-02-15",
+          "return_date": "2027-02-19",
+          "price": 22838
+        }
+      ]
+    },
+    {
+      "key": "TPE-KIX-2027-02-08_2027-02-12",
+      "airport": "KIX",
+      "city": "大阪關西",
+      "base_depart": "2027-02-08",
+      "base_return": "2027-02-12",
+      "nights": 4,
+      "cells": [
+        {
+          "depart_date": "2027-02-01",
+          "return_date": "2027-02-05",
+          "price": 20034
+        },
+        {
+          "depart_date": "2027-02-02",
+          "return_date": "2027-02-06",
+          "price": 19780
+        },
+        {
+          "depart_date": "2027-02-03",
+          "return_date": "2027-02-07",
+          "price": 26100
+        },
+        {
+          "depart_date": "2027-02-04",
+          "return_date": "2027-02-08",
+          "price": 26682
+        },
+        {
+          "depart_date": "2027-02-05",
+          "return_date": "2027-02-09",
+          "price": 34300
+        },
+        {
+          "depart_date": "2027-02-06",
+          "return_date": "2027-02-10",
+          "price": 38100
+        },
+        {
+          "depart_date": "2027-02-07",
+          "return_date": "2027-02-11",
+          "price": 26864
+        },
+        {
+          "depart_date": "2027-02-08",
+          "return_date": "2027-02-12",
+          "price": 22718
+        },
+        {
+          "depart_date": "2027-02-09",
+          "return_date": "2027-02-13",
+          "price": 21718
+        },
+        {
+          "depart_date": "2027-02-10",
+          "return_date": "2027-02-14",
+          "price": 21640
+        },
+        {
+          "depart_date": "2027-02-11",
+          "return_date": "2027-02-15",
+          "price": 21412
+        },
+        {
+          "depart_date": "2027-02-12",
+          "return_date": "2027-02-16",
+          "price": 18202
+        },
+        {
+          "depart_date": "2027-02-13",
+          "return_date": "2027-02-17",
+          "price": 17390
+        },
+        {
+          "depart_date": "2027-02-14",
+          "return_date": "2027-02-18",
+          "price": 17240
+        },
+        {
+          "depart_date": "2027-02-15",
+          "return_date": "2027-02-19",
+          "price": null
+        }
+      ]
+    },
+    {
+      "key": "TPE-FUK-2027-02-08_2027-02-12",
+      "airport": "FUK",
+      "city": "福岡",
+      "base_depart": "2027-02-08",
+      "base_return": "2027-02-12",
+      "nights": 4,
+      "cells": [
+        {
+          "depart_date": "2027-02-01",
+          "return_date": "2027-02-05",
+          "price": 19760
+        },
+        {
+          "depart_date": "2027-02-02",
+          "return_date": "2027-02-06",
+          "price": 24760
+        },
+        {
+          "depart_date": "2027-02-03",
+          "return_date": "2027-02-07",
+          "price": 32160
+        },
+        {
+          "depart_date": "2027-02-04",
+          "return_date": "2027-02-08",
+          "price": 40160
+        },
+        {
+          "depart_date": "2027-02-05",
+          "return_date": "2027-02-09",
+          "price": 53560
+        },
+        {
+          "depart_date": "2027-02-06",
+          "return_date": "2027-02-10",
+          "price": null
+        },
+        {
+          "depart_date": "2027-02-07",
+          "return_date": "2027-02-11",
+          "price": null
+        },
+        {
+          "depart_date": "2027-02-08",
+          "return_date": "2027-02-12",
+          "price": 31560
+        },
+        {
+          "depart_date": "2027-02-09",
+          "return_date": "2027-02-13",
+          "price": 28160
+        },
+        {
+          "depart_date": "2027-02-10",
+          "return_date": "2027-02-14",
+          "price": 26160
+        },
+        {
+          "depart_date": "2027-02-11",
+          "return_date": "2027-02-15",
+          "price": 19160
+        },
+        {
+          "depart_date": "2027-02-12",
+          "return_date": "2027-02-16",
+          "price": 20760
+        },
+        {
+          "depart_date": "2027-02-13",
+          "return_date": "2027-02-17",
+          "price": 22534
+        },
+        {
+          "depart_date": "2027-02-14",
+          "return_date": "2027-02-18",
+          "price": 18960
+        },
+        {
+          "depart_date": "2027-02-15",
+          "return_date": "2027-02-19",
+          "price": 19852
+        }
+      ]
+    },
+    {
+      "key": "TPE-CTS-2027-02-08_2027-02-12",
+      "airport": "CTS",
+      "city": "札幌新千歲",
+      "base_depart": "2027-02-08",
+      "base_return": "2027-02-12",
+      "nights": 4,
+      "cells": [
+        {
+          "depart_date": "2027-02-01",
+          "return_date": "2027-02-05",
+          "price": 28616
+        },
+        {
+          "depart_date": "2027-02-02",
+          "return_date": "2027-02-06",
+          "price": 31960
+        },
+        {
+          "depart_date": "2027-02-03",
+          "return_date": "2027-02-07",
+          "price": 38242
+        },
+        {
+          "depart_date": "2027-02-04",
+          "return_date": "2027-02-08",
+          "price": 47552
+        },
+        {
+          "depart_date": "2027-02-05",
+          "return_date": "2027-02-09",
+          "price": 50238
+        },
+        {
+          "depart_date": "2027-02-06",
+          "return_date": "2027-02-10",
+          "price": 60648
+        },
+        {
+          "depart_date": "2027-02-07",
+          "return_date": "2027-02-11",
+          "price": 43418
+        },
+        {
+          "depart_date": "2027-02-08",
+          "return_date": "2027-02-12",
+          "price": 41526
+        },
+        {
+          "depart_date": "2027-02-09",
+          "return_date": "2027-02-13",
+          "price": 45576
+        },
+        {
+          "depart_date": "2027-02-10",
+          "return_date": "2027-02-14",
+          "price": 41818
+        },
+        {
+          "depart_date": "2027-02-11",
+          "return_date": "2027-02-15",
+          "price": 33998
+        },
+        {
+          "depart_date": "2027-02-12",
+          "return_date": "2027-02-16",
+          "price": 35278
+        },
+        {
+          "depart_date": "2027-02-13",
+          "return_date": "2027-02-17",
+          "price": 34618
+        },
+        {
+          "depart_date": "2027-02-14",
+          "return_date": "2027-02-18",
+          "price": 30618
+        },
+        {
+          "depart_date": "2027-02-15",
+          "return_date": "2027-02-19",
+          "price": 30968
+        }
+      ]
+    },
     {
       "key": "TPE-NGO-2027-02-08_2027-02-12",
       "airport": "NGO",
@@ -18,7 +698,7 @@
         {
           "depart_date": "2027-02-02",
           "return_date": "2027-02-06",
-          "price": 29560
+          "price": null
         },
         {
           "depart_date": "2027-02-03",
@@ -28,7 +708,7 @@
         {
           "depart_date": "2027-02-04",
           "return_date": "2027-02-08",
-          "price": null
+          "price": 59418
         },
         {
           "depart_date": "2027-02-05",
@@ -48,7 +728,7 @@
         {
           "depart_date": "2027-02-08",
           "return_date": "2027-02-12",
-          "price": 31780
+          "price": null
         },
         {
           "depart_date": "2027-02-09",
@@ -84,6 +764,431 @@
           "depart_date": "2027-02-15",
           "return_date": "2027-02-19",
           "price": 23220
+        }
+      ]
+    },
+    {
+      "key": "TPE-OKA-2027-02-10_2027-02-14",
+      "airport": "OKA",
+      "city": "沖繩",
+      "base_depart": "2027-02-10",
+      "base_return": "2027-02-14",
+      "nights": 4,
+      "cells": [
+        {
+          "depart_date": "2027-02-03",
+          "return_date": "2027-02-07",
+          "price": 20580
+        },
+        {
+          "depart_date": "2027-02-04",
+          "return_date": "2027-02-08",
+          "price": 27088
+        },
+        {
+          "depart_date": "2027-02-05",
+          "return_date": "2027-02-09",
+          "price": 32294
+        },
+        {
+          "depart_date": "2027-02-06",
+          "return_date": "2027-02-10",
+          "price": 36686
+        },
+        {
+          "depart_date": "2027-02-07",
+          "return_date": "2027-02-11",
+          "price": 21380
+        },
+        {
+          "depart_date": "2027-02-08",
+          "return_date": "2027-02-12",
+          "price": 16780
+        },
+        {
+          "depart_date": "2027-02-09",
+          "return_date": "2027-02-13",
+          "price": null
+        },
+        {
+          "depart_date": "2027-02-10",
+          "return_date": "2027-02-14",
+          "price": 16028
+        },
+        {
+          "depart_date": "2027-02-11",
+          "return_date": "2027-02-15",
+          "price": null
+        },
+        {
+          "depart_date": "2027-02-12",
+          "return_date": "2027-02-16",
+          "price": 11180
+        },
+        {
+          "depart_date": "2027-02-13",
+          "return_date": "2027-02-17",
+          "price": 11048
+        },
+        {
+          "depart_date": "2027-02-14",
+          "return_date": "2027-02-18",
+          "price": 11180
+        },
+        {
+          "depart_date": "2027-02-15",
+          "return_date": "2027-02-19",
+          "price": 11048
+        },
+        {
+          "depart_date": "2027-02-16",
+          "return_date": "2027-02-20",
+          "price": 10228
+        },
+        {
+          "depart_date": "2027-02-17",
+          "return_date": "2027-02-21",
+          "price": 10228
+        }
+      ]
+    },
+    {
+      "key": "TPE-ICN-2027-02-08_2027-02-12",
+      "airport": "ICN",
+      "city": "首爾仁川",
+      "base_depart": "2027-02-08",
+      "base_return": "2027-02-12",
+      "nights": 4,
+      "cells": [
+        {
+          "depart_date": "2027-02-01",
+          "return_date": "2027-02-05",
+          "price": null
+        },
+        {
+          "depart_date": "2027-02-02",
+          "return_date": "2027-02-06",
+          "price": 21034
+        },
+        {
+          "depart_date": "2027-02-03",
+          "return_date": "2027-02-07",
+          "price": 23068
+        },
+        {
+          "depart_date": "2027-02-04",
+          "return_date": "2027-02-08",
+          "price": null
+        },
+        {
+          "depart_date": "2027-02-05",
+          "return_date": "2027-02-09",
+          "price": 27668
+        },
+        {
+          "depart_date": "2027-02-06",
+          "return_date": "2027-02-10",
+          "price": 28868
+        },
+        {
+          "depart_date": "2027-02-07",
+          "return_date": "2027-02-11",
+          "price": 19948
+        },
+        {
+          "depart_date": "2027-02-08",
+          "return_date": "2027-02-12",
+          "price": 21504
+        },
+        {
+          "depart_date": "2027-02-09",
+          "return_date": "2027-02-13",
+          "price": 28468
+        },
+        {
+          "depart_date": "2027-02-10",
+          "return_date": "2027-02-14",
+          "price": 18268
+        },
+        {
+          "depart_date": "2027-02-11",
+          "return_date": "2027-02-15",
+          "price": 14932
+        },
+        {
+          "depart_date": "2027-02-12",
+          "return_date": "2027-02-16",
+          "price": null
+        },
+        {
+          "depart_date": "2027-02-13",
+          "return_date": "2027-02-17",
+          "price": 14932
+        },
+        {
+          "depart_date": "2027-02-14",
+          "return_date": "2027-02-18",
+          "price": null
+        },
+        {
+          "depart_date": "2027-02-15",
+          "return_date": "2027-02-19",
+          "price": 16986
+        }
+      ]
+    },
+    {
+      "key": "TPE-PUS-2027-02-08_2027-02-12",
+      "airport": "PUS",
+      "city": "釜山",
+      "base_depart": "2027-02-08",
+      "base_return": "2027-02-12",
+      "nights": 4,
+      "cells": [
+        {
+          "depart_date": "2027-02-01",
+          "return_date": "2027-02-05",
+          "price": 16550
+        },
+        {
+          "depart_date": "2027-02-02",
+          "return_date": "2027-02-06",
+          "price": 17624
+        },
+        {
+          "depart_date": "2027-02-03",
+          "return_date": "2027-02-07",
+          "price": 21624
+        },
+        {
+          "depart_date": "2027-02-04",
+          "return_date": "2027-02-08",
+          "price": null
+        },
+        {
+          "depart_date": "2027-02-05",
+          "return_date": "2027-02-09",
+          "price": 32960
+        },
+        {
+          "depart_date": "2027-02-06",
+          "return_date": "2027-02-10",
+          "price": 30734
+        },
+        {
+          "depart_date": "2027-02-07",
+          "return_date": "2027-02-11",
+          "price": 24276
+        },
+        {
+          "depart_date": "2027-02-08",
+          "return_date": "2027-02-12",
+          "price": 25416
+        },
+        {
+          "depart_date": "2027-02-09",
+          "return_date": "2027-02-13",
+          "price": 28224
+        },
+        {
+          "depart_date": "2027-02-10",
+          "return_date": "2027-02-14",
+          "price": 18764
+        },
+        {
+          "depart_date": "2027-02-11",
+          "return_date": "2027-02-15",
+          "price": 14760
+        },
+        {
+          "depart_date": "2027-02-12",
+          "return_date": "2027-02-16",
+          "price": 13414
+        },
+        {
+          "depart_date": "2027-02-13",
+          "return_date": "2027-02-17",
+          "price": 12150
+        },
+        {
+          "depart_date": "2027-02-14",
+          "return_date": "2027-02-18",
+          "price": 13304
+        },
+        {
+          "depart_date": "2027-02-15",
+          "return_date": "2027-02-19",
+          "price": 14160
+        }
+      ]
+    },
+    {
+      "key": "TPE-SIN-2027-02-08_2027-02-12",
+      "airport": "SIN",
+      "city": "新加坡",
+      "base_depart": "2027-02-08",
+      "base_return": "2027-02-12",
+      "nights": 4,
+      "cells": [
+        {
+          "depart_date": "2027-02-01",
+          "return_date": "2027-02-05",
+          "price": 22162
+        },
+        {
+          "depart_date": "2027-02-02",
+          "return_date": "2027-02-06",
+          "price": 22870
+        },
+        {
+          "depart_date": "2027-02-03",
+          "return_date": "2027-02-07",
+          "price": 27174
+        },
+        {
+          "depart_date": "2027-02-04",
+          "return_date": "2027-02-08",
+          "price": 26156
+        },
+        {
+          "depart_date": "2027-02-05",
+          "return_date": "2027-02-09",
+          "price": 23888
+        },
+        {
+          "depart_date": "2027-02-06",
+          "return_date": "2027-02-10",
+          "price": 26846
+        },
+        {
+          "depart_date": "2027-02-07",
+          "return_date": "2027-02-11",
+          "price": 26842
+        },
+        {
+          "depart_date": "2027-02-08",
+          "return_date": "2027-02-12",
+          "price": 27198
+        },
+        {
+          "depart_date": "2027-02-09",
+          "return_date": "2027-02-13",
+          "price": 23888
+        },
+        {
+          "depart_date": "2027-02-10",
+          "return_date": "2027-02-14",
+          "price": 25386
+        },
+        {
+          "depart_date": "2027-02-11",
+          "return_date": "2027-02-15",
+          "price": 23216
+        },
+        {
+          "depart_date": "2027-02-12",
+          "return_date": "2027-02-16",
+          "price": 16402
+        },
+        {
+          "depart_date": "2027-02-13",
+          "return_date": "2027-02-17",
+          "price": 14620
+        },
+        {
+          "depart_date": "2027-02-14",
+          "return_date": "2027-02-18",
+          "price": 15278
+        },
+        {
+          "depart_date": "2027-02-15",
+          "return_date": "2027-02-19",
+          "price": 16758
+        }
+      ]
+    },
+    {
+      "key": "TPE-KUL-2027-02-08_2027-02-12",
+      "airport": "KUL",
+      "city": "吉隆坡",
+      "base_depart": "2027-02-08",
+      "base_return": "2027-02-12",
+      "nights": 4,
+      "cells": [
+        {
+          "depart_date": "2027-02-01",
+          "return_date": "2027-02-05",
+          "price": null
+        },
+        {
+          "depart_date": "2027-02-02",
+          "return_date": "2027-02-06",
+          "price": 33652
+        },
+        {
+          "depart_date": "2027-02-03",
+          "return_date": "2027-02-07",
+          "price": 46878
+        },
+        {
+          "depart_date": "2027-02-04",
+          "return_date": "2027-02-08",
+          "price": 53384
+        },
+        {
+          "depart_date": "2027-02-05",
+          "return_date": "2027-02-09",
+          "price": 57976
+        },
+        {
+          "depart_date": "2027-02-06",
+          "return_date": "2027-02-10",
+          "price": null
+        },
+        {
+          "depart_date": "2027-02-07",
+          "return_date": "2027-02-11",
+          "price": 51236
+        },
+        {
+          "depart_date": "2027-02-08",
+          "return_date": "2027-02-12",
+          "price": 45428
+        },
+        {
+          "depart_date": "2027-02-09",
+          "return_date": "2027-02-13",
+          "price": 40406
+        },
+        {
+          "depart_date": "2027-02-10",
+          "return_date": "2027-02-14",
+          "price": 36704
+        },
+        {
+          "depart_date": "2027-02-11",
+          "return_date": "2027-02-15",
+          "price": 37934
+        },
+        {
+          "depart_date": "2027-02-12",
+          "return_date": "2027-02-16",
+          "price": 28940
+        },
+        {
+          "depart_date": "2027-02-13",
+          "return_date": "2027-02-17",
+          "price": 25542
+        },
+        {
+          "depart_date": "2027-02-14",
+          "return_date": "2027-02-18",
+          "price": null
+        },
+        {
+          "depart_date": "2027-02-15",
+          "return_date": "2027-02-19",
+          "price": 21448
         }
       ]
     }
