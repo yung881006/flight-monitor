@@ -1,0 +1,47 @@
+name: Asia flight calendar scan
+
+on:
+  schedule:
+    # 每日掃描一次出發日 ±7 天價格（等效 Google 日期網格）。
+    # cron 是 UTC：01:23 UTC = 台北約 09:23。免費排程可能延遲，
+    # 日期掃描不趕時間，晚一點跑沒關係。
+    - cron: "23 1 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: asia-flight-calendar
+  cancel-in-progress: false
+
+jobs:
+  calendar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Scan calendar prices
+        run: python calendar_scan.py
+      - name: Save calendar data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/calendar.json
+          if git diff --cached --quiet; then
+            echo "No calendar changes to commit."
+            exit 0
+          fi
+          git commit -m "Update calendar scan prices [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push && exit 0
+            echo "Push attempt $i failed, retrying..."
+            sleep 5
+          done
+          exit 1
