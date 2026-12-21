@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T06:54:46.981896+00:00",
+  "generated_at": "2026-12-21T07:40:23.602782+00:00",
   "note": "不含託運基本價（2 人來回總價），每日掃描一次；與每小時雷達的含託運價口徑不同。",
   "routes": [
     {
@@ -158,7 +158,7 @@
         {
           "depart_date": "2027-02-14",
           "return_date": "2027-02-18",
-          "price": 16328
+          "price": null
         },
         {
           "depart_date": "2027-02-15",
@@ -628,7 +628,7 @@
         {
           "depart_date": "2027-02-05",
           "return_date": "2027-02-09",
-          "price": 47930
+          "price": null
         },
         {
           "depart_date": "2027-02-06",
@@ -708,7 +708,7 @@
         {
           "depart_date": "2027-02-04",
           "return_date": "2027-02-08",
-          "price": 57418
+          "price": null
         },
         {
           "depart_date": "2027-02-05",
@@ -723,7 +723,7 @@
         {
           "depart_date": "2027-02-07",
           "return_date": "2027-02-11",
-          "price": 38418
+          "price": null
         },
         {
           "depart_date": "2027-02-08",
@@ -818,7 +818,7 @@
         {
           "depart_date": "2027-02-11",
           "return_date": "2027-02-15",
-          "price": 12580
+          "price": null
         },
         {
           "depart_date": "2027-02-12",
@@ -833,7 +833,7 @@
         {
           "depart_date": "2027-02-14",
           "return_date": "2027-02-18",
-          "price": 11180
+          "price": null
         },
         {
           "depart_date": "2027-02-15",
@@ -1033,7 +1033,7 @@
         {
           "depart_date": "2027-02-01",
           "return_date": "2027-02-05",
-          "price": null
+          "price": 23858
         },
         {
           "depart_date": "2027-02-02",
@@ -1183,7 +1183,7 @@
         {
           "depart_date": "2027-02-14",
           "return_date": "2027-02-18",
-          "price": null
+          "price": 24736
         },
         {
           "depart_date": "2027-02-15",
