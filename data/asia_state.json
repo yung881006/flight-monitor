@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "updated_at": "2026-12-23T09:14:33.077314+00:00",
+  "updated_at": "2026-12-23T16:43:41.838965+00:00",
   "summary": {
-    "updated_at": "2026-12-23T09:14:33.077314+00:00",
+    "updated_at": "2026-12-23T16:43:41.838965+00:00",
     "route_count": 14,
     "last_run_success_count": 0,
     "last_run_failure_count": 14,
@@ -13,7 +13,7 @@
       },
       {
         "airport": "MFM",
-        "error": "IndexError: list index out of range"
+        "error": "ValueError: Google Flights 回傳頁面沒有航班資料（可能被擋或驗證頁）"
       },
       {
         "airport": "MNL",
@@ -25,7 +25,7 @@
       },
       {
         "airport": "HND",
-        "error": "ValueError: Google Flights 回傳頁面沒有航班資料（可能被擋或驗證頁）"
+        "error": "IndexError: list index out of range"
       },
       {
         "airport": "KIX",
@@ -33,19 +33,19 @@
       },
       {
         "airport": "FUK",
-        "error": "ValueError: Google Flights 回傳頁面沒有航班資料（可能被擋或驗證頁）"
+        "error": "IndexError: list index out of range"
       },
       {
         "airport": "CTS",
-        "error": "ValueError: Google Flights 回傳頁面沒有航班資料（可能被擋或驗證頁）"
+        "error": "IndexError: list index out of range"
       },
       {
         "airport": "NGO",
-        "error": "ValueError: Google Flights 回傳頁面沒有航班資料（可能被擋或驗證頁）"
+        "error": "IndexError: list index out of range"
       },
       {
         "airport": "OKA",
-        "error": "ValueError: Google Flights 回傳頁面沒有航班資料（可能被擋或驗證頁）"
+        "error": "IndexError: list index out of range"
       },
       {
         "airport": "ICN",
@@ -61,10 +61,10 @@
       },
       {
         "airport": "KUL",
-        "error": "ValueError: Google Flights 回傳頁面沒有航班資料（可能被擋或驗證頁）"
+        "error": "IndexError: list index out of range"
       }
     ],
-    "today_success_count": 4,
+    "today_success_count": 0,
     "last_notification_at": "2026-12-22T22:23:11.995971+00:00",
     "last_notified_airports": [
       "SIN"
@@ -92,7 +92,7 @@
       "last_notified_price": 10258,
       "last_notified_at": "2026-12-21T05:17:39.526052+00:00",
       "last_success_at": "2026-12-21T05:17:39.526052+00:00",
-      "last_attempt_at": "2026-12-23T09:14:33.077314+00:00",
+      "last_attempt_at": "2026-12-23T16:43:41.838965+00:00",
       "last_error": "IndexError: list index out of range",
       "drop_percent_vs_notified": 0.0,
       "count": 17,
@@ -123,8 +123,8 @@
       "last_notified_price": 14918,
       "last_notified_at": "2026-12-19T04:55:32.862260+00:00",
       "last_success_at": "2026-12-19T04:55:32.862260+00:00",
-      "last_attempt_at": "2026-12-23T09:14:33.077314+00:00",
-      "last_error": "IndexError: list index out of range",
+      "last_attempt_at": "2026-12-23T16:43:41.838965+00:00",
+      "last_error": "ValueError: Google Flights 回傳頁面沒有航班資料（可能被擋或驗證頁）",
       "drop_percent_vs_notified": 0.0,
       "count": 14,
       "lowest_price": 14918,
@@ -154,7 +154,7 @@
       "last_notified_price": 12994,
       "last_notified_at": "2026-12-16T04:53:06.307458+00:00",
       "last_success_at": "2026-12-23T02:51:02.208008+00:00",
-      "last_attempt_at": "2026-12-23T09:14:33.077314+00:00",
+      "last_attempt_at": "2026-12-23T16:43:41.838965+00:00",
       "last_error": "IndexError: list index out of range",
       "drop_percent_vs_notified": -1.11,
       "count": 16,
@@ -185,7 +185,7 @@
       "last_notified_price": 26764,
       "last_notified_at": "2026-12-13T12:01:05.241458+00:00",
       "last_success_at": "2026-12-22T10:00:28.078359+00:00",
-      "last_attempt_at": "2026-12-23T09:14:33.077314+00:00",
+      "last_attempt_at": "2026-12-23T16:43:41.838965+00:00",
       "last_error": "IndexError: list index out of range",
       "drop_percent_vs_notified": 4.3,
       "count": 13,
@@ -216,8 +216,8 @@
       "last_notified_price": 27376,
       "last_notified_at": "2026-12-12T17:51:58.858514+00:00",
       "last_success_at": "2026-12-19T04:55:32.862260+00:00",
-      "last_attempt_at": "2026-12-23T09:14:33.077314+00:00",
-      "last_error": "ValueError: Google Flights 回傳頁面沒有航班資料（可能被擋或驗證頁）",
+      "last_attempt_at": "2026-12-23T16:43:41.838965+00:00",
+      "last_error": "IndexError: list index out of range",
       "drop_percent_vs_notified": 1.33,
       "count": 17,
       "lowest_price": 27012,
@@ -247,7 +247,7 @@
       "last_notified_price": 22764,
       "last_notified_at": "2026-12-12T17:51:58.858514+00:00",
       "last_success_at": "2026-12-19T04:55:32.862260+00:00",
-      "last_attempt_at": "2026-12-23T09:14:33.077314+00:00",
+      "last_attempt_at": "2026-12-23T16:43:41.838965+00:00",
       "last_error": "IndexError: list index out of range",
       "drop_percent_vs_notified": -4.39,
       "count": 15,
@@ -278,8 +278,8 @@
       "last_notified_price": 30560,
       "last_notified_at": "2026-12-12T17:51:58.858514+00:00",
       "last_success_at": "2026-12-19T04:55:32.862260+00:00",
-      "last_attempt_at": "2026-12-23T09:14:33.077314+00:00",
-      "last_error": "ValueError: Google Flights 回傳頁面沒有航班資料（可能被擋或驗證頁）",
+      "last_attempt_at": "2026-12-23T16:43:41.838965+00:00",
+      "last_error": "IndexError: list index out of range",
       "drop_percent_vs_notified": -6.54,
       "count": 15,
       "lowest_price": 30560,
@@ -309,8 +309,8 @@
       "last_notified_price": 41526,
       "last_notified_at": "2026-12-15T11:54:07.239655+00:00",
       "last_success_at": "2026-12-19T04:55:32.862260+00:00",
-      "last_attempt_at": "2026-12-23T09:14:33.077314+00:00",
-      "last_error": "ValueError: Google Flights 回傳頁面沒有航班資料（可能被擋或驗證頁）",
+      "last_attempt_at": "2026-12-23T16:43:41.838965+00:00",
+      "last_error": "IndexError: list index out of range",
       "drop_percent_vs_notified": 3.52,
       "count": 14,
       "lowest_price": 40064,
@@ -340,8 +340,8 @@
       "last_notified_price": 31780,
       "last_notified_at": "2026-12-15T11:54:07.239655+00:00",
       "last_success_at": "2026-12-19T04:55:32.862260+00:00",
-      "last_attempt_at": "2026-12-23T09:14:33.077314+00:00",
-      "last_error": "ValueError: Google Flights 回傳頁面沒有航班資料（可能被擋或驗證頁）",
+      "last_attempt_at": "2026-12-23T16:43:41.838965+00:00",
+      "last_error": "IndexError: list index out of range",
       "drop_percent_vs_notified": -5.15,
       "count": 15,
       "lowest_price": 31780,
@@ -371,8 +371,8 @@
       "last_notified_price": 15236,
       "last_notified_at": "2026-12-19T04:55:32.862260+00:00",
       "last_success_at": "2026-12-21T21:43:53.352825+00:00",
-      "last_attempt_at": "2026-12-23T09:14:33.077314+00:00",
-      "last_error": "ValueError: Google Flights 回傳頁面沒有航班資料（可能被擋或驗證頁）",
+      "last_attempt_at": "2026-12-23T16:43:41.838965+00:00",
+      "last_error": "IndexError: list index out of range",
       "drop_percent_vs_notified": 0.16,
       "count": 17,
       "lowest_price": 15212,
@@ -402,7 +402,7 @@
       "last_notified_price": 20068,
       "last_notified_at": "2026-12-21T21:43:53.352825+00:00",
       "last_success_at": "2026-12-23T02:51:02.208008+00:00",
-      "last_attempt_at": "2026-12-23T09:14:33.077314+00:00",
+      "last_attempt_at": "2026-12-23T16:43:41.838965+00:00",
       "last_error": "ValueError: Google Flights 回傳頁面沒有航班資料（可能被擋或驗證頁）",
       "drop_percent_vs_notified": 0.0,
       "count": 19,
@@ -433,7 +433,7 @@
       "last_notified_price": 21878,
       "last_notified_at": "2026-12-21T13:13:41.919798+00:00",
       "last_success_at": "2026-12-21T13:13:41.919798+00:00",
-      "last_attempt_at": "2026-12-23T09:14:33.077314+00:00",
+      "last_attempt_at": "2026-12-23T16:43:41.838965+00:00",
       "last_error": "IndexError: list index out of range",
       "drop_percent_vs_notified": 0.0,
       "count": 15,
@@ -464,7 +464,7 @@
       "last_notified_price": 22424,
       "last_notified_at": "2026-12-22T22:23:11.995971+00:00",
       "last_success_at": "2026-12-22T22:23:11.995971+00:00",
-      "last_attempt_at": "2026-12-23T09:14:33.077314+00:00",
+      "last_attempt_at": "2026-12-23T16:43:41.838965+00:00",
       "last_error": "IndexError: list index out of range",
       "drop_percent_vs_notified": 0.0,
       "count": 19,
@@ -495,8 +495,8 @@
       "last_notified_price": 40152,
       "last_notified_at": "2026-12-14T03:46:11.203970+00:00",
       "last_success_at": "2026-12-19T04:55:32.862260+00:00",
-      "last_attempt_at": "2026-12-23T09:14:33.077314+00:00",
-      "last_error": "ValueError: Google Flights 回傳頁面沒有航班資料（可能被擋或驗證頁）",
+      "last_attempt_at": "2026-12-23T16:43:41.838965+00:00",
+      "last_error": "IndexError: list index out of range",
       "drop_percent_vs_notified": -13.14,
       "count": 14,
       "lowest_price": 40152,
