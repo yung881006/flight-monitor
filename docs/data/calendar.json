@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T07:39:40.330525+00:00",
+  "generated_at": "2026-12-24T07:47:01.081532+00:00",
   "note": "不含託運基本價（2 人來回總價），每日掃描一次；與每小時雷達的含託運價口徑不同。",
   "routes": [
     {
@@ -503,7 +503,7 @@
         {
           "depart_date": "2027-02-14",
           "return_date": "2027-02-18",
-          "price": 17852
+          "price": null
         },
         {
           "depart_date": "2027-02-15",
@@ -673,7 +673,7 @@
         {
           "depart_date": "2027-02-14",
           "return_date": "2027-02-18",
-          "price": null
+          "price": 25986
         },
         {
           "depart_date": "2027-02-15",
@@ -718,7 +718,7 @@
         {
           "depart_date": "2027-02-06",
           "return_date": "2027-02-10",
-          "price": null
+          "price": 45562
         },
         {
           "depart_date": "2027-02-07",
@@ -1043,7 +1043,7 @@
         {
           "depart_date": "2027-02-03",
           "return_date": "2027-02-07",
-          "price": 24880
+          "price": null
         },
         {
           "depart_date": "2027-02-04",
@@ -1058,7 +1058,7 @@
         {
           "depart_date": "2027-02-06",
           "return_date": "2027-02-10",
-          "price": 28694
+          "price": null
         },
         {
           "depart_date": "2027-02-07",
@@ -1103,7 +1103,7 @@
         {
           "depart_date": "2027-02-15",
           "return_date": "2027-02-19",
-          "price": 16754
+          "price": null
         }
       ]
     },
@@ -1128,7 +1128,7 @@
         {
           "depart_date": "2027-02-03",
           "return_date": "2027-02-07",
-          "price": 36656
+          "price": null
         },
         {
           "depart_date": "2027-02-04",
@@ -1138,12 +1138,12 @@
         {
           "depart_date": "2027-02-05",
           "return_date": "2027-02-09",
-          "price": 56610
+          "price": null
         },
         {
           "depart_date": "2027-02-06",
           "return_date": "2027-02-10",
-          "price": 44256
+          "price": null
         },
         {
           "depart_date": "2027-02-07",
