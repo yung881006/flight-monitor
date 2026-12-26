@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T07:57:35.323326+00:00",
+  "generated_at": "2026-12-26T07:41:25.670568+00:00",
   "note": "不含託運基本價（2 人來回總價），每日掃描一次；與每小時雷達的含託運價口徑不同。",
   "routes": [
     {
@@ -28,7 +28,7 @@
         {
           "depart_date": "2027-02-04",
           "return_date": "2027-02-08",
-          "price": 13780
+          "price": null
         },
         {
           "depart_date": "2027-02-05",
@@ -48,7 +48,7 @@
         {
           "depart_date": "2027-02-08",
           "return_date": "2027-02-12",
-          "price": 11434
+          "price": null
         },
         {
           "depart_date": "2027-02-09",
@@ -68,12 +68,12 @@
         {
           "depart_date": "2027-02-12",
           "return_date": "2027-02-16",
-          "price": null
+          "price": 11002
         },
         {
           "depart_date": "2027-02-13",
           "return_date": "2027-02-17",
-          "price": 11862
+          "price": null
         },
         {
           "depart_date": "2027-02-14",
@@ -83,7 +83,7 @@
         {
           "depart_date": "2027-02-15",
           "return_date": "2027-02-19",
-          "price": 9824
+          "price": null
         }
       ]
     },
@@ -98,7 +98,7 @@
         {
           "depart_date": "2027-02-02",
           "return_date": "2027-02-06",
-          "price": null
+          "price": 18016
         },
         {
           "depart_date": "2027-02-03",
@@ -108,12 +108,12 @@
         {
           "depart_date": "2027-02-04",
           "return_date": "2027-02-08",
-          "price": 26740
+          "price": null
         },
         {
           "depart_date": "2027-02-05",
           "return_date": "2027-02-09",
-          "price": 25556
+          "price": 25542
         },
         {
           "depart_date": "2027-02-06",
@@ -123,12 +123,12 @@
         {
           "depart_date": "2027-02-07",
           "return_date": "2027-02-11",
-          "price": 20468
+          "price": null
         },
         {
           "depart_date": "2027-02-08",
           "return_date": "2027-02-12",
-          "price": 17492
+          "price": 17566
         },
         {
           "depart_date": "2027-02-09",
@@ -138,7 +138,7 @@
         {
           "depart_date": "2027-02-10",
           "return_date": "2027-02-14",
-          "price": 16790
+          "price": 17478
         },
         {
           "depart_date": "2027-02-11",
@@ -148,27 +148,27 @@
         {
           "depart_date": "2027-02-12",
           "return_date": "2027-02-16",
-          "price": 14444
+          "price": null
         },
         {
           "depart_date": "2027-02-13",
           "return_date": "2027-02-17",
-          "price": 14288
+          "price": 15462
         },
         {
           "depart_date": "2027-02-14",
           "return_date": "2027-02-18",
-          "price": 16322
+          "price": null
         },
         {
           "depart_date": "2027-02-15",
           "return_date": "2027-02-19",
-          "price": null
+          "price": 15528
         },
         {
           "depart_date": "2027-02-16",
           "return_date": "2027-02-20",
-          "price": null
+          "price": 15462
         }
       ]
     },
@@ -188,7 +188,7 @@
         {
           "depart_date": "2027-02-03",
           "return_date": "2027-02-06",
-          "price": 17794
+          "price": null
         },
         {
           "depart_date": "2027-02-04",
@@ -203,7 +203,7 @@
         {
           "depart_date": "2027-02-06",
           "return_date": "2027-02-09",
-          "price": 14412
+          "price": null
         },
         {
           "depart_date": "2027-02-07",
@@ -213,17 +213,17 @@
         {
           "depart_date": "2027-02-08",
           "return_date": "2027-02-11",
-          "price": 13630
+          "price": null
         },
         {
           "depart_date": "2027-02-09",
           "return_date": "2027-02-12",
-          "price": 12600
+          "price": null
         },
         {
           "depart_date": "2027-02-10",
           "return_date": "2027-02-13",
-          "price": null
+          "price": 14178
         },
         {
           "depart_date": "2027-02-11",
@@ -233,12 +233,12 @@
         {
           "depart_date": "2027-02-12",
           "return_date": "2027-02-15",
-          "price": 11510
+          "price": null
         },
         {
           "depart_date": "2027-02-13",
           "return_date": "2027-02-16",
-          "price": 9718
+          "price": null
         },
         {
           "depart_date": "2027-02-14",
@@ -248,12 +248,12 @@
         {
           "depart_date": "2027-02-15",
           "return_date": "2027-02-18",
-          "price": 10898
+          "price": null
         },
         {
           "depart_date": "2027-02-16",
           "return_date": "2027-02-19",
-          "price": 10690
+          "price": null
         }
       ]
     },
@@ -268,12 +268,12 @@
         {
           "depart_date": "2027-02-01",
           "return_date": "2027-02-05",
-          "price": 19356
+          "price": null
         },
         {
           "depart_date": "2027-02-02",
           "return_date": "2027-02-06",
-          "price": 20608
+          "price": null
         },
         {
           "depart_date": "2027-02-03",
@@ -288,7 +288,7 @@
         {
           "depart_date": "2027-02-05",
           "return_date": "2027-02-09",
-          "price": 33786
+          "price": null
         },
         {
           "depart_date": "2027-02-06",
@@ -298,17 +298,17 @@
         {
           "depart_date": "2027-02-07",
           "return_date": "2027-02-11",
-          "price": null
+          "price": 26830
         },
         {
           "depart_date": "2027-02-08",
           "return_date": "2027-02-12",
-          "price": 25858
+          "price": null
         },
         {
           "depart_date": "2027-02-09",
           "return_date": "2027-02-13",
-          "price": 23630
+          "price": null
         },
         {
           "depart_date": "2027-02-10",
@@ -333,12 +333,12 @@
         {
           "depart_date": "2027-02-14",
           "return_date": "2027-02-18",
-          "price": 20542
+          "price": null
         },
         {
           "depart_date": "2027-02-15",
           "return_date": "2027-02-19",
-          "price": 21176
+          "price": null
         }
       ]
     },
@@ -363,7 +363,7 @@
         {
           "depart_date": "2027-02-03",
           "return_date": "2027-02-07",
-          "price": 30568
+          "price": null
         },
         {
           "depart_date": "2027-02-04",
@@ -373,7 +373,7 @@
         {
           "depart_date": "2027-02-05",
           "return_date": "2027-02-09",
-          "price": 32582
+          "price": null
         },
         {
           "depart_date": "2027-02-06",
@@ -383,47 +383,47 @@
         {
           "depart_date": "2027-02-07",
           "return_date": "2027-02-11",
-          "price": 34334
+          "price": null
         },
         {
           "depart_date": "2027-02-08",
           "return_date": "2027-02-12",
-          "price": 28016
+          "price": null
         },
         {
           "depart_date": "2027-02-09",
           "return_date": "2027-02-13",
-          "price": 23216
+          "price": null
         },
         {
           "depart_date": "2027-02-10",
           "return_date": "2027-02-14",
-          "price": 24296
+          "price": null
         },
         {
           "depart_date": "2027-02-11",
           "return_date": "2027-02-15",
-          "price": 22992
+          "price": null
         },
         {
           "depart_date": "2027-02-12",
           "return_date": "2027-02-16",
-          "price": 21240
+          "price": null
         },
         {
           "depart_date": "2027-02-13",
           "return_date": "2027-02-17",
-          "price": 21280
+          "price": null
         },
         {
           "depart_date": "2027-02-14",
           "return_date": "2027-02-18",
-          "price": 19240
+          "price": null
         },
         {
           "depart_date": "2027-02-15",
           "return_date": "2027-02-19",
-          "price": 25274
+          "price": null
         }
       ]
     },
@@ -438,57 +438,57 @@
         {
           "depart_date": "2027-02-01",
           "return_date": "2027-02-05",
-          "price": 16700
+          "price": null
         },
         {
           "depart_date": "2027-02-02",
           "return_date": "2027-02-06",
-          "price": 18900
+          "price": null
         },
         {
           "depart_date": "2027-02-03",
           "return_date": "2027-02-07",
-          "price": 23700
+          "price": null
         },
         {
           "depart_date": "2027-02-04",
           "return_date": "2027-02-08",
-          "price": 28390
+          "price": null
         },
         {
           "depart_date": "2027-02-05",
           "return_date": "2027-02-09",
-          "price": 26808
+          "price": null
         },
         {
           "depart_date": "2027-02-06",
           "return_date": "2027-02-10",
-          "price": 42958
+          "price": null
         },
         {
           "depart_date": "2027-02-07",
           "return_date": "2027-02-11",
-          "price": 24778
+          "price": null
         },
         {
           "depart_date": "2027-02-08",
           "return_date": "2027-02-12",
-          "price": 21672
+          "price": null
         },
         {
           "depart_date": "2027-02-09",
           "return_date": "2027-02-13",
-          "price": 20432
+          "price": null
         },
         {
           "depart_date": "2027-02-10",
           "return_date": "2027-02-14",
-          "price": 22814
+          "price": null
         },
         {
           "depart_date": "2027-02-11",
           "return_date": "2027-02-15",
-          "price": 20548
+          "price": null
         },
         {
           "depart_date": "2027-02-12",
@@ -498,17 +498,17 @@
         {
           "depart_date": "2027-02-13",
           "return_date": "2027-02-17",
-          "price": 17204
+          "price": null
         },
         {
           "depart_date": "2027-02-14",
           "return_date": "2027-02-18",
-          "price": 18120
+          "price": null
         },
         {
           "depart_date": "2027-02-15",
           "return_date": "2027-02-19",
-          "price": 18590
+          "price": null
         }
       ]
     },
@@ -523,17 +523,17 @@
         {
           "depart_date": "2027-02-01",
           "return_date": "2027-02-05",
-          "price": 24760
+          "price": null
         },
         {
           "depart_date": "2027-02-02",
           "return_date": "2027-02-06",
-          "price": 24760
+          "price": null
         },
         {
           "depart_date": "2027-02-03",
           "return_date": "2027-02-07",
-          "price": 29160
+          "price": null
         },
         {
           "depart_date": "2027-02-04",
@@ -543,17 +543,17 @@
         {
           "depart_date": "2027-02-05",
           "return_date": "2027-02-09",
-          "price": 45560
+          "price": null
         },
         {
           "depart_date": "2027-02-06",
           "return_date": "2027-02-10",
-          "price": 55560
+          "price": null
         },
         {
           "depart_date": "2027-02-07",
           "return_date": "2027-02-11",
-          "price": 31560
+          "price": null
         },
         {
           "depart_date": "2027-02-08",
@@ -573,12 +573,12 @@
         {
           "depart_date": "2027-02-11",
           "return_date": "2027-02-15",
-          "price": 22760
+          "price": null
         },
         {
           "depart_date": "2027-02-12",
           "return_date": "2027-02-16",
-          "price": 18960
+          "price": null
         },
         {
           "depart_date": "2027-02-13",
@@ -618,17 +618,17 @@
         {
           "depart_date": "2027-02-03",
           "return_date": "2027-02-07",
-          "price": 38302
+          "price": null
         },
         {
           "depart_date": "2027-02-04",
           "return_date": "2027-02-08",
-          "price": 46254
+          "price": null
         },
         {
           "depart_date": "2027-02-05",
           "return_date": "2027-02-09",
-          "price": 42212
+          "price": null
         },
         {
           "depart_date": "2027-02-06",
@@ -638,7 +638,7 @@
         {
           "depart_date": "2027-02-07",
           "return_date": "2027-02-11",
-          "price": 38176
+          "price": null
         },
         {
           "depart_date": "2027-02-08",
@@ -653,7 +653,7 @@
         {
           "depart_date": "2027-02-10",
           "return_date": "2027-02-14",
-          "price": 40958
+          "price": null
         },
         {
           "depart_date": "2027-02-11",
@@ -703,7 +703,7 @@
         {
           "depart_date": "2027-02-03",
           "return_date": "2027-02-07",
-          "price": 29360
+          "price": null
         },
         {
           "depart_date": "2027-02-04",
@@ -728,7 +728,7 @@
         {
           "depart_date": "2027-02-08",
           "return_date": "2027-02-12",
-          "price": 31780
+          "price": null
         },
         {
           "depart_date": "2027-02-09",
@@ -738,7 +738,7 @@
         {
           "depart_date": "2027-02-10",
           "return_date": "2027-02-14",
-          "price": 26820
+          "price": null
         },
         {
           "depart_date": "2027-02-11",
@@ -748,7 +748,7 @@
         {
           "depart_date": "2027-02-12",
           "return_date": "2027-02-16",
-          "price": 24220
+          "price": null
         },
         {
           "depart_date": "2027-02-13",
@@ -803,7 +803,7 @@
         {
           "depart_date": "2027-02-08",
           "return_date": "2027-02-12",
-          "price": 18380
+          "price": null
         },
         {
           "depart_date": "2027-02-09",
@@ -883,7 +883,7 @@
         {
           "depart_date": "2027-02-05",
           "return_date": "2027-02-09",
-          "price": 26468
+          "price": null
         },
         {
           "depart_date": "2027-02-06",
@@ -898,12 +898,12 @@
         {
           "depart_date": "2027-02-08",
           "return_date": "2027-02-12",
-          "price": 20068
+          "price": null
         },
         {
           "depart_date": "2027-02-09",
           "return_date": "2027-02-13",
-          "price": 26868
+          "price": null
         },
         {
           "depart_date": "2027-02-10",
@@ -918,7 +918,7 @@
         {
           "depart_date": "2027-02-12",
           "return_date": "2027-02-16",
-          "price": 14668
+          "price": null
         },
         {
           "depart_date": "2027-02-13",
@@ -958,7 +958,7 @@
         {
           "depart_date": "2027-02-03",
           "return_date": "2027-02-07",
-          "price": 18224
+          "price": null
         },
         {
           "depart_date": "2027-02-04",
@@ -988,7 +988,7 @@
         {
           "depart_date": "2027-02-09",
           "return_date": "2027-02-13",
-          "price": 25710
+          "price": null
         },
         {
           "depart_date": "2027-02-10",
@@ -1058,7 +1058,7 @@
         {
           "depart_date": "2027-02-06",
           "return_date": "2027-02-10",
-          "price": 28694
+          "price": null
         },
         {
           "depart_date": "2027-02-07",
@@ -1098,7 +1098,7 @@
         {
           "depart_date": "2027-02-14",
           "return_date": "2027-02-18",
-          "price": 17892
+          "price": null
         },
         {
           "depart_date": "2027-02-15",
