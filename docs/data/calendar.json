@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T07:41:25.670568+00:00",
+  "generated_at": "2026-12-27T07:39:59.585839+00:00",
   "note": "不含託運基本價（2 人來回總價），每日掃描一次；與每小時雷達的含託運價口徑不同。",
   "routes": [
     {
@@ -68,7 +68,7 @@
         {
           "depart_date": "2027-02-12",
           "return_date": "2027-02-16",
-          "price": 11002
+          "price": null
         },
         {
           "depart_date": "2027-02-13",
@@ -98,7 +98,7 @@
         {
           "depart_date": "2027-02-02",
           "return_date": "2027-02-06",
-          "price": 18016
+          "price": null
         },
         {
           "depart_date": "2027-02-03",
@@ -113,7 +113,7 @@
         {
           "depart_date": "2027-02-05",
           "return_date": "2027-02-09",
-          "price": 25542
+          "price": null
         },
         {
           "depart_date": "2027-02-06",
@@ -128,7 +128,7 @@
         {
           "depart_date": "2027-02-08",
           "return_date": "2027-02-12",
-          "price": 17566
+          "price": null
         },
         {
           "depart_date": "2027-02-09",
@@ -138,7 +138,7 @@
         {
           "depart_date": "2027-02-10",
           "return_date": "2027-02-14",
-          "price": 17478
+          "price": null
         },
         {
           "depart_date": "2027-02-11",
@@ -153,7 +153,7 @@
         {
           "depart_date": "2027-02-13",
           "return_date": "2027-02-17",
-          "price": 15462
+          "price": null
         },
         {
           "depart_date": "2027-02-14",
@@ -163,12 +163,12 @@
         {
           "depart_date": "2027-02-15",
           "return_date": "2027-02-19",
-          "price": 15528
+          "price": null
         },
         {
           "depart_date": "2027-02-16",
           "return_date": "2027-02-20",
-          "price": 15462
+          "price": null
         }
       ]
     },
@@ -208,7 +208,7 @@
         {
           "depart_date": "2027-02-07",
           "return_date": "2027-02-10",
-          "price": 18438
+          "price": null
         },
         {
           "depart_date": "2027-02-08",
@@ -243,7 +243,7 @@
         {
           "depart_date": "2027-02-14",
           "return_date": "2027-02-17",
-          "price": 12442
+          "price": null
         },
         {
           "depart_date": "2027-02-15",
@@ -278,7 +278,7 @@
         {
           "depart_date": "2027-02-03",
           "return_date": "2027-02-07",
-          "price": 27640
+          "price": null
         },
         {
           "depart_date": "2027-02-04",
@@ -298,7 +298,7 @@
         {
           "depart_date": "2027-02-07",
           "return_date": "2027-02-11",
-          "price": 26830
+          "price": null
         },
         {
           "depart_date": "2027-02-08",
@@ -318,7 +318,7 @@
         {
           "depart_date": "2027-02-11",
           "return_date": "2027-02-15",
-          "price": 20666
+          "price": null
         },
         {
           "depart_date": "2027-02-12",
@@ -378,7 +378,7 @@
         {
           "depart_date": "2027-02-06",
           "return_date": "2027-02-10",
-          "price": 34334
+          "price": null
         },
         {
           "depart_date": "2027-02-07",
@@ -443,7 +443,7 @@
         {
           "depart_date": "2027-02-02",
           "return_date": "2027-02-06",
-          "price": null
+          "price": 18030
         },
         {
           "depart_date": "2027-02-03",
@@ -463,7 +463,7 @@
         {
           "depart_date": "2027-02-06",
           "return_date": "2027-02-10",
-          "price": null
+          "price": 44578
         },
         {
           "depart_date": "2027-02-07",
@@ -473,7 +473,7 @@
         {
           "depart_date": "2027-02-08",
           "return_date": "2027-02-12",
-          "price": null
+          "price": 21672
         },
         {
           "depart_date": "2027-02-09",
@@ -538,7 +538,7 @@
         {
           "depart_date": "2027-02-04",
           "return_date": "2027-02-08",
-          "price": 43560
+          "price": null
         },
         {
           "depart_date": "2027-02-05",
