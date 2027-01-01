@@ -25,6 +25,16 @@ async function lineReply(env, replyToken, messages) {
     body: JSON.stringify({ replyToken, messages }),
   });
   console.log("line reply", r.status);
+  return r.status;
+}
+async function linePush(env, to, messages) {
+  const r = await fetch("https://api.line.me/v2/bot/message/push", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${env.LINE_CHANNEL_ACCESS_TOKEN}`,
+               "Content-Type": "application/json" },
+    body: JSON.stringify({ to, messages }),
+  });
+  console.log("line push", r.status);
 }
 
 function quick(text, options) {
@@ -60,7 +70,10 @@ async function handleEvent(env, ev) {
   const userText = ev.message.text.trim();
   const targetId = ev.source.groupId || ev.source.roomId || ev.source.userId;
   const stateKey = `conv:${targetId}:${ev.source.userId || ""}`;
-  const reply = msgs => lineReply(env, ev.replyToken, msgs);
+  const reply = async msgs => {
+    const status = await lineReply(env, ev.replyToken, msgs);
+    if (status !== 200 && ev.source.userId) await linePush(env, ev.source.userId, msgs);
+  };
 
   if (/^(熱門航線|熱門)$/.test(userText)) {
     return reply([textMsg("熱門航線每小時查價看這裡：\nhttps://yung881006.github.io/flight-monitor/\n想查自己的日期打「查機票」")]);
