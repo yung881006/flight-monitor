@@ -21,4 +21,4 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: line-worker
-          command: deploy worker-bundle.js --name flight-line-worker --compatibility-date 2026-12-01 --var GITHUB_REPO:yung881006/flight-monitor --kv STATE:5861d7e6317c4259b5a29a7f74c1d4cf
+          command: deploy
