@@ -63,7 +63,7 @@ def main() -> int:
     resp = requests.post(
         f"https://api-data.line.me/v2/bot/richmenu/{menu_id}/content",
         headers={**headers, "Content-Type": "image/png"},
-        data=make_image(), timeout=60)
+        data=open("rich_menu.png","rb").read(), timeout=60)
     print("upload", resp.status_code)
     resp = requests.post(
         f"https://api.line.me/v2/bot/user/all/richmenu/{menu_id}",
