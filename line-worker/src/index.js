@@ -116,7 +116,7 @@ async function handleEvent(env, ev) {
       d = new Date(Date.UTC(now.getUTCFullYear(), +m[1] - 1, +m[2]));
       if (d < now) d = new Date(Date.UTC(now.getUTCFullYear() + 1, +m[1] - 1, +m[2]));
     }
-    if (d - now > 330 * 86400000)
+    if (d.getTime() - now.getTime() > 330 * 86400000)
       return reply([textMsg("這日期太遠了，航空公司還沒開賣（約 11 個月內才有價），換近一點的日期")]);
     if (d < now) return reply([textMsg("這日期已經過了，換一個")]);
     const iso = d.toISOString().slice(0, 10);
