@@ -65,7 +65,7 @@ async function dispatchQuery(env, q, targetId) {
 
 const POPULAR = ["東京", "大阪", "沖繩", "首爾", "曼谷", "新加坡", "香港", "福岡"];
 
-async function handleEvent(env, ev) {
+async function handleEvent(env, ev, ctx) {
   if (ev.type !== "message" || ev.message.type !== "text") return;
   const userText = ev.message.text.trim();
   const targetId = ev.source.groupId || ev.source.roomId || ev.source.userId;
@@ -202,7 +202,7 @@ export default {
     if (!await verifySignature(req, body, env.LINE_CHANNEL_SECRET))
       return new Response("bad signature", { status: 401 });
     const { events = [] } = JSON.parse(body);
-    await Promise.all(events.map(ev => handleEvent(env, ev).catch(e => console.log("handle error", String(e)))));
+    await Promise.all(events.map(ev => handleEvent(env, ev, ctx).catch(e => console.log("handle error", String(e)))));
     return new Response("ok");
   },
 };
