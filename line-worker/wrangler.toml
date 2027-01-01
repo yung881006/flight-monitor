@@ -8,3 +8,6 @@ GITHUB_REPO = "yung881006/flight-monitor"
 [[kv_namespaces]]
 binding = "STATE"
 id = "5861d7e6317c4259b5a29a7f74c1d4cf"
+
+[observability]
+enabled = true
