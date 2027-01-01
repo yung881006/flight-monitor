@@ -60,7 +60,8 @@ def main() -> int:
             f"{route['adults']} 人・"
             f"{'每人託運 ' + str(route['checked_bags_per_person']) + ' 件' if route['checked_bags_per_person'] else '不含託運'}")
     if result.ok:
-        text = f"{head}\n純機票總價 NT${result.price:,}（{source}，託運是否含待確認）\n{url}"
+        label = "純機票總價" if source == "Google Flights" else "頁面最低顯示價（可能是單程或每人價，請點連結確認總價）"
+        text = f"{head}\n{label} NT${result.price:,}（{source}，託運是否含待確認）\n{url}"
     else:
         text = f"{head}\n這次查不到價格（可能被擋或無航班），點連結自己看：\n{url}"
     if os.getenv("PACKAGE") == "1":
