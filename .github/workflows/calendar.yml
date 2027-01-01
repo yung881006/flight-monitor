@@ -26,7 +26,7 @@ jobs:
           python-version: "3.11"
           cache: pip
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: pip install -r requirements.txt playwright && playwright install --with-deps chromium
       - name: Run tests
         run: python -m unittest discover tests
       - name: Scan calendar prices
