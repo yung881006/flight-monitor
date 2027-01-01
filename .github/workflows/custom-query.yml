@@ -7,6 +7,8 @@ on:
       depart_date: { description: "去程 YYYY-MM-DD", required: true }
       return_date: { description: "回程 YYYY-MM-DD", required: true }
       adults: { description: "成人數", required: true, default: "2" }
+      children: { description: "小孩數", required: false, default: "0" }
+      oneway: { description: "單程 1/0", required: false, default: "0" }
       bags: { description: "每人託運件數 0/1/2", required: true, default: "1" }
       package: { description: "機加酒 1/0", required: false, default: "0" }
       line_target_id: { description: "LINE 推播目標 ID", required: true }
@@ -26,6 +28,9 @@ jobs:
           DEPART_DATE: ${{ inputs.depart_date }}
           RETURN_DATE: ${{ inputs.return_date }}
           ADULTS: ${{ inputs.adults }}
+          CHILDREN: ${{ inputs.children }}
+          ONEWAY: ${{ inputs.oneway }}
+          CACHE_TOKEN: ${{ secrets.CACHE_TOKEN }}
           BAGS: ${{ inputs.bags }}
           PACKAGE: ${{ inputs.package }}
           LINE_TARGET_ID: ${{ inputs.line_target_id }}
