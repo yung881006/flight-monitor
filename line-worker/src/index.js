@@ -18,12 +18,13 @@ async function verifySignature(req, body, secret) {
 }
 
 async function lineReply(env, replyToken, messages) {
-  await fetch("https://api.line.me/v2/bot/message/reply", {
+  const r = await fetch("https://api.line.me/v2/bot/message/reply", {
     method: "POST",
     headers: { Authorization: `Bearer ${env.LINE_CHANNEL_ACCESS_TOKEN}`,
                "Content-Type": "application/json" },
     body: JSON.stringify({ replyToken, messages }),
   });
+  console.log("line reply", r.status);
 }
 
 function quick(text, options) {
@@ -170,11 +171,11 @@ async function handleEvent(env, ev) {
     if (await env.STATE.get(pendingKey))
       return reply([textMsg("這個條件剛才有人查過，查詢中，查好會通知你")]);
     await env.STATE.put(pendingKey, "1", { expirationTtl: 600 });
-    const ok = await dispatchQuery(env, st, ev.source.userId || targetId);
     const summary = `${AIRPORT_NAMES[st.origin] || st.origin}→${AIRPORT_NAMES[st.dest] || st.dest} ${st.depart} 去${st.oneway ? "（單程）" : ` ${st.ret} 回`}，${st.adults} 大${st.children ? ` ${st.children} 小` : ""}，${st.bags ? `每人託運 ${st.bags} 件` : "不含託運"}${st.package ? "，機+酒" : ""}`;
-    return reply([textMsg(ok
-      ? `收到：${summary}\n查詢中，約 2–3 分鐘，查好會通知你。`
-      : `收到：${summary}\n但查價系統暫時叫不動，稍後再試一次。`)]);
+    await reply([textMsg(`收到：${summary}\n查詢中，約 2–3 分鐘，查好會通知你。`)]);
+    const ok = await dispatchQuery(env, st, ev.source.userId || targetId);
+    console.log("dispatch", ok);
+    return;
   }
 }
 
