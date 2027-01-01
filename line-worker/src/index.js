@@ -47,7 +47,7 @@ async function dispatchQuery(env, q, targetId) {
                  "User-Agent": "flight-line-worker" },
       body: JSON.stringify({ ref: "main", inputs: {
         origin: q.origin, destination: q.dest, depart_date: q.depart,
-        return_date: q.ret, adults: String(q.adults), children: String(q.children || 0), bags: String(q.bags), origin: q.origin, oneway: q.oneway ? "1" : "0",
+        return_date: q.ret, adults: String(q.adults), children: String(q.children || 0), bags: String(q.bags), oneway: q.oneway ? "1" : "0",
         package: q.package ? "1" : "0", line_target_id: targetId } }) });
   return resp.status === 204;
 }
