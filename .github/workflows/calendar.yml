@@ -5,7 +5,7 @@ on:
     # 每日掃描一次出發日 ±7 天價格（等效 Google 日期網格）。
     # cron 是 UTC：01:23 UTC = 台北約 09:23。免費排程可能延遲，
     # 日期掃描不趕時間，晚一點跑沒關係。
-    - cron: "23 1 * * *"
+    - cron: "23 1 * * 1,3,5"  # 週一三五掃就好，210 格/天太兇會被 Google 擋
   workflow_dispatch: {}
 
 permissions:
@@ -27,6 +27,8 @@ jobs:
           cache: pip
       - name: Install dependencies
         run: pip install -r requirements.txt
+      - name: Run tests
+        run: python -m unittest discover tests
       - name: Scan calendar prices
         run: python calendar_scan.py
       - name: Save calendar data

@@ -8,7 +8,28 @@ on:
     # 距上次成功查價未滿 45 分鐘的備援輪次會直接跳過，不重複查價、
     # 不灌水歷史，通知也只在首次或跌 5% 以上發送，不會洗版。
     - cron: "7,22,37,52 * * * *"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      lead_days:
+        description: "自選：滾動監控距今幾天後的那一週（例 35=約5週後；留空不改）"
+        required: false
+        type: string
+      nights:
+        description: "自選：來回幾晚（例 5；留空不改；填 clear 回各航線範本天數）"
+        required: false
+        type: string
+      adults:
+        description: "自選：成人人數 1-9（留空不改）"
+        required: false
+        type: string
+      checked_bags:
+        description: "自選：每人託運件數 0/1/2（留空不改）"
+        required: false
+        type: string
+      fixed_depart_date:
+        description: "自選：固定監控出發日那週，格式 2027-03-01（留空不改；填 clear 回到滾動）"
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -29,9 +50,52 @@ jobs:
           cache: pip
       - name: Install dependencies
         run: pip install -r requirements.txt
+      - name: Run tests
+        run: python -m unittest discover tests
+      - name: Apply self-selected time (manual run only)
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          LEAD_DAYS: ${{ inputs.lead_days }}
+          FIXED_DEPART_DATE: ${{ inputs.fixed_depart_date }}
+          NIGHTS: ${{ inputs.nights }}
+          ADULTS: ${{ inputs.adults }}
+          CHECKED_BAGS: ${{ inputs.checked_bags }}
+        run: |
+          python3 - <<'PYEOF'
+          import json, os
+          from datetime import date
+          path = "settings.json"
+          settings = json.load(open(path, encoding="utf-8"))
+          lead = os.environ.get("LEAD_DAYS", "").strip()
+          fixed = os.environ.get("FIXED_DEPART_DATE", "").strip()
+          if lead:
+              settings["lead_days"] = max(0, int(lead))
+          nights = os.environ.get("NIGHTS", "").strip()
+          adults = os.environ.get("ADULTS", "").strip()
+          bags = os.environ.get("CHECKED_BAGS", "").strip()
+          if nights == "clear":
+              settings["nights"] = None
+          elif nights:
+              settings["nights"] = min(30, max(1, int(nights)))
+          if adults:
+              settings["adults"] = min(9, max(1, int(adults)))
+          if bags:
+              settings["checked_bags_per_person"] = min(2, max(0, int(bags)))
+          if fixed == "clear":
+              settings["fixed_depart_date"] = None
+          elif fixed:
+              date.fromisoformat(fixed)
+              settings["fixed_depart_date"] = fixed
+          json.dump(settings, open(path, "w", encoding="utf-8"),
+                    ensure_ascii=False, indent=2)
+          print("settings:", settings)
+          PYEOF
       - name: Check flights
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          # 選配 LINE 推播：兩個 secret 都設了才會推，沒設自動跳過
+          LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
+          LINE_USER_ID: ${{ secrets.LINE_USER_ID }}
           DASHBOARD_URL: https://yung881006.github.io/flight-monitor/
           # 手動 Run workflow 一律強制查價（不受 45 分鐘去重影響）；
           # 排程觸發不帶 FORCE_CHECK，交給去重邏輯決定要不要跳過。
@@ -41,7 +105,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/asia_state.json docs/data/asia_history.json
+          git add data/asia_state.json docs/data/asia_history.json settings.json
           if git diff --cached --quiet; then
             echo "No price changes to commit."
             exit 0
