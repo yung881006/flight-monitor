@@ -50,7 +50,7 @@ def google_flights_cheapest(url: str, timeout_ms: int = 60000) -> int | None:
         return None
 
 
-def trip_flights_cheapest(origin, dest, depart, ret, adults, children=0):
+def trip_flights_cheapest(origin, dest, depart, ret, adults, children=0, bags=0):
     """Trip.com 機票搜尋頁備援（Google 被擋時）。回 (最低總價, 連結) 或 (None, 連結)。"""
     triptype = "rt" if ret else "ow"
     url = ("https://tw.trip.com/flights/showfarefirst"
@@ -80,6 +80,13 @@ def trip_flights_cheapest(origin, dest, depart, ret, adults, children=0):
                 "{get:()=>undefined})")
             page.goto(url, timeout=60000, wait_until="domcontentloaded")
             prices = []
+            if bags:
+                page.wait_for_timeout(8000)
+                try:
+                    page.get_by_text("已含託運行李").first.click(timeout=5000)
+                    print("trip baggage filter clicked")
+                except Exception as exc:
+                    print(f"trip baggage filter failed: {exc}"[:150])
             for wait in (8000, 8000, 10000):
                 page.wait_for_timeout(wait)
                 text = page.inner_text("body")

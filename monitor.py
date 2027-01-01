@@ -153,7 +153,7 @@ def run(routes=None, fetcher=None, notifier=send_discord,
                         price, _ = browser_query.trip_flights_cheapest(
                             route.get("origin", "TPE"), route["airport"],
                             route["depart_date"], route["return_date"],
-                            route.get("adults", 2), route.get("children", 0))
+                            route.get("adults", 2), route.get("children", 0), route.get("checked_bags_per_person", 1))
                     if price:
                         return SearchResult(ok=True, price=price)
                 except Exception:
