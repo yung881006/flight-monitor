@@ -70,6 +70,11 @@ def build_health_embed(stale: list[dict], dashboard_url: str) -> dict:
     lines = []
     for s in stale:
         last = s.get("last_success_at") or "從未成功"
+        try:
+            from datetime import datetime, timedelta
+            last = (datetime.fromisoformat(last) + timedelta(hours=8)).strftime("%m/%d %H:%M")
+        except Exception:
+            pass
         lines.append(f"⚠️ {s['city']} {s['airport']}：最後成功 {last}"
                      f"（{s['stale_hours']:.0f} 小時前）"
                      + (f"，最近錯誤：{s['last_error']}" if s.get("last_error") else ""))

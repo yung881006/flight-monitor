@@ -141,9 +141,19 @@ def run(routes=None, fetcher=None, notifier=send_discord,
               "手動 Run workflow 可強制執行。")
         return {**state.get("summary", {}), "skipped": True,
                 "skip_reason": f"距上次成功查價 {minutes:.0f} 分鐘"}
-    if fetcher is None:  # 需要查價時才載入 fast-flights，方便離線測試
-        from flight_search import fetch_cheapest
-        fetcher = fetch_cheapest
+    if fetcher is None:  # 需要查價時才載入，方便離線測試
+        from flight_search import SearchResult, fetch_cheapest, search_url
+        def fetcher(route):
+            result = fetch_cheapest(route)
+            if not result.ok:
+                try:
+                    import browser_query
+                    price = browser_query.google_flights_cheapest(search_url(route))
+                    if price:
+                        return SearchResult(ok=True, price=price)
+                except Exception:
+                    pass
+            return result
     checked_at = now.isoformat()
     alerts, successes, failures = [], 0, []
 
