@@ -88,6 +88,7 @@ async function handleEvent(env, ev) {
   const raw = await env.STATE.get(stateKey);
   if (!raw) return; // 群組閒聊不插話
   const st = JSON.parse(raw);
+  console.log("step", st.step, "text", userText);
   const save = s => env.STATE.put(stateKey, JSON.stringify(s), { expirationTtl: 900 });
 
   if (st.step === "origin") {
@@ -162,6 +163,7 @@ async function handleEvent(env, ev) {
     return reply([quick("查哪一種？", ["機票", "機+酒"])]);
   }
   if (st.step === "package") {
+   try {
     st.package = userText.includes("機+酒") || userText.includes("機加酒");
     st.origin = st.origin || "TPE";
     await env.STATE.delete(stateKey);
@@ -189,6 +191,10 @@ async function handleEvent(env, ev) {
     const ok = await dispatchQuery(env, st, ev.source.userId || targetId);
     console.log("dispatch", ok);
     return;
+   } catch (e) {
+    console.log("package error", String(e));
+    return reply([textMsg("查詢啟動失敗，請再打一次「查機票」")]);
+   }
   }
 }
 
