@@ -145,3 +145,5 @@ box-shadow:0 6px 20px rgba(56,189,248,.35),inset 0 1px 0 rgba(255,255,255,.5);tr
 .cal-bar.base{outline:2px solid var(--amber);outline-offset:-2px}
 .cal-bar-wrap span{font-size:10.5px;color:var(--muted);margin-top:4px;white-space:nowrap}
 @media(max-width:560px){.cal-grid{grid-template-columns:repeat(3,1fr)}.cal-bars{height:100px}.cal-bar-wrap span{font-size:9px}}
+
+.badge.stale-badge{background:rgba(248,113,113,.2);border-color:rgba(248,113,113,.55);color:#fecaca}

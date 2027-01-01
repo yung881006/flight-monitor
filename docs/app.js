@@ -120,25 +120,26 @@ function tfsLeg(date, from, to) {
   ];
   return tfsBytes(3, leg);
 }
-function googleFlightsTfs(code, depart, ret, people) {
+function googleFlightsTfs(code, depart, ret, people, bags) {
   const adults = Math.max(1, Math.min(9, Number(people) || 1));
   const bytes = [
     ...tfsLeg(depart, "TPE", code),
     ...tfsLeg(ret, code, "TPE"),
     ...tfsBytes(8, Array(adults).fill(1)),
     ...tfsInt(9, 1),
-    ...tfsBytes(13, [...tfsInt(2, 0), ...tfsInt(3, 1)]),
+    ...tfsBytes(13, [...tfsInt(2, 0),
+                     ...tfsInt(3, Math.max(0, Math.min(2, Number(bags ?? 1))))]),
     ...tfsInt(19, 1),
   ];
   let bin = "";
   bytes.forEach(b => { bin += String.fromCharCode(b); });
   return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
-function googleFlightsCustomUrl(code, depart, ret, people) {
+function googleFlightsCustomUrl(code, depart, ret, people, bags) {
   if (!/^[A-Z]{3}$/.test(code || "")) return null;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(depart || "") || !/^\d{4}-\d{2}-\d{2}$/.test(ret || "")) return null;
   return "https://www.google.com/travel/flights?tfs=" +
-    googleFlightsTfs(code, depart, ret, people) + "&hl=zh-TW&curr=TWD";
+    googleFlightsTfs(code, depart, ret, people, bags) + "&hl=zh-TW&curr=TWD";
 }
 // === TFS encoder end ===
 
@@ -155,9 +156,9 @@ function renderCards() {
         <div class="city">${esc(r.city)}<span class="country">${esc(r.country)}</span></div>
         <span class="code">${esc(r.airport)}</span>
       </div>
-      <div class="badges">${r.key === cheapestKey ? '<span class="badge best">目前最低</span>' : ""}${r.date_is_default ? '<span class="badge">預設日期可改</span>' : ""}</div>
+      <div class="badges">${r.key === cheapestKey ? '<span class="badge best">目前最低</span>' : ""}${st.last_success_at && (Date.now() - new Date(st.last_success_at).getTime() > 86400000) ? '<span class="badge stale-badge">⚠️ 超過 24 小時未查到新價</span>' : ""}</div>
       <div class="price ${st.latest_price == null ? "none" : ""}">${st.latest_price == null ? "查價中／尚無紀錄" : fmt(st.latest_price)}</div>
-      <div class="price-sub">2 人來回總價・桃園 TPE 直飛</div>
+      <div class="price-sub">${r.adults ?? 2} 人來回總價・桃園 TPE 直飛・${Number(r.checked_bags_per_person ?? 1) === 0 ? "不含託運" : "每人託運 " + (r.checked_bags_per_person ?? 1) + " 件"}</div>
       ${changeHtml(st)}
       <dl class="meta">
         <div><dt>去程</dt><dd>${esc(r.depart_date)}</dd></div>
@@ -450,11 +451,11 @@ return [
 ];
 }
 
-function flightLinks(code, cityName, depart, ret, people) {
+function flightLinks(code, cityName, depart, ret, people, bags) {
 const links = [];
 // 一律依使用者選的日期/人數即時產生 tfs；無機場代碼時不給 Google Flights
 // 連結（給了也會跳錯日期），呼叫端會標示需補機場代碼。
-const gf = googleFlightsCustomUrl(code, depart, ret, people);
+const gf = googleFlightsCustomUrl(code, depart, ret, people, bags);
 if (gf) links.push(["Google Flights 查價", gf]);
 if (/^[A-Z]{3}$/.test(code)) {
 links.push(["Skyscanner 查價", `https://www.skyscanner.com.tw/transport/flights/tpe/${code.toLowerCase()}/${yymmdd(depart)}/${yymmdd(ret)}/?adults=${people}&adultsv2=${people}&cabinclass=economy&currency=TWD&locale=zh-TW`]);
@@ -663,11 +664,11 @@ document.getElementById("watch-nights").textContent =
 nights > 0? `${nights + 1} 天 ${nights} 夜`: "⚠️ 回程要晚於出發";
 document.getElementById("watch-cards").innerHTML = list.length? list.map((w, i) => {
 const n = nightsBetween(w.depart, w.ret);
-const fl = flightLinks(w.code, w.en, w.depart, w.ret, w.people);
+const fl = flightLinks(w.code, w.en, w.depart, w.ret, w.people, w.bags);
 const hl = hotelLinks(w.en, w.depart, w.ret, w.people, w.rooms);
 return `<article class="card">
 <div class="card-top"><div class="city">⭐ ${esc(w.name)}</div><span class="code">${esc(w.code || "自訂")}</span></div>
-<p class="hotel-note">${esc(w.depart)}（${weekdayZh(w.depart)}）去／${esc(w.ret)}（${weekdayZh(w.ret)}）回・${n > 0? (n + 1) + " 天 " + n + " 夜": ""}・${w.people} 人・${w.rooms} 間房</p>
+<p class="hotel-note">${esc(w.depart)}（${weekdayZh(w.depart)}）去／${esc(w.ret)}（${weekdayZh(w.ret)}）回・${n > 0? (n + 1) + " 天 " + n + " 夜": ""}・${w.people} 人・${w.rooms} 間房・${Number(w.bags ?? 1) === 0 ? "不含託運" : "每人託運 " + (w.bags ?? 1) + " 件"}</p>
 ${w.note? `<p class="hotel-note">備註：${esc(w.note)}</p>`: ""}
 <p class="hotel-note">✈️ 機票（即時查價）</p>${fl.length? linkRow(fl): `<p class="hotel-note">⚠️ 未附機場代碼，無法產生機票連結；刪除後以「城市＋代碼」（例如「曼谷 BKK」）重新新增即可。</p>`}
 <p class="hotel-note">🏨 飯店（即時查價）</p>${linkRow(hl)}
@@ -688,10 +689,10 @@ const codeMatch = custom.toUpperCase().match(/\b([A-Z]{3})\b/);
 const item = custom
 ? { code: codeMatch? codeMatch[1]: "", name: custom, en: custom.replace(/\b[A-Z]{3}\b/i, "").trim() || custom,
 depart, ret, people: document.getElementById("watch-people").value,
-rooms: document.getElementById("watch-rooms").value, note: document.getElementById("watch-note").value.trim()}
+rooms: document.getElementById("watch-rooms").value, bags: document.getElementById("watch-bags").value, note: document.getElementById("watch-note").value.trim()}
 : { code: CITIES[code]? code: "HKG", name: (CITIES[code]||CITIES.HKG).name, en: (CITIES[code]||CITIES.HKG).en,
 depart, ret, people: document.getElementById("watch-people").value,
-rooms: document.getElementById("watch-rooms").value, note: document.getElementById("watch-note").value.trim()};
+rooms: document.getElementById("watch-rooms").value, bags: document.getElementById("watch-bags").value, note: document.getElementById("watch-note").value.trim()};
 const list = loadWatch();
 list.unshift(item);
 saveWatch(list);
@@ -707,7 +708,7 @@ return ["Trip.com 機加酒（進站選日期）",
 }
 function collectCheckLinks(c) {
 const groups = [];
-const fl = flightLinks(c.code, c.en, c.depart, c.ret, c.people);
+const fl = flightLinks(c.code, c.en, c.depart, c.ret, c.people, c.bags);
 groups.push(["✈️ 機票", fl.length? fl:
 [["⚠️ 未附機場代碼，補上如「曼谷 BKK」才能產生機票連結", ""]]]);
 groups.push(["🏨 飯店", hotelLinks(c.en, c.depart, c.ret, c.people, c.rooms)]);
@@ -753,7 +754,7 @@ try { await navigator.clipboard.writeText(text);
 if (msgEl) msgEl.textContent = "已複製深查請求，貼給 Muse 或傳給站主即可";}
 catch { if (msgEl) msgEl.textContent = "複製失敗，請手動複製：" + text; }
 }
-function condFromForm(cityId, customId, fromId, toId, peopleId, roomsId) {
+function condFromForm(cityId, customId, fromId, toId, peopleId, roomsId, bagsId) {
 const code0 = document.getElementById(cityId).value;
 const custom = document.getElementById(customId).value.trim();
 const city = CITIES[code0] || CITIES.HKG;
@@ -762,10 +763,12 @@ return custom
 ? { code: m? m[1]: "", name: custom.replace(/\b[A-Z]{3}\b/i, "").trim() || custom,
 en: custom.replace(/\b[A-Z]{3}\b/i, "").trim() || custom,
 depart: document.getElementById(fromId).value, ret: document.getElementById(toId).value,
-people: document.getElementById(peopleId).value, rooms: document.getElementById(roomsId).value }
+people: document.getElementById(peopleId).value, rooms: document.getElementById(roomsId).value,
+bags: bagsId ? document.getElementById(bagsId).value : 1 }
 : { code: CITIES[code0]? code0: "HKG", name: city.name, en: city.en,
 depart: document.getElementById(fromId).value, ret: document.getElementById(toId).value,
-people: document.getElementById(peopleId).value, rooms: document.getElementById(roomsId).value };
+people: document.getElementById(peopleId).value, rooms: document.getElementById(roomsId).value,
+bags: bagsId ? document.getElementById(bagsId).value : 1 };
 }
 function bindCheckNow(btnId, copyId, panelId, msgId, args) {
 const btn = document.getElementById(btnId), copy = document.getElementById(copyId);
@@ -850,8 +853,19 @@ try { bindCheckNow("hotel-checknow", "hotel-copy-request", "hotel-check-panel", 
 try { bindCheckNow("plan-checknow", "plan-copy-request", "plan-check-panel", "plan-check-msg",
 ["plan-city", "plan-custom-city", "plan-depart", "plan-return", "plan-people", "plan-rooms"]); } catch(e){ console.error(e); }
 try { bindCheckNow("watch-checknow", "watch-copy-request", "watch-check-panel", "watch-check-msg",
-["watch-city", "watch-custom-city", "watch-depart", "watch-return", "watch-people", "watch-rooms"]); } catch(e){ console.error(e); }
+["watch-city", "watch-custom-city", "watch-depart", "watch-return", "watch-people", "watch-rooms", "watch-bags"]); } catch(e){ console.error(e); }
 try { renderHotels(); } catch(e){ console.error(e); }
 try { renderWatch(); } catch(e){ console.error(e); }
 }
 try { initTravel(); } catch(e){ console.error('initTravel', e); }
+
+// 表單預設日期：永遠是約 5 週後，不再寫死過期日期
+(function initDefaultDates() {
+  const fmtD = d => d.toISOString().slice(0, 10);
+  const dep = new Date(Date.now() + 35 * 86400000);
+  const ret = new Date(Date.now() + 39 * 86400000);
+  document.querySelectorAll('input[type="date"]').forEach(el => {
+    if (/depart|checkin/.test(el.id)) el.value = fmtD(dep);
+    if (/return|checkout/.test(el.id)) el.value = fmtD(ret);
+  });
+})();

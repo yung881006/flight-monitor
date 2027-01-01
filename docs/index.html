@@ -5,16 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>桃園亞洲機票雷達＋飯店推薦＋行程規劃</title>
 <meta name="description" content="桃園 TPE 直飛亞洲熱門航線機票價格監控、飯店推薦區域與一條龍行程規劃">
-<link rel="stylesheet" href="style.css?v=20261215f">
+<link rel="stylesheet" href="style.css?v=20270101a">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 </head>
 <body>
 <header class="hero">
   <div class="wrap">
     <h1>✈️ 桃園亞洲旅遊雷達</h1>
-    <p class="sub">機票雷達・飯店推薦・行程規劃，一條龍搞定春節亞洲行</p>
-    <p class="sub small">桃園 TPE 出發・2 位成人・經濟艙・直飛・每人需求 1 件託運行李。機票價格來源：Google Flights，每小時查一次；首次查到價格或比上次通知價跌 5% 以上，才發 Discord 通知。行李為搜尋需求條件，實際票價與託運額度請到訂票網站確認。飯店價格未標示者為待深查，不編造價格。</p>
+    <p class="sub">機票雷達・飯店推薦・行程規劃，熱門航線每小時查價，降價自動通知</p>
+    <p class="sub small">桃園 TPE 出發・經濟艙・直飛・日期／人數／託運照站主自選設定（卡片上有標）。機票價格來源：Google Flights，每小時查一次；首次查到價格或比上次通知價跌 5% 以上，才發 Discord 通知。行李為搜尋需求條件，實際票價與託運額度請到訂票網站確認。飯店價格未標示者為待深查，不編造價格。</p>
     <div class="stats" id="stats"></div>
+    <p class="sub small">想查自己的日期？加 LINE 官方帳號 FlightAgent（@458vsydb），在群組打「查機票」一步步選地點、日期、人數、託運，含機加酒查詢。</p>
   </div>
 </header>
 <main class="wrap">
@@ -50,7 +51,7 @@
     </section>
     <section class="panel">
       <div class="panel-head"><h2 id="calendar-title">📅 日期掃描（前後挪幾天省多少）</h2></div>
-      <p class="hint">點上方任一航線卡片，這裡顯示該航線出發日 ±7 天、回程天數不變的價格。<b>不含託運基本價</b>（2 人來回總價，與 Google 日期網格同口徑；上方卡片是含託運價，兩邊不要混比）。每日更新一次，綠色是最便宜、框起來的是目前監控日期。</p>
+      <p class="hint">點上方任一航線卡片，這裡顯示該航線出發日 ±7 天、回程天數不變的價格。與上方卡片相同口徑（人數、託運照自選設定）。週一三五更新，綠色是最便宜、框起來的是目前監控日期。</p>
       <div class="cal-grid" id="calendar-grid"></div>
       <div class="cal-bars" id="calendar-bars" aria-hidden="true"></div>
       <p class="hint" id="calendar-note">日期掃描資料載入中…</p>
@@ -96,7 +97,7 @@
 <section id="tab-planner" class="tab-page" hidden>
 <div class="panel">
 <h2>🗺️ 一條龍行程規劃</h2>
-<p class="hint">選目的地與<b>你自己的出發／回程日期</b>（不限監控日期）、人數、房間數、預算與興趣，馬上產生每日上／下／晚行程、機場交通、住宿區域、注意事項與打包清單。<b>行程是模板產生、不是即時查價</b>，不會因為日期不同就壞掉；日期會影響晚數、星期與旺季提醒。機票預算帶入雷達最新價，日期與監控日期不同時會標「參考價」。景點票價與營業時間請出發前確認；春節熱門餐廳與景點建議提早訂位。</p>
+<p class="hint">選目的地與<b>你自己的出發／回程日期</b>（不限監控日期）、人數、房間數、預算與興趣，馬上產生每日上／下／晚行程、機場交通、住宿區域、注意事項與打包清單。<b>行程是模板產生、不是即時查價</b>，不會因為日期不同就壞掉；日期會影響晚數、星期與旺季提醒。機票預算帶入雷達最新價，日期與監控日期不同時會標「參考價」。景點票價與營業時間請出發前確認；熱門餐廳與景點建議提早訂位。</p>
 <div class="form-row">
 <label>目的地
 <select id="plan-city"></select>
@@ -146,7 +147,7 @@
 <section id="tab-watch" class="tab-page" hidden>
 <div class="panel">
 <h2>⭐ 我的監控清單（自訂選項）</h2>
-<p class="hint">GitHub 雷達固定每小時監控 14 條航線（固定日期、2 人）。想盯自己的日期／人數，在這裡新增自訂選項：每筆附機票與飯店搜尋連結，點開就是帶入你的條件即時查價（自訂選項為連結查價，不會每小時自動通知）。<b>清單存在你這台裝置的瀏覽器裡（localStorage），每位朋友各自保存、互不影響</b>，換裝置或清除瀏覽資料就會消失。</p>
+<p class="hint">GitHub 雷達每小時監控 14 條航線（日期／人數／託運照站主自選設定）。想盯自己的日期／人數／託運，在這裡新增自訂選項：每筆附機票與飯店搜尋連結，點開就是帶入你的條件即時查價（自訂選項為連結查價，不會每小時自動通知）。<b>清單存在你這台裝置的瀏覽器裡（localStorage），每位朋友各自保存、互不影響</b>，換裝置或清除瀏覽資料就會消失。</p>
 <div class="form-row">
 <label>目的地
 <select id="watch-city"></select>
@@ -165,6 +166,13 @@
 </label>
 <label>房間數
 <select id="watch-rooms"></select>
+</label>
+<label>每人託運
+<select id="watch-bags">
+<option value="0">不含託運</option>
+<option value="1" selected>1 件</option>
+<option value="2">2 件</option>
+</select>
 </label>
 <label>備註（選填）
 <input type="text" id="watch-note" placeholder="例：跟家人去、想住海景房">
@@ -185,11 +193,11 @@
 </section>
 
  <footer>
-    <p>機票價格來源：Google Flights 顯示價（2 人來回總價，TWD）。訂票前請到航空公司或訂票網站確認價格、行李與退改規則。飯店與行程內容為規劃建議，實際價格、房況、營業時間以訂房／官方網站為準。</p>
+    <p>機票價格來源：Google Flights 顯示價（來回總價，TWD，人數與託運照卡片標示）。訂票前請到航空公司或訂票網站確認價格、行李與退改規則。飯店與行程內容為規劃建議，實際價格、房況、營業時間以訂房／官方網站為準。</p>
     <p id="updated"></p>
-    <p class="hint">頁面版本：2026-12-15f（日期掃描版）</p>
+    <p class="hint">頁面版本：2027-01-01（LINE Bot 版）</p>
   </footer>
 </main>
-<script src="app.js?v=20261215f"></script>
+<script src="app.js?v=20270101a"></script>
 </body>
 </html>
