@@ -34,16 +34,18 @@ class SearchResult:
 
 def build_query(route: dict, checked_bags: int | None = None):
     dest = route["airport"]
+    origin = route.get("origin", config.ORIGIN)
+    legs = [FlightQuery(date=route["depart_date"], from_airport=origin,
+                        to_airport=dest, max_stops=config.MAX_STOPS)]
+    if not route.get("oneway"):
+        legs.append(FlightQuery(date=route["return_date"], from_airport=dest,
+                                to_airport=origin, max_stops=config.MAX_STOPS))
     return create_query(
-        flights=[
-            FlightQuery(date=route["depart_date"], from_airport=config.ORIGIN,
-                        to_airport=dest, max_stops=config.MAX_STOPS),
-            FlightQuery(date=route["return_date"], from_airport=dest,
-                        to_airport=config.ORIGIN, max_stops=config.MAX_STOPS),
-        ],
-        trip="round-trip",
+        flights=legs,
+        trip="one-way" if route.get("oneway") else "round-trip",
         seat=config.CABIN,
-        passengers=Passengers(adults=route.get("adults", config.ADULTS)),
+        passengers=Passengers(adults=route.get("adults", config.ADULTS),
+                              children=route.get("children", 0)),
         language="zh-TW",
         currency=config.CURRENCY,
         max_stops=config.MAX_STOPS,

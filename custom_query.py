@@ -32,6 +32,9 @@ def line_push(target_id: str, text: str) -> bool:
 def main() -> int:
     dest = os.environ["DESTINATION"].strip().upper()
     route = {
+        "origin": os.getenv("ORIGIN", "TPE").strip().upper(),
+        "oneway": os.getenv("ONEWAY") == "1",
+        "children": int(os.getenv("CHILDREN", "0")),
         "airport": dest,
         "depart_date": os.environ["DEPART_DATE"],
         "return_date": os.environ["RETURN_DATE"],
@@ -45,7 +48,7 @@ def main() -> int:
         price = browser_query.google_flights_cheapest(url)
         if price:
             result.ok, result.price = True, price
-    head = (f"✈️ 桃園→{dest} {route['depart_date']} 去 {route['return_date']} 回\n"
+    head = (f"✈️ {route['origin']}→{dest} {route['depart_date']} 去" + ("" if route["oneway"] else f" {route['return_date']} 回") + "\n"
             f"{route['adults']} 人・"
             f"{'每人託運 ' + str(route['checked_bags_per_person']) + ' 件' if route['checked_bags_per_person'] else '不含託運'}")
     if result.ok:
@@ -56,6 +59,20 @@ def main() -> int:
         text += ("\n🏨 機加酒即時查價施工中，先用 Trip.com 搜尋："
                  f"https://tw.trip.com/packages/")
     line_push(target, text)
+    # 寫回 Worker 快取，下次同條件秒回
+    cache_token = os.getenv("CACHE_TOKEN", "").strip()
+    if result.ok and cache_token:
+        key = (f"cache:{route['origin']}-{dest}-{route['depart_date']}-"
+               f"{route['return_date']}-{route['adults']}-{route['children']}-"
+               f"{route['checked_bags_per_person']}-"
+               f"{'pkg' if os.getenv('PACKAGE') == '1' else 'flt'}")
+        try:
+            requests.post(
+                "https://flight-line-worker.yung881006.workers.dev/cache",
+                headers={"x-cache-token": cache_token},
+                json={"key": key, "text": text}, timeout=15)
+        except Exception as exc:
+            print(f"cache write failed: {exc}"[:150])
     return 0
 
 
