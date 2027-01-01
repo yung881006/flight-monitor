@@ -194,7 +194,7 @@ export default {
     if (!await verifySignature(req, body, env.LINE_CHANNEL_SECRET))
       return new Response("bad signature", { status: 401 });
     const { events = [] } = JSON.parse(body);
-    await Promise.all(events.map(ev => handleEvent(env, ev).catch(() => {})));
+    await Promise.all(events.map(ev => handleEvent(env, ev).catch(e => console.log("handle error", String(e)))));
     return new Response("ok");
   },
 };
