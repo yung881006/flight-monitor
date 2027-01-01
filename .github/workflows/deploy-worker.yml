@@ -1,0 +1,24 @@
+name: Deploy LINE worker
+on:
+  workflow_dispatch: {}
+  push:
+    paths: ["line-worker/**"]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bundle worker
+        run: |
+          python3 - <<'PY'
+          airports = open('line-worker/src/airports.js').read().replace('export const', 'const').replace('export function', 'function')
+          index = open('line-worker/src/index.js').read().replace('import { resolvePlace, AIRPORT_NAMES } from "./airports.js";', '').replace('export function cacheKey', 'function cacheKey')
+          open('line-worker/worker-bundle.js', 'w').write(airports + '\n' + index)
+          PY
+      - name: Deploy with wrangler
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: line-worker
+          command: deploy worker-bundle.js --name flight-line-worker --compatibility-date 2026-12-01 --var GITHUB_REPO:yung881006/flight-monitor --kv STATE:5861d7e6317c4259b5a29a7f74c1d4cf
