@@ -48,3 +48,49 @@ def google_flights_cheapest(url: str, timeout_ms: int = 60000) -> int | None:
     except Exception as exc:
         print(f"playwright google failed: {type(exc).__name__}: {exc}"[:200])
         return None
+
+
+def trip_flights_cheapest(origin, dest, depart, ret, adults, children=0):
+    """Trip.com 機票搜尋頁備援（Google 被擋時）。回 (最低總價, 連結) 或 (None, 連結)。"""
+    triptype = "rt" if ret else "ow"
+    url = ("https://tw.trip.com/flights/showfarefirst"
+           f"?dcity={origin.lower()}&acity={dest.lower()}&ddate={depart}"
+           + (f"&rdate={ret}" if ret else "")
+           + f"&triptype={triptype}&class=y&quantity={adults}"
+           + f"&childqty={children}&babyqty=0&sort=price&locale=zh-TW&curr=TWD")
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        return None, url
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(
+                headless=True,
+                args=["--disable-blink-features=AutomationControlled",
+                      "--no-sandbox"])
+            ctx = browser.new_context(
+                locale="zh-TW", timezone_id="Asia/Taipei",
+                user_agent=("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                            "AppleWebKit/537.36 (KHTML, like Gecko) "
+                            "Chrome/131.0.0.0 Safari/537.36"),
+                viewport={"width": 1366, "height": 900})
+            page = ctx.new_page()
+            page.add_init_script(
+                "Object.defineProperty(navigator,'webdriver',"
+                "{get:()=>undefined})")
+            page.goto(url, timeout=60000, wait_until="domcontentloaded")
+            prices = []
+            for wait in (8000, 8000, 10000):
+                page.wait_for_timeout(wait)
+                text = page.inner_text("body")
+                prices = _prices_from_text(text)
+                if prices:
+                    break
+            if not prices:
+                print(f"trip no price; title={page.title()!r} "
+                      f"text[:300]={text[:300]!r}")
+            browser.close()
+        return (min(prices) if prices else None), url
+    except Exception as exc:
+        print(f"playwright trip failed: {type(exc).__name__}: {exc}"[:200])
+        return None, url

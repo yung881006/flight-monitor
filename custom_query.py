@@ -44,15 +44,23 @@ def main() -> int:
     target = os.getenv("LINE_TARGET_ID", "")
     result = flight_search.fetch_cheapest(route)
     url = flight_search.search_url(route)
+    source = "Google Flights"
     if not result.ok:
         price = browser_query.google_flights_cheapest(url)
         if price:
             result.ok, result.price = True, price
+    if not result.ok:
+        price, trip_url = browser_query.trip_flights_cheapest(
+            route["origin"], dest, route["depart_date"],
+            None if route["oneway"] else route["return_date"],
+            route["adults"], route["children"])
+        if price:
+            result.ok, result.price, url, source = True, price, trip_url, "Trip.com"
     head = (f"✈️ {route['origin']}→{dest} {route['depart_date']} 去" + ("" if route["oneway"] else f" {route['return_date']} 回") + "\n"
             f"{route['adults']} 人・"
             f"{'每人託運 ' + str(route['checked_bags_per_person']) + ' 件' if route['checked_bags_per_person'] else '不含託運'}")
     if result.ok:
-        text = f"{head}\n純機票來回總價 NT${result.price:,}\n{url}"
+        text = f"{head}\n純機票總價 NT${result.price:,}（{source}，託運是否含待確認）\n{url}"
     else:
         text = f"{head}\n這次查不到價格（可能被擋或無航班），點連結自己看：\n{url}"
     if os.getenv("PACKAGE") == "1":

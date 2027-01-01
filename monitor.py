@@ -149,6 +149,11 @@ def run(routes=None, fetcher=None, notifier=send_discord,
                 try:
                     import browser_query
                     price = browser_query.google_flights_cheapest(search_url(route))
+                    if not price:
+                        price, _ = browser_query.trip_flights_cheapest(
+                            route.get("origin", "TPE"), route["airport"],
+                            route["depart_date"], route["return_date"],
+                            route.get("adults", 2), route.get("children", 0))
                     if price:
                         return SearchResult(ok=True, price=price)
                 except Exception:
