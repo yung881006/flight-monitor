@@ -15,6 +15,10 @@ export const CITIES = {
   "雪梨": ["SYD"], "墨爾本": ["MEL"], "布里斯本": ["BNE"], "伯斯": ["PER"],
   "奧克蘭": ["AKL"], "洛杉磯": ["LAX"], "舊金山": ["SFO"], "西雅圖": ["SEA"],
   "紐約": ["JFK", "EWR"], "溫哥華": ["YVR"], "多倫多": ["YYZ"],
+  "華盛頓": ["IAD", "DCA"], "芝加哥": ["ORD"], "休士頓": ["IAH"], "達拉斯": ["DFW"],
+  "拉斯維加斯": ["LAS"], "邁阿密": ["MIA"], "波士頓": ["BOS"], "夏威夷": ["HNL"], "檀香山": ["HNL"],
+  "倫敦": ["LHR"], "巴黎": ["CDG"], "法蘭克福": ["FRA"], "阿姆斯特丹": ["AMS"],
+  "伊斯坦堡": ["IST"], "杜拜": ["DXB"], "雪梨": ["SYD"], "墨爾本": ["MEL"], "布里斯本": ["BNE"],
   "倫敦": ["LHR", "LGW"], "巴黎": ["CDG", "ORY"], "法蘭克福": ["FRA"], "阿姆斯特丹": ["AMS"],
   "杜拜": ["DXB"], "多哈": ["DOH"], "伊斯坦堡": ["IST"],
 };
@@ -32,6 +36,11 @@ export const AIRPORT_NAMES = {
   NRT: "成田", HND: "羽田", KIX: "關西", ITM: "伊丹", NGO: "名古屋", FUK: "福岡",
   OKA: "那霸", CTS: "新千歲", ICN: "仁川", GMP: "金浦", PUS: "釜山", SIN: "新加坡",
   KUL: "吉隆坡", BKK: "素萬那普", DMK: "廊曼",
+  IAD: "華盛頓杜勒斯", DCA: "華盛頓國家", ORD: "芝加哥", IAH: "休士頓", DFW: "達拉斯",
+  LAS: "拉斯維加斯", MIA: "邁阿密", BOS: "波士頓", HNL: "檀香山", LHR: "倫敦希斯洛",
+  CDG: "巴黎戴高樂", FRA: "法蘭克福", AMS: "阿姆斯特丹", IST: "伊斯坦堡", DXB: "杜拜",
+  SYD: "雪梨", MEL: "墨爾本", BNE: "布里斯本", LAX: "洛杉磯", SFO: "舊金山", SEA: "西雅圖",
+  JFK: "紐約甘迺迪", EWR: "紐華克", YVR: "溫哥華", YYZ: "多倫多", AKL: "奧克蘭",
 };
 // 回傳 {type:"airport",code} | {type:"choose",options:[code]} | {type:"country",cities:[]} | null
 export function resolvePlace(input) {
