@@ -163,43 +163,32 @@ async function handleEvent(env, ev) {
     return reply([quick("查哪一種？", ["機票", "機+酒"])]);
   }
   if (st.step === "package") {
-   try {
     st.package = userText.includes("機+酒") || userText.includes("機加酒");
     st.origin = st.origin || "TPE";
-    await env.STATE.delete(stateKey);
-    // 每人每日上限
-    const day = new Date().toISOString().slice(0, 10);
-    const rlKey = `rl:${ev.source.userId}:${day}`;
-    const used = parseInt(await env.STATE.get(rlKey) || "0");
-    if (used >= DAILY_QUERY_LIMIT)
-      return reply([textMsg("今天查太多次了，明天再查喔（保護免費額度）")]);
-    await env.STATE.put(rlKey, String(used + 1), { expirationTtl: 90000 });
-    // 快取命中秒回
-    const cached = await env.STATE.get(cacheKey(st));
-    if (cached) {
-      const c = JSON.parse(cached);
-      if (Date.now() - c.at < CACHE_TTL_MS)
-        return reply([textMsg(`${c.text}\n（${Math.max(1, Math.round((Date.now() - c.at) / 3600000))} 小時前查的價）`)]);
-    }
-    // 重複查詢合併
-    const pendingKey = `pending:${cacheKey(st)}`;
-    if (await env.STATE.get(pendingKey))
-      return reply([textMsg("這個條件剛才有人查過，查詢中，查好會通知你")]);
-    await env.STATE.put(pendingKey, "1", { expirationTtl: 600 });
     const summary = `${AIRPORT_NAMES[st.origin] || st.origin}→${AIRPORT_NAMES[st.dest] || st.dest} ${st.depart} 去${st.oneway ? "（單程）" : ` ${st.ret} 回`}，${st.adults} 大${st.children ? ` ${st.children} 小` : ""}，${st.bags ? `每人託運 ${st.bags} 件` : "不含託運"}${st.package ? "，機+酒" : ""}`;
     await reply([textMsg(`收到：${summary}\n查詢中，約 2–3 分鐘，查好會通知你。`)]);
-    const ok = await dispatchQuery(env, st, ev.source.userId || targetId);
-    console.log("dispatch", ok);
+    const work = (async () => {
+      try {
+        await env.STATE.delete(stateKey);
+        const day = new Date().toISOString().slice(0, 10);
+        const rlKey = `rl:${ev.source.userId}:${day}`;
+        const used = parseInt(await env.STATE.get(rlKey) || "0");
+        if (used >= DAILY_QUERY_LIMIT) return;
+        await env.STATE.put(rlKey, String(used + 1), { expirationTtl: 90000 });
+        const pendingKey = `pending:${cacheKey(st)}`;
+        if (await env.STATE.get(pendingKey)) { console.log("pending skip"); return; }
+        await env.STATE.put(pendingKey, "1", { expirationTtl: 600 });
+        const ok = await dispatchQuery(env, st, ev.source.userId || targetId);
+        console.log("dispatch", ok);
+      } catch (e) { console.log("package error", String(e)); }
+    })();
+    if (ctx && ctx.waitUntil) ctx.waitUntil(work); else await work;
     return;
-   } catch (e) {
-    console.log("package error", String(e));
-    return reply([textMsg("查詢啟動失敗，請再打一次「查機票」")]);
-   }
   }
 }
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     if (req.method !== "POST") return new Response("ok");
     if (new URL(req.url).pathname === "/cache") {
       if (req.headers.get("x-cache-token") !== env.CACHE_TOKEN)
