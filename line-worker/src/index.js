@@ -88,12 +88,19 @@ async function handleEvent(env, ev) {
     return reply([textMsg(`目的地 ${AIRPORT_NAMES[st.dest] || ""} ${st.dest}。出發日期？打月/日，例如 3/10`)]);
   }
   if (st.step === "depart" || st.step === "return") {
-    const m = userText.match(/(\d{1,2})[/-](\d{1,2})/);
-    if (!m) return reply([textMsg("日期打月/日就好，例如 3/10")]);
+    const full = userText.match(/(\d{4})[/-](\d{1,2})[/-](\d{1,2})/);
+    const m = full || userText.match(/(\d{1,2})[/-](\d{1,2})/);
+    if (!m) return reply([textMsg("日期打月/日就好，例如 3/10；查明年以後打 2028/3/10")]);
     const now = new Date(Date.now() + 8 * 3600 * 1000);
-    let year = now.getUTCFullYear();
-    let d = new Date(Date.UTC(year, +m[1] - 1, +m[2]));
-    if (d < now) d = new Date(Date.UTC(year + 1, +m[1] - 1, +m[2]));
+    let d;
+    if (full) d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    else {
+      d = new Date(Date.UTC(now.getUTCFullYear(), +m[1] - 1, +m[2]));
+      if (d < now) d = new Date(Date.UTC(now.getUTCFullYear() + 1, +m[1] - 1, +m[2]));
+    }
+    if (d - now > 330 * 86400000)
+      return reply([textMsg("這日期太遠了，航空公司還沒開賣（約 11 個月內才有價），換近一點的日期")]);
+    if (d < now) return reply([textMsg("這日期已經過了，換一個")]);
     const iso = d.toISOString().slice(0, 10);
     if (st.step === "depart") {
       st.depart = iso; st.step = "return"; await save(st);
@@ -112,10 +119,10 @@ async function handleEvent(env, ev) {
   if (st.step === "bags") {
     st.bags = userText.includes("不含") ? 0 : userText.includes("2") ? 2 : 1;
     st.step = "package"; await save(st);
-    return reply([quick("要一起查機加酒嗎？", ["機票+機加酒", "只要機票"])]);
+    return reply([quick("查哪一種？", ["機票", "機+酒"])]);
   }
   if (st.step === "package") {
-    st.package = userText.includes("機加酒");
+    st.package = userText.includes("機+酒") || userText.includes("機加酒");
     st.origin = "TPE";
     await env.STATE.delete(stateKey);
     // 每人每日上限
@@ -135,12 +142,12 @@ async function handleEvent(env, ev) {
     // 重複查詢合併
     const pendingKey = `pending:${cacheKey(st)}`;
     if (await env.STATE.get(pendingKey))
-      return reply([textMsg("這條件剛有人查，查緊，好了會推播通知")]);
+      return reply([textMsg("這個條件剛才有人查過，查詢中，查好會通知你")]);
     await env.STATE.put(pendingKey, "1", { expirationTtl: 600 });
-    const ok = await dispatchQuery(env, st, targetId);
-    const summary = `桃園→${AIRPORT_NAMES[st.dest] || st.dest} ${st.depart} 去 ${st.ret} 回，${st.adults} 人，${st.bags ? `每人託運 ${st.bags} 件` : "不含託運"}${st.package ? "，含機加酒" : ""}`;
+    const ok = await dispatchQuery(env, st, ev.source.userId || targetId);
+    const summary = `桃園→${AIRPORT_NAMES[st.dest] || st.dest} ${st.depart} 去 ${st.ret} 回，${st.adults} 人，${st.bags ? `每人託運 ${st.bags} 件` : "不含託運"}${st.package ? "，機+酒" : ""}`;
     return reply([textMsg(ok
-      ? `收到：${summary}\n查緊，約 2–3 分鐘，好了推播通知你。`
+      ? `收到：${summary}\n查詢中，約 2–3 分鐘，查好會通知你。`
       : `收到：${summary}\n但查價系統暫時叫不動，稍後再試一次。`)]);
   }
 }
