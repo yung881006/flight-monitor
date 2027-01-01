@@ -37,7 +37,7 @@ def google_flights_cheapest(url: str, timeout_ms: int = 60000) -> int | None:
             for wait in (6000, 6000, 8000):
                 page.wait_for_timeout(wait)
                 text = page.inner_text("body")
-                prices = _prices_from_text(text)
+                prices = _trip_card_prices(text)
                 if prices:
                     browser.close()
                     return min(prices)
@@ -83,14 +83,25 @@ def trip_flights_cheapest(origin, dest, depart, ret, adults, children=0):
             for wait in (8000, 8000, 10000):
                 page.wait_for_timeout(wait)
                 text = page.inner_text("body")
-                prices = _prices_from_text(text)
+                prices = _trip_card_prices(text)
                 if prices:
                     break
             if not prices:
                 print(f"trip no price; title={page.title()!r} "
                       f"text[:300]={text[:300]!r}")
             browser.close()
-        return (min(prices) if prices else None), url
+        return (min(prices) * max(1, adults) if prices else None), url
     except Exception as exc:
         print(f"playwright trip failed: {type(exc).__name__}: {exc}"[:200])
         return None, url
+
+
+def _trip_card_prices(text):
+    """只取航班卡價格：TWD 金額後緊跟「來回/單程」，排除廣告橫幅的平均可省金額。
+    Trip 顯示的是每人價，呼叫端乘人數。"""
+    out = []
+    for m in re.finditer(r"TWD\s*([\d,]+)\s*\n?\s*(來回|單程)", text):
+        v = int(m.group(1).replace(",", ""))
+        if 2000 <= v <= 400000:
+            out.append(v)
+    return out
