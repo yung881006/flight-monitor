@@ -1,0 +1,15 @@
+name = "flight-line-worker"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+GITHUB_REPO = "yung881006/flight-monitor"
+MONITOR_DATA_URL = "https://yung881006.github.io/flight-monitor/data/state.json"
+
+# 部署前建立 KV：npx wrangler kv namespace create STATE，再把 id 填入
+[[kv_namespaces]]
+binding = "STATE"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+# Secrets（用 wrangler secret put 設定，不要寫在這裡）：
+# LINE_CHANNEL_SECRET / LINE_CHANNEL_ACCESS_TOKEN / GITHUB_TOKEN
