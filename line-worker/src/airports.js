@@ -28,7 +28,7 @@ export const COUNTRIES = {
   "澳洲": ["雪梨", "墨爾本", "布里斯本"],
 };
 export const AIRPORT_NAMES = {
-  TPE: "桃園", TSA: "松山", KHH: "高雄", HKG: "香港", MFM: "澳門", MNL: "馬尼拉",
+  TPE: "桃園", TSA: "松山", RMQ: "台中", TNN: "台南", KHH: "高雄", HKG: "香港", MFM: "澳門", MNL: "馬尼拉",
   NRT: "成田", HND: "羽田", KIX: "關西", ITM: "伊丹", NGO: "名古屋", FUK: "福岡",
   OKA: "那霸", CTS: "新千歲", ICN: "仁川", GMP: "金浦", PUS: "釜山", SIN: "新加坡",
   KUL: "吉隆坡", BKK: "素萬那普", DMK: "廊曼",
@@ -38,6 +38,10 @@ export function resolvePlace(input) {
   const s = String(input || "").trim();
   if (!s) return null;
   if (/^[A-Za-z]{3}$/.test(s)) return { type: "airport", code: s.toUpperCase() };
+  const m = s.match(/\b([A-Za-z]{3})\b/);
+  if (m) return { type: "airport", code: m[1].toUpperCase() };
+  for (const [code, name] of Object.entries(AIRPORT_NAMES))
+    if (s === name) return { type: "airport", code };
   if (COUNTRIES[s]) return { type: "country", cities: COUNTRIES[s] };
   const codes = CITIES[s];
   if (!codes) return null;
