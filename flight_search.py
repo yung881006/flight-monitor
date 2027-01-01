@@ -21,7 +21,7 @@ HEADERS = {
     "Accept-Language": "zh-TW,zh;q=0.9",
 }
 TIMEOUT_SECONDS = 20
-MAX_ATTEMPTS = 3
+MAX_ATTEMPTS = 2  # 重試越多次越容易被 Google 擋，2 次夠了
 
 
 @dataclass
@@ -43,12 +43,13 @@ def build_query(route: dict, checked_bags: int | None = None):
         ],
         trip="round-trip",
         seat=config.CABIN,
-        passengers=Passengers(adults=config.ADULTS),
+        passengers=Passengers(adults=route.get("adults", config.ADULTS)),
         language="zh-TW",
         currency=config.CURRENCY,
         max_stops=config.MAX_STOPS,
-        checked_bags=(config.CHECKED_BAGS_PER_PERSON if checked_bags is None
-                      else checked_bags),
+        checked_bags=(route.get("checked_bags_per_person",
+                                config.CHECKED_BAGS_PER_PERSON)
+                      if checked_bags is None else checked_bags),
     )
 
 
@@ -71,7 +72,7 @@ def extract_prices(html: str) -> list[int]:
     from selectolax.lexbor import LexborHTMLParser
 
     script = LexborHTMLParser(html).css_first(r"script.ds\:1")
-    if script is None:
+    if script is None or "data:" not in script.text():
         raise ValueError("Google Flights 回傳頁面沒有航班資料（可能被擋或驗證頁）")
     data = script.text().split("data:", 1)[1].rsplit(",", 1)[0]
     if data.endswith("errorHasStatus: true"):
@@ -92,10 +93,15 @@ def extract_prices(html: str) -> list[int]:
                 price = item[1][0][1]
             except (IndexError, TypeError, KeyError):
                 continue  # 這班沒價格，跳過，不要拖垮整條航線
-            if isinstance(price, (int, float)) and price > 0:
+            # 合理範圍：2 人來回亞洲線，太低/太高多半是解析到別的數字
+            if isinstance(price, (int, float)) and 2000 <= price <= 400000:
                 prices.append(int(price))
     if prices:
         return prices
+    if len(payload) < 4 or not (payload[2] or payload[3]):
+        # 2026-12 起 Google 常只回空殼 ds:1，航班改非同步載入；
+        # 明講是被擋/改版，不要丟 IndexError 讓人猜。
+        raise ValueError("Google Flights 只回空殼資料（被擋或改版，稍後再試）")
     # 兩區都沒價格才退回 fast-flights parse() 當最後手段
     results = parse(html)
     return [int(f.price) for f in (results or [])

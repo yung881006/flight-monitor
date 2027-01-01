@@ -115,3 +115,13 @@ def today_success_count(records: list[dict], now: datetime | None = None) -> int
         if t and t.astimezone(TAIPEI).date() == now_tpe.date():
             count += 1
     return count
+
+
+def prune_history(history: dict, now: datetime, keep_days: int) -> int:
+    """刪掉太舊的歷史紀錄，避免 JSON 與 repo 無上限長大。"""
+    cutoff = now - timedelta(days=keep_days)
+    before = len(history.get("records", []))
+    history["records"] = [
+        r for r in history.get("records", [])
+        if (_parse_time(r.get("checked_at")) or now) >= cutoff]
+    return before - len(history["records"])

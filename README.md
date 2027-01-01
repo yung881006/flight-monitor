@@ -3,6 +3,9 @@
 每小時自動查桃園 TPE 直飛亞洲熱門航線機票（只查機票，不含飯店／套裝），
 2 位成人、經濟艙、直飛、每人需求 1 件託運行李、TWD。
 首次查到價格，或比上次通知價跌 5% 以上，才發 Discord 通知。
+日期滾動式調整：以 2027-02-08 那週為範本（各航線星期組合與天數不變），
+永遠監控約 5–6 週後的那一週，自動往後推週，不查過去的日期。
+任一航線超過 24 小時查不到價，會發 Discord 健康警報（一天最多一則）。
 價格歷史存在 JSON，GitHub Pages 儀表板看走勢。
 
 儀表板：https://yung881006.github.io/flight-monitor/
@@ -15,7 +18,7 @@
 
 | 負責 | 做什麼 |
 |---|---|
-| GitHub Actions | 每小時第 13 分鐘自動查價、寫歷史、發 Discord，你不用開電腦 |
+| GitHub Actions | 每小時自動查價（四次備援排程＋45 分鐘去重；整輪失敗退避 3 小時）、寫歷史、發 Discord，你不用開電腦 |
 | Discord「機票雷達」 | 只在首次或跌 5% 以上時通知，平常不吵你 |
 | GitHub Pages 儀表板 | 看最新價、歷史最低／平均、7／30／90 天走勢 |
 | 你 | 設定一次 Discord Webhook Secret + Pages 目錄；想改日期時改 `config.py` |
@@ -63,7 +66,6 @@
 ├── flight_search.py                Google Flights 查價（fast-flights 3.1.0）
 ├── notifications.py                Discord Embed 通知
 ├── storage.py                      JSON 歷史／狀態／統計
-├── asia_monitor.py                 相容舊入口，轉呼叫 monitor.py
 ├── data/asia_state.json            每條航線最新狀態與通知基準
 ├── docs/                           GitHub Pages 儀表板
 │   ├── index.html / style.css / app.js
@@ -84,3 +86,19 @@
 - 歷史統計只用實際累積的資料，剛開始監控的航線會顯示「尚無足夠歷史紀錄」。
 - 本地測試：`python -m unittest discover tests`；
   不想真的發 Discord 時設環境變數 `DRY_RUN=1`。
+
+## 給別人用（Fork 自己的一份）
+
+儀表板是公開唯讀頁：別人打開只看得到站主自選設定下的價格，
+「我的監控清單」分頁可以選自己的日期／人數／託運產生查價連結，
+但不會幫訪客每小時監控或發通知（清單存在訪客自己的瀏覽器）。
+
+朋友想要自己的自動監控＋Discord 通知，Fork 一份即可，免費：
+1. 右上角 Fork 到自己的 GitHub 帳號。
+2. 到 Fork 後 repo 的 Actions 分頁，按啟用 workflows
+   （Fork 預設停用排程，沒按不會自動跑）。
+3. Settings → Secrets and variables → Actions 新增
+   `DISCORD_WEBHOOK_URL`，填自己 Discord 頻道的 Webhook。
+4. Settings → Pages 選 main 分支 `/docs` 資料夾，自己的儀表板就上線。
+5. Actions → Asia flight monitor V2 → Run workflow，
+   填自選欄位（滾動天數／固定出發日／晚數／人數／託運）按執行。

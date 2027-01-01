@@ -1,0 +1,8 @@
+{
+  "lead_days": 35,
+  "fixed_depart_date": null,
+  "nights": null,
+  "adults": 2,
+  "checked_bags_per_person": 1,
+  "_說明": "自選：lead_days=滾動距今幾天後那週；fixed_depart_date=固定出發日(過了回滾動)；nights=來回幾晚(null=照各航線範本，多數4晚/馬尼拉3晚)；adults=成人人數；checked_bags_per_person=每人託運件數0/1/2。改法：Actions Run workflow 填欄位，或直接改此檔。"
+}

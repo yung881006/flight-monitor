@@ -1,4 +1,4 @@
 fast-flights==3.1.0
 requests
-python-dotenv
+selectolax
 typing-extensions

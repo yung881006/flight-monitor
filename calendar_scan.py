@@ -45,7 +45,7 @@ def scan_route(route: dict, fetcher=None, delay: float = 0.8,
     """掃一條航線 15 格；fetcher 可注入供離線測試。"""
     if fetcher is None:
         fetcher = lambda r: flight_search.fetch_cheapest(  # noqa: E731
-            r, checked_bags=0, max_attempts=2)
+            r, max_attempts=1)
     depart = date.fromisoformat(route["depart_date"])
     ret = date.fromisoformat(route["return_date"])
     cells = []
@@ -84,8 +84,8 @@ def build_calendar(routes: list[dict], fetcher=None, delay: float = 0.8,
                                   sleep=sleep))
     return {
         "generated_at": (now or datetime.now(timezone.utc)).isoformat(),
-        "note": "不含託運基本價（2 人來回總價），每日掃描一次；"
-                "與每小時雷達的含託運價口徑不同。",
+        "note": "與每小時雷達相同口徑（人數/託運照 settings.json 自選），"
+                "週一三五掃描一次。",
         "routes": scanned,
     }
 
@@ -97,7 +97,7 @@ def merge_calendar(existing: dict | None, fresh: dict) -> dict:
         by_key[route.get("key")] = route
     for route in fresh["routes"]:
         by_key[route["key"]] = route
-    order = [config.route_key(r) for r in config.ROUTES]
+    order = [config.route_key(r) for r in config.effective_routes()]
     routes = [by_key[k] for k in order if k in by_key]
     routes += [r for k, r in by_key.items() if k not in order]
     return {**fresh, "routes": routes}
@@ -105,12 +105,12 @@ def merge_calendar(existing: dict | None, fresh: dict) -> dict:
 
 def main() -> int:
     only = os.environ.get("CALENDAR_ONLY", "").strip().upper()
-    routes = [r for r in config.ROUTES
+    routes = [r for r in config.effective_routes()
               if not only or r["airport"] == only]
     if not routes:
         print(f"CALENDAR_ONLY={only} 找不到航線，結束。")
         return 1
-    delay = float(os.environ.get("CALENDAR_DELAY", "0.8"))
+    delay = float(os.environ.get("CALENDAR_DELAY", "1.5"))
     fresh = build_calendar(routes, delay=delay)
     existing = None
     if OUTPUT_FILE.exists():
