@@ -9,6 +9,7 @@ import sys
 
 import requests
 
+import browser_query
 import flight_search
 
 
@@ -40,6 +41,10 @@ def main() -> int:
     target = os.getenv("LINE_TARGET_ID", "")
     result = flight_search.fetch_cheapest(route)
     url = flight_search.search_url(route)
+    if not result.ok:
+        price = browser_query.google_flights_cheapest(url)
+        if price:
+            result.ok, result.price = True, price
     head = (f"✈️ 桃園→{dest} {route['depart_date']} 去 {route['return_date']} 回\n"
             f"{route['adults']} 人・"
             f"{'每人託運 ' + str(route['checked_bags_per_person']) + ' 件' if route['checked_bags_per_person'] else '不含託運'}")
