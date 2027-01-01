@@ -64,9 +64,15 @@ def main() -> int:
         text = f"{head}\n{label} NT${result.price:,}（{source}）\n注意：同一航班有票價分級（不含託運／含託運／彈性退改），點連結選航班後選票價方案確認。\n{url}"
     else:
         text = f"{head}\n這次查不到價格（可能被擋或無航班），點連結自己看：\n{url}"
-    if os.getenv("PACKAGE") == "1":
-        text += ("\n🏨 機加酒即時查價施工中，先用 Trip.com 搜尋："
-                 f"https://tw.trip.com/packages/")
+    if os.getenv("PACKAGE") == "1" and not route["oneway"]:
+        pkg_price, pkg_url = browser_query.trip_package_cheapest(
+            route["origin"], dest, route["depart_date"],
+            route["return_date"], route["adults"], route["children"])
+        if pkg_price:
+            text += (f"\n🏨 機+酒每人約 NT${pkg_price:,}（Trip.com，"
+                     f"{route['adults']} 人 1 房，飯店自選）\n{pkg_url}")
+        else:
+            text += f"\n🏨 機+酒這次查不到價，點連結看：\n{pkg_url}"
     line_push(target, text)
     # 寫回 Worker 快取，下次同條件秒回
     cache_token = os.getenv("CACHE_TOKEN", "").strip()
