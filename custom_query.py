@@ -53,7 +53,7 @@ def main() -> int:
         price, trip_url = browser_query.trip_flights_cheapest(
             route["origin"], dest, route["depart_date"],
             None if route["oneway"] else route["return_date"],
-            route["adults"], route["children"], route.get("bags", 0))
+            route["adults"], route["children"], route.get("checked_bags_per_person", 0))
         if price:
             result.ok, result.price, url, source = True, price, trip_url, "Trip.com"
     head = (f"✈️ {route['origin']}→{dest} {route['depart_date']} 去" + ("" if route["oneway"] else f" {route['return_date']} 回") + "\n"
